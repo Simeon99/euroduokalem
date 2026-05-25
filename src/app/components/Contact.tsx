@@ -118,11 +118,11 @@ const Contact = ({ t }: { t: Translation }) => {
                                 isTextarea
                             />
                             <div className='w-full pt-8'>
-                                <Button label={t.home.contact.button} onClick={handleSubmit} disabled={! (formData.name.trim() !== '' &&
+                                <Button label={t.home.contact.button} onClick={handleSubmit} disabled={!(formData.name.trim() !== '' &&
                                     formData.email.trim() !== '' &&
                                     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) &&
                                     formData.phone.trim() !== '' &&
-                                    formData.message.trim() !== '') || status === t.home.contact.status.sending}/>
+                                    formData.message.trim() !== '') || status === t.home.contact.status.sending} />
                             </div>
                             {status && (
                                 <div
@@ -181,8 +181,13 @@ const Contact = ({ t }: { t: Translation }) => {
                                         <MdEmail color='#0E3A27' className='max-md:hidden' size={28} />
                                         <MdEmail color='#0E3A27' className='md:hidden' size={24} />
                                     </div>
-                                    <span className='font-heading font-bold text-primary text-[24px] max-md:text-[18px] '>info@euroduokalem.com</span>
+                                    <div className='flex flex-col'>
+                                        <span className='font-heading font-bold text-primary text-[24px] max-md:text-[18px] '>euroduokalem@yahoo.com</span>
+                                        <span className='font-heading font-bold text-primary text-[24px] max-md:text-[18px] '>info@euroduokalem.com</span>
+
+                                    </div>
                                 </div>
+
                             </div>
                             <div className='flex flex-col gap-4'>
                                 <h3 className='font-heading   text-[32px] leading-none text-primary  max-lsw:text-3xl max-md:text-2xl font-bold'>{t.home.contact.visitUs}</h3>
