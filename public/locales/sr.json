@@ -107,7 +107,7 @@
         },
         {
           "q": "Da li vršite isporuku i gde?",
-          "a": "Organizujemo bezbedan transport sadnica širom Srbije i u inostranstvo, uz optimalne uslove čuvanja i otpreme, tako da biljke stižu sveže i spremne za sadnju."
+          "a": "Organizujemo bezbedan transport sadnica širom sveta, uz optimalne uslove čuvanja i otpreme, tako da biljke stižu sveže i spremne za sadnju."
         },
         {
           "q": "Kako da poručim sadnice?",
@@ -122,7 +122,7 @@
   },
   "seedlings": {
     "title": "Naše sadnice",
-    "lead": "Sertifikovane voćne sadnice iz sopstvene proizvodnje, na pažljivo odabranim podlogama, uz isporuku širom Srbije i inostranstva.",
+    "lead": "Sertifikovane voćne sadnice iz sopstvene proizvodnje, na pažljivo odabranim podlogama, uz isporuku širom sveta.",
     "search": "Pretražite sadnice...",
     "searchLabel": "Pretraga sadnica",
     "clear": "Poništi pretragu",
@@ -145,7 +145,7 @@
         "Prinos voćnjaka se ne odlučuje u godini berbe, nego na dan sadnje. Tri stvari određuju kako će zasad rađati narednih dvadeset godina: <strong>sorta, podloga i zdravstveno stanje sadnice</strong>. Sorta određuje krupnoću, ukus i vreme dozrevanja ploda. Podloga određuje bujnost stabla, razmak sadnje i to kada zasad ulazi u pun rod. Zdravstveno stanje odlučuje da li ćete uopšte imati stabilan prinos.",
         "<strong>Sortu birajte prema nameni, a ne prema imenu.</strong> Za stono tržište traži se krupan i ujednačen plod, za preradu visok sadržaj suve materije, a za izvoz čvrstina ploda i izdržljivost u transportu. Podjednako su važni vreme cvetanja i otpornost na kasne prolećne mrazeve — u našim uslovima oni na krajnji prinos često utiču više nego sama rodnost sorte. U ponudi imamo sertifikovane sadnice <strong>jabuke, stubaste jabuke, kruške, šljive, trešnje, višnje, kajsije, breskve, nektarine, dunje, mušmule, lešnika, oraha, ribizle, ogrozda, kupine, maline, vinove loze i ruža</strong>.",
         "<strong>Podloga odlučuje o razmaku sadnje i o tome kada zasad počinje da se isplaćuje.</strong> Slabo bujne podloge daju niža stabla, raniji rod i gušću sadnju, ali traže naslon i redovno navodnjavanje. Bujnije podloge bolje podnose sušu i siromašnije zemljište, ali duže čekaju na pun rod. Sve naše sadnice kalemljene su na pažljivo odabranim podlogama, prilagođenim tipu zemljišta i načinu gajenja.",
-        "<strong>Sadnica bez papira je rizik koji se plaća godinama.</strong> Svaka naša sadnica ima sertifikat o poreklu, zdravstvenoj ispravnosti i sortnoj čistoći — dobijate tačno onu sortu koju ste poručili, bez virusa i sa ujednačenim porastom celog zasada. Ako niste sigurni koja kombinacija sorte i podloge odgovara vašem zemljištu i klimi, <strong>javite nam se</strong>. Sa voćarima radimo više od dvadeset godina i isporučujemo sadnice širom Srbije i u inostranstvo."
+        "<strong>Sadnica bez papira je rizik koji se plaća godinama.</strong> Svaka naša sadnica ima sertifikat o poreklu, zdravstvenoj ispravnosti i sortnoj čistoći — dobijate tačno onu sortu koju ste poručili, bez virusa i sa ujednačenim porastom celog zasada. Ako niste sigurni koja kombinacija sorte i podloge odgovara vašem zemljištu i klimi, <strong>javite nam se</strong>. Sa voćarima radimo više od dvadeset godina i isporučujemo sadnice širom sveta."
       ]
     },
     "noResults": "Nema rezultata za uneti pojam."

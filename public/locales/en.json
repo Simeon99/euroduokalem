@@ -107,7 +107,7 @@
         },
         {
           "q": "Do you deliver, and where?",
-          "a": "We organize safe transport of seedlings across Serbia and abroad, following optimal storage and shipping conditions so the plants arrive fresh and ready for planting."
+          "a": "We organize safe transport of seedlings worldwide, following optimal storage and shipping conditions so the plants arrive fresh and ready for planting."
         },
         {
           "q": "How do I place an order?",
@@ -122,7 +122,7 @@
   },
   "seedlings": {
     "title": "Our seedlings",
-    "lead": "Certified fruit seedlings from our own production, grown on carefully selected rootstocks and delivered across Serbia and abroad.",
+    "lead": "Certified fruit seedlings from our own production, grown on carefully selected rootstocks and delivered worldwide.",
     "search": "Search seedlings...",
     "searchLabel": "Search seedlings",
     "clear": "Clear search",
@@ -145,7 +145,7 @@
         "An orchard's yield is not decided in the harvest year — it is decided on planting day. Three things determine how a plantation will crop for the next twenty years: <strong>the variety, the rootstock, and the health status of the seedling</strong>. The variety sets fruit size, flavor, and ripening time. The rootstock sets tree vigor, planting distance, and how soon the orchard comes into full bearing. Health status decides whether you get a stable yield at all.",
         "<strong>Choose the variety by its purpose, not by its name.</strong> The fresh market wants large, uniform fruit; processing wants high dry-matter content; export wants firmness and durability in transport. Flowering time and resistance to late spring frosts matter just as much — in our climate they often affect the final yield more than the variety's productivity does. Our catalog covers certified seedlings of <strong>apples, columnar apples, pears, plums, sweet cherries, sour cherries, apricots, peaches, nectarines, quinces, medlars, hazelnuts, walnuts, currants, gooseberries, blackberries, raspberries, grapevines, and roses</strong>.",
         "<strong>The rootstock decides your planting distance and when the orchard starts paying for itself.</strong> Dwarfing rootstocks give smaller trees, earlier bearing, and denser planting, but they need support and reliable irrigation. More vigorous rootstocks tolerate drought and poorer soils better, but take longer to reach full bearing. Every seedling we grow is grafted onto a carefully selected rootstock, matched to the soil type and the growing system.",
-        "<strong>A seedling without paperwork is a risk you pay for over years.</strong> Every seedling we sell carries a certificate of origin, phytosanitary approval, and varietal purity — you get exactly the variety you ordered, virus-free, with even growth across the whole plantation. If you are unsure which variety and rootstock combination suits your soil and climate, <strong>get in touch</strong>. We have been working with fruit growers for over twenty years and ship seedlings across Serbia and abroad."
+        "<strong>A seedling without paperwork is a risk you pay for over years.</strong> Every seedling we sell carries a certificate of origin, phytosanitary approval, and varietal purity — you get exactly the variety you ordered, virus-free, with even growth across the whole plantation. If you are unsure which variety and rootstock combination suits your soil and climate, <strong>get in touch</strong>. We have been working with fruit growers for over twenty years and ship seedlings worldwide."
       ]
     },
     "noResults": "No results for the entered term."
