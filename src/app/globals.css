@@ -47,6 +47,12 @@
   --color-gold: #D8B260;
   --color-gold-transparent: rgba(216, 178, 96, 0.28);
   --foreground: #171717;
+  /* The browser's built-in easings are too weak to read as intentional.
+     These are the two curves every UI transition on the site should use:
+     ease-out for anything entering or responding to input, ease-in-out for
+     something moving across the screen. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer utilities {
@@ -105,6 +111,18 @@
   --breakpoint-msw: 720px;
   --breakpoint-ssw: 640px;
   --breakpoint-xsw: 480px;
+
+  /* The brand palette registered with Tailwind. The `@layer utilities` block
+     above only ever produced `bg-*` and `text-*` at full opacity, which meant
+     `border-primary`, `ring-primary` and every `/opacity` modifier silently
+     produced nothing. Declaring the colors here generates the whole family
+     from the same values, so the tokens compose instead of being five
+     one-off classes. */
+  --color-primary: #0E3A27;
+  --color-secondary: #D7DED4;
+  --color-secondary-light: #F6F8F5;
+  --color-orange: #D7740A;
+  --color-gold: #D8B260;
 }
 
 @theme inline {
@@ -201,6 +219,15 @@ body {
   100% { transform: translateX(2%); }
 }
 
+/* Catalog cards settle in from slightly below on mount and whenever the
+   category filter changes. `both` holds the from-state through the stagger
+   delay so nothing flashes at full opacity first. */
+@keyframes card-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-card-reveal { animation: card-reveal 460ms var(--ease-out-strong) both; }
+
 /* utility classes */
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-pulse-slow { animation: pulse-slow 6s ease-in-out infinite; }
@@ -219,5 +246,12 @@ body {
   .animate-slide-in-left,
   .animate-slide-in-right {
     animation: none;
+  }
+  /* Reduced motion means gentler, not absent: the card still fades, it just
+     never travels. */
+  .animate-card-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

@@ -122,15 +122,30 @@
   },
   "seedlings": {
     "title": "Naše sadnice",
+    "lead": "Sertifikovane voćne sadnice iz sopstvene proizvodnje, na pažljivo odabranim podlogama, uz isporuku širom Srbije i inostranstva.",
     "search": "Pretražite sadnice...",
+    "searchLabel": "Pretraga sadnica",
+    "clear": "Poništi pretragu",
+    "reset": "Prikaži sve sadnice",
     "button": "Saznaj više",
+    "stats": {
+      "species": "Vrste",
+      "varieties": "Sorte"
+    },
+    "filters": {
+      "all": "Sve",
+      "trees": "Voćke",
+      "nuts": "Jezgrasto voće",
+      "berries": "Jagodičasto voće",
+      "vine": "Loza i ruže"
+    },
     "footer": {
       "title": "Kako izabrati pravu voćnu sadnicu - saveti iz našeg rasadnika",
       "texts": [
-        "Kada birate voćne sadnice, važno je da obratite pažnju na kvalitet, sortu i podlogu, jer upravo od tih faktora zavisi prinos, otpornost i dugovečnost zasada. U našem rasadniku nudimo sertifikovane sadnice <strong>jabuka, krušaka, šljiva, trešanja, višanja, kajsija, breskvi, nektarina, dunja, lešnika, oraha, vinove loze i drugih voćnih vrsta</strong>, koje potiču iz kontrolisane proizvodnje i pažljivo odabranih podloga.",
-        "Sve sadnice poseduju <strong>sertifikat o poreklu, zdravstvenoj ispravnosti i sortnoj čistoći</strong>, što garantuje stabilan prinos i ujednačen rast. Naši stručnjaci su tu da vam pomognu pri izboru sorte koja najbolje odgovara vašem zemljištu, klimi i tržištu.",
-        "Pored same prodaje sadnica, nudimo i <strong>stručne savete, preporuke za sadnju i negu</strong>, kao i mogućnost isporuke sadnica širom Srbije i inostranstva.",
-        "👉 Pogledajte i naše preporučene proizvode i opremu za sadnju, zaštitu i održavanje voćnjaka – <strong>pronađite sve što vam je potrebno na jednom mestu</strong>."
+        "Prinos voćnjaka se ne odlučuje u godini berbe, nego na dan sadnje. Tri stvari određuju kako će zasad rađati narednih dvadeset godina: <strong>sorta, podloga i zdravstveno stanje sadnice</strong>. Sorta određuje krupnoću, ukus i vreme dozrevanja ploda. Podloga određuje bujnost stabla, razmak sadnje i to kada zasad ulazi u pun rod. Zdravstveno stanje odlučuje da li ćete uopšte imati stabilan prinos.",
+        "<strong>Sortu birajte prema nameni, a ne prema imenu.</strong> Za stono tržište traži se krupan i ujednačen plod, za preradu visok sadržaj suve materije, a za izvoz čvrstina ploda i izdržljivost u transportu. Podjednako su važni vreme cvetanja i otpornost na kasne prolećne mrazeve — u našim uslovima oni na krajnji prinos često utiču više nego sama rodnost sorte. U ponudi imamo sertifikovane sadnice <strong>jabuke, stubaste jabuke, kruške, šljive, trešnje, višnje, kajsije, breskve, nektarine, dunje, mušmule, lešnika, oraha, ribizle, ogrozda, kupine, maline, vinove loze i ruža</strong>.",
+        "<strong>Podloga odlučuje o razmaku sadnje i o tome kada zasad počinje da se isplaćuje.</strong> Slabo bujne podloge daju niža stabla, raniji rod i gušću sadnju, ali traže naslon i redovno navodnjavanje. Bujnije podloge bolje podnose sušu i siromašnije zemljište, ali duže čekaju na pun rod. Sve naše sadnice kalemljene su na pažljivo odabranim podlogama, prilagođenim tipu zemljišta i načinu gajenja.",
+        "<strong>Sadnica bez papira je rizik koji se plaća godinama.</strong> Svaka naša sadnica ima sertifikat o poreklu, zdravstvenoj ispravnosti i sortnoj čistoći — dobijate tačno onu sortu koju ste poručili, bez virusa i sa ujednačenim porastom celog zasada. Ako niste sigurni koja kombinacija sorte i podloge odgovara vašem zemljištu i klimi, <strong>javite nam se</strong>. Sa voćarima radimo više od dvadeset godina i isporučujemo sadnice širom Srbije i u inostranstvo."
       ]
     },
     "noResults": "Nema rezultata za uneti pojam."

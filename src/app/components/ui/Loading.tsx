@@ -1,24 +1,29 @@
 import React from 'react'
 
+/**
+ * Placeholder for a seedling catalog card. It mirrors the real card's
+ * geometry exactly — 4:3 image, title, two description lines, action row —
+ * so the grid does not reflow when the data lands.
+ */
 const Loading = () => {
     return (
         <div
-            className="relative w-full h-[600px] bg-gray-300 animate-pulse rounded-2xl">
-            {/* <div
-                className="w-[318px] h-[162px] max-[1190px]:w-[287px] max-[1190px]:h-[140px] pt-[21px] px-[26px] absolute bottom-[-52px] max-[1190px]:bottom-[-32px] left-0 bg-[#FAFAFA] ">
-                <div className="w-[250px]  h-3 bg-gray-300 mb-2"></div>
-                <div className="w-[230px]  h-3 bg-gray-300"></div>
-                <div className="mt-[34px] w-[100px]  h-3 bg-gray-300">
-                </div>
-            </div> */}
-            <div className='absolute w-full h-[290px] bottom-0 rounded-b-2xl bg-white'>
-                <div className="w-[80%] mt-4  h-3 bg-gray-300 mb-4"></div>
-                <div className="w-[60%]  h-3  bg-gray-300"></div>
-                <div className="mt-4 w-[70%] h-3 bg-gray-300">
-                </div>
+            aria-hidden
+            className='flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-primary/8
+                       shadow-[0_1px_2px_rgba(14,58,39,0.05),0_10px_28px_-16px_rgba(14,58,39,0.25)] animate-pulse'
+        >
+            <div className='aspect-[4/3] w-full bg-primary/10' />
 
+            <div className='flex flex-1 flex-col gap-3 px-5 pt-5 pb-6'>
+                <div className='h-6 w-1/2 rounded bg-primary/12' />
+                <div className='flex flex-col gap-2 pt-1'>
+                    <div className='h-3 w-[85%] rounded bg-primary/8' />
+                    <div className='h-3 w-[65%] rounded bg-primary/8' />
+                </div>
             </div>
-            <div className="absolute w-full h-[60px] bottom-0 bg-gray-300 rounded-b-2xl">
+
+            <div className='border-t border-primary/10 px-5 py-4'>
+                <div className='h-4 w-28 rounded bg-primary/10' />
             </div>
         </div>
     )
