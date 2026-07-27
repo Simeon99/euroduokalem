@@ -39,10 +39,9 @@ export default function Navbar({ t }: { t: Translation }) {
                         {/* EuroDuoKalem */}
                         <Image
                             src={'/images/home/logo EDK.svg'}
-                            alt={"AAA"}
+                            alt="Euro Duo Kalem"
                             width={60}
                             height={30}
-                        // className="w-full h-full object-cover"
                         />
                     </Link>
 
@@ -53,6 +52,8 @@ export default function Navbar({ t }: { t: Translation }) {
                             className=" text-3xl text-primary"
                             onClick={() => setIsOpen(!isOpen)}
                             aria-label="Toggle menu"
+                            aria-expanded={isOpen}
+                            aria-controls="mobile-menu"
                         >
                             <div className={`w-6 h-0.5  mb-1 bg-primary rounded-full transition-transform ${isOpen ? `bg-primary transform rotate-45 translate-y-1` : ''}`}></div>
                             <div className={`w-6 h-0.5 bg-primary  mb-1 rounded-full transition-opacity ${isOpen ? 'bg-primary opacity-0' : 'opacity-100'}`}></div>
@@ -116,19 +117,20 @@ export default function Navbar({ t }: { t: Translation }) {
                     className={`h-[2px] w-full bg-primary origin-center transform transition-transform duration-300 ${isOpen ? 'scale-x-100' : 'scale-x-0'
                         }`}
                 />
-                <div className={`z-50 p-4  bg-[var(--color-secondary-transparent)] backdrop-blur-md  rounded-b-md   transition-all duration-300 ease-in-out overflow-hidden  md:hidden ${isOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+                <div id="mobile-menu" className={`z-50 p-4  bg-[var(--color-secondary-transparent)] backdrop-blur-md  rounded-b-md   transition-all duration-300 ease-in-out overflow-hidden  md:hidden ${isOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
                     }`}>
-                    <ul className="flex flex-col  gap-4 font-body text-[20px] font-bold text-primary ">
-                        <Link href={`/${lang}/seedlings`} className='active:bg-[#0E3A27] active:text-[#D7DED4] ' onClick={() => setIsOpen(false)}><li>{t.header.fruiteSeedlings}</li></Link>
-                        <Link href={`/${lang}/about-us`} className='active:bg-[#0E3A27] active:text-[#D7DED4] ' onClick={() => setIsOpen(false)}><li>{t.header.aboutUs}</li></Link>
-                        <Link href={`/${lang}/blog`} className='active:bg-[#0E3A27] active:text-[#D7DED4] ' onClick={() => setIsOpen(false)}><li>{t.header.blog}</li></Link>
-                        <div
-                            onClick={() => {
-                                handleScroll("contact")
-                            }}
-                            className='active:bg-[#0E3A27] active:text-[#D7DED4] '>
-                            <li>{t.header.contact}</li>
-                        </div>
+                    <ul className="flex flex-col  gap-4 font-body text-xl font-bold text-primary ">
+                        <li><Link href={`/${lang}/seedlings`} className='block active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]' onClick={() => setIsOpen(false)}>{t.header.fruiteSeedlings}</Link></li>
+                        <li><Link href={`/${lang}/about-us`} className='block active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]' onClick={() => setIsOpen(false)}>{t.header.aboutUs}</Link></li>
+                        <li><Link href={`/${lang}/blog`} className='block active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]' onClick={() => setIsOpen(false)}>{t.header.blog}</Link></li>
+                        <li>
+                            <button
+                                onClick={() => handleScroll("contact")}
+                                className='block w-full text-left active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]'
+                            >
+                                {t.header.contact}
+                            </button>
+                        </li>
                     </ul>
                     <div
                         className={`h-[2px] my-4 w-full bg-primary origin-center transform transition-transform duration-300 ${isOpen ? 'scale-x-100' : 'scale-x-0'

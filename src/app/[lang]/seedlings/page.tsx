@@ -2,6 +2,7 @@ import React from 'react'
 import { getDictionary, Locale } from '../dictionaries';
 import Seedlings from '@/app/components/Seedlings';
 import SeedlingsFooter from '@/app/components/SeedlingsFooter';
+import { SITE_URL, buildAlternates, ogLocale } from '@/lib/structuredData';
 
 interface PageProps {
     params: Promise<{
@@ -20,25 +21,18 @@ export async function generateMetadata({ params }: PageProps) {
         title: t.seo.seedlings.title,
         description: t.seo.seedlings.description,
         keywords: t.seo.seedlings.keywords,
-        alternates: {
-            canonical: `https://euroduokalem.com/${lang}/seedlings`,
-            languages: {
-                sr: 'https://euroduokalem.com/sr/seedlings',
-                en: 'https://euroduokalem.com/en/seedlings',
-                ru: 'https://euroduokalem.com/ru/seedlings',
-            },
-        },
+        alternates: buildAlternates(lang, '/seedlings'),
         openGraph: {
             title: t.seo.seedlings.title,
             description: t.seo.seedlings.description,
-            locale: lang,
-            url: `https://euroduokalem.com/${lang}/seedlings`,
+            locale: ogLocale(lang),
+            url: `${SITE_URL}/${lang}/seedlings`,
             type: 'website',
-            siteName: 'Euro duo kalem',
+            siteName: 'Euro Duo Kalem',
             images: [
                 {
-                    url: 'https://euroduokalem.com/images/seo/thumbnailSeedlings.jpg', // prefer JPG
-                    secureUrl: 'https://euroduokalem.com/images/seo/thumbnailSeedlings.jpg',
+                    url: `${SITE_URL}/images/seo/thumbnailSeedlings.jpg`,
+                    secureUrl: `${SITE_URL}/images/seo/thumbnailSeedlings.jpg`,
                     width: 1200,
                     height: 630,
                     alt: t.seo.seedlings.title,

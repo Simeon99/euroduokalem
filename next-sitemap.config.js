@@ -11,7 +11,8 @@ const blogPostsData = require('./src/data/blogPosts.json');
 
 /** @type {import('next-sitemap').IConfig} */
 
-// Base site URL
+// Base site URL (www is the canonical host — keep in sync with
+// src/lib/structuredData.ts SITE_URL, robots.txt, and page metadata).
 const ORIGIN = 'https://www.euroduokalem.com';
 
 // Supported locales
@@ -24,10 +25,31 @@ const DATASETS = [
   // fruitDataPlum,
 ];
 
-// Helper: return full URLs for each locale given a path
-const withLocales = (path) =>
+// Helper: build correct per-path hreflang alternates (one URL per locale plus
+// an x-default) for a locale-LESS path such as '' (home), '/seedlings', or
+// '/blog/2'. Every localized URL in the sitemap advertises the full set.
+const buildAlternateRefs = (path) => {
+  const clean = path === '' || path.startsWith('/') ? path : `/${path}`;
+  // hrefIsAbsolute: our href is already a full URL — without this flag
+  // next-sitemap resolves it against the entry's loc and every alternate
+  // collapses onto the same (loc) URL.
+  const refs = LOCALES.map((lng) => ({
+    href: `${ORIGIN}/${lng}${clean}`,
+    hreflang: lng,
+    hrefIsAbsolute: true,
+  }));
+  refs.push({ href: `${ORIGIN}/en${clean}`, hreflang: 'x-default', hrefIsAbsolute: true });
+  return refs;
+};
+
+// Helper: emit one sitemap entry per locale for a locale-less path.
+const localizedEntries = (path, priority) =>
   LOCALES.map((lng) => ({
-    loc: `${ORIGIN}/${lng}${path.startsWith('/') ? '' : '/'}${path}`,
+    loc: `${ORIGIN}/${lng}${path}`,
+    changefreq: 'weekly',
+    priority,
+    lastmod: new Date().toISOString(),
+    alternateRefs: buildAlternateRefs(path),
   }));
 
 // Helper: merge multiple fruit JSONs for one locale into one object
@@ -48,68 +70,47 @@ const config = {
   changefreq: 'weekly',
   priority: 0.7,
 
-  alternateRefs: LOCALES.map((lng) => ({
-    href: `${ORIGIN}/${lng}`,
-    hreflang: lng,
-  })),
-
-  transform: async (cfg, path) => ({
-    loc: path,
-    changefreq: cfg.changefreq,
-    priority: cfg.priority,
-    lastmod: new Date().toISOString(),
-    alternateRefs: cfg.alternateRefs,
-  }),
+  transform: async (cfg, path) => {
+    // Strip the leading locale so alternates resolve to the localized twin.
+    const localeless = path.replace(
+      new RegExp(`^/(${LOCALES.join('|')})(?=/|$)`),
+      ''
+    );
+    return {
+      loc: path,
+      changefreq: cfg.changefreq,
+      priority: cfg.priority,
+      lastmod: new Date().toISOString(),
+      alternateRefs: buildAlternateRefs(localeless),
+    };
+  },
 
   additionalPaths: async () => {
     const extra = [];
 
-    // ----------------------------
-    // 1) Static section pages
-    // ----------------------------
-    ['/seedlings', '/about-us', '/blog'].forEach((p) => {
-      withLocales(p).forEach(({ loc }) =>
-        extra.push({
-          loc,
-          changefreq: 'weekly',
-          priority: p === '/seedlings' ? 0.9 : 0.8,
-          lastmod: new Date().toISOString(),
-        })
-      );
-    });
+    // Home
+    extra.push(...localizedEntries('', 1.0));
 
-    // ----------------------------
-    // 2) Seedlings (fruit-level only)
-    // ----------------------------
+    // Static section pages
+    extra.push(...localizedEntries('/seedlings', 0.9));
+    extra.push(...localizedEntries('/about-us', 0.8));
+    extra.push(...localizedEntries('/blog', 0.8));
+
+    // Seedlings (fruit-level)
+    const fruitKeys = new Set();
     LOCALES.forEach((lng) => {
-      const fruitMap = getLocaleFruitMap(lng);
-
-      Object.keys(fruitMap).forEach((fruitKey) => {
-        extra.push({
-          loc: `${ORIGIN}/${lng}/seedlings/${fruitKey}`,
-          changefreq: 'weekly',
-          priority: 0.85,
-          lastmod: new Date().toISOString(),
-        });
-      });
+      Object.keys(getLocaleFruitMap(lng)).forEach((k) => fruitKeys.add(k));
+    });
+    fruitKeys.forEach((fruitKey) => {
+      extra.push(...localizedEntries(`/seedlings/${fruitKey}`, 0.85));
     });
 
-    // ----------------------------
-    // 3) Blog posts (by ID)
-    // ----------------------------
+    // Blog posts (by ID)
     const posts = Array.isArray(blogPostsData?.blogPosts)
       ? blogPostsData.blogPosts
       : [];
-
     posts.forEach((p) => {
-      LOCALES.forEach((lng) => {
-        extra.push({
-          loc: `${ORIGIN}/${lng}/blog/${p.id}`,
-          changefreq: 'weekly',
-          priority: 0.6,
-          lastmod: new Date().toISOString(),
-        });
-      });
+      extra.push(...localizedEntries(`/blog/${p.id}`, 0.6));
     });
 
     return extra;

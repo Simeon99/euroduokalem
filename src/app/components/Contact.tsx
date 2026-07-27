@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import Input from './ui/Input'
 import Button from './ui/Button';
 import MyMap from './ui/MyMap';
@@ -11,12 +12,22 @@ import { MdEmail } from 'react-icons/md';
 import { IoLocationSharp } from 'react-icons/io5';
 import CountryCodeSelector from './ui/CountryCodeSelector';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type StatusType = 'idle' | 'sending' | 'success' | 'error';
+
 const Contact = ({ t }: { t: Translation }) => {
 
     const [formData, setFormData] = useState({ name: '', email: '', message: '', phone: '' });
-    const [status, setStatus] = useState('');
+    const [status, setStatus] = useState<{ type: StatusType; message: string }>({ type: 'idle', message: '' });
     const searchParams = useSearchParams();
     const scrollTo = searchParams?.get('scrollTo');
+
+    const isValid =
+        formData.name.trim() !== '' &&
+        formData.phone.trim() !== '' &&
+        formData.message.trim() !== '' &&
+        EMAIL_REGEX.test(formData.email);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -25,20 +36,18 @@ const Contact = ({ t }: { t: Translation }) => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        // Validacija — proveri da sva polja imaju vrednost
+        // Require every field before attempting to send.
         if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim() || !formData.message.trim()) {
-            setStatus(t.home.contact.status.error);
+            setStatus({ type: 'error', message: t.home.contact.status.error });
             return;
         }
 
-        // Validacija e-maila
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(formData.email)) {
-            setStatus(t.home.contact.status.validationEmailError);
+        if (!EMAIL_REGEX.test(formData.email)) {
+            setStatus({ type: 'error', message: t.home.contact.status.validationEmailError });
             return;
         }
 
-        setStatus(t.home.contact.status.sending);
+        setStatus({ type: 'sending', message: t.home.contact.status.sending });
 
         try {
             const res = await fetch('/api/sendEmail', {
@@ -48,14 +57,14 @@ const Contact = ({ t }: { t: Translation }) => {
             });
 
             if (res.ok) {
-                setStatus(t.home.contact.status.success);
+                setStatus({ type: 'success', message: t.home.contact.status.success });
                 setFormData({ name: '', email: '', message: '', phone: '' });
             } else {
-                setStatus(t.home.contact.status.error);
+                setStatus({ type: 'error', message: t.home.contact.status.error });
             }
         } catch (error) {
-            console.log(error)
-            setStatus(t.home.contact.status.error);
+            console.error('Error sending contact form:', error);
+            setStatus({ type: 'error', message: t.home.contact.status.error });
         }
     };
 
@@ -72,7 +81,7 @@ const Contact = ({ t }: { t: Translation }) => {
         <div id='contact' className='bg-secondary-light '>
             <div className='bg-secondary-light flex flex-col px-4 py-[140px] max-md:py-[70px]'>
                 <div className='max-w-screen-sw  w-full  mx-auto'>
-                    <h2 className='font-heading   text-[60px] leading-none text-primary  pb-8 max-lsw:text-5xl max-md:text-4xl font-bold '>{t.home.contact.title}</h2>
+                    <h2 className='section-heading pb-8'>{t.home.contact.title}</h2>
                     <div className='flex flex-row  max-md:flex-col max-md:gap-16' >
                         <div className='flex flex-col max-md:order-2 w-1/2 max-md:w-full md:pr-8'>
                             <h2 className='font-heading text-[32px] leading-none text-primary  max-lsw:text-3xl max-md:text-2xl font-bold'>{t.home.contact.sendMessage}</h2>
@@ -118,26 +127,29 @@ const Contact = ({ t }: { t: Translation }) => {
                                 isTextarea
                             />
                             <div className='w-full pt-8'>
-                                <Button label={t.home.contact.button} onClick={handleSubmit} disabled={!(formData.name.trim() !== '' &&
-                                    formData.email.trim() !== '' &&
-                                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) &&
-                                    formData.phone.trim() !== '' &&
-                                    formData.message.trim() !== '') || status === t.home.contact.status.sending} />
+                                <Button label={t.home.contact.button} onClick={handleSubmit} disabled={!isValid || status.type === 'sending'} />
                             </div>
-                            {status && (
-                                <div
+                            <AnimatePresence mode="wait">
+                            {status.type !== 'idle' && (
+                                <motion.div
+                                    key={status.type}
+                                    role="status"
+                                    aria-live="polite"
+                                    initial={{ opacity: 0, y: -8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -8 }}
+                                    transition={{ duration: 0.2 }}
                                     className={`mt-4 flex items-center gap-2 rounded-lg border px-4 py-3 text-sm font-medium
-                                            ${status === t.home.contact.status.sending
+                                            ${status.type === 'sending'
                                             ? 'border-blue-200 bg-blue-50 text-blue-800'
-                                            : status.toLowerCase().includes('sent') || status.toLowerCase().includes('poslata') || status.toLowerCase().includes('отправлено')
+                                            : status.type === 'success'
                                                 ? 'border-green-200 bg-green-50 text-green-800'
                                                 : 'border-red-200 bg-red-50 text-red-800'
                                         }`}
                                 >
-                                    {/* Ikona */}
-                                    {status === t.home.contact.status.sending ? (
+                                    {status.type === 'sending' ? (
                                         <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-b-transparent" />
-                                    ) : status.toLowerCase().includes('sent') || status.toLowerCase().includes('poslata') || status.toLowerCase().includes('отправлено') ? (
+                                    ) : status.type === 'success' ? (
                                         <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                                             <path
                                                 fillRule="evenodd"
@@ -155,10 +167,10 @@ const Contact = ({ t }: { t: Translation }) => {
                                         </svg>
                                     )}
 
-                                    {/* Tekst poruke */}
-                                    <span>{status}</span>
-                                </div>
+                                    <span>{status.message}</span>
+                                </motion.div>
                             )}
+                            </AnimatePresence>
                         </div>
                         <div className='h-[500px] w-[1px] bg-gray-300 max-md:hidden'></div>
                         <div className='flex-1 md:pl-8 max-md:order-1 flex flex-col max-md:gap-16 gap-8'>
@@ -212,7 +224,7 @@ const Contact = ({ t }: { t: Translation }) => {
                 </div>
 
             </div>
-            <div className='w-full h-[500px] bg-red-400 max-md:hidden max-md:w-full max-md:h-[500px] '>
+            <div className='w-full h-[500px] max-md:hidden max-md:w-full max-md:h-[500px] '>
                 <MyMap />
             </div>
             <div className='w-1/2 md:hidden  max-md:w-full max-md:h-[500px] '>

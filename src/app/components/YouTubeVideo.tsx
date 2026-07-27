@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import React, { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion';
 import { FaPlay } from 'react-icons/fa6';
 import { Translation } from '../[lang]/dictionaries';
 
@@ -11,36 +12,52 @@ const YouTubeVideo = ({ t }: { t: Translation }) => {
     return (
         <div className='flex flex-col px-4'>
             <div className='max-w-screen-sw w-full mx-auto'>
-                <h2 className='font-heading   text-[60px] leading-none text-primary  pb-8 max-lsw:text-5xl max-md:text-4xl font-bold '>{t.home.videoTitle}</h2>
+                <h2 className='section-heading pb-8'>{t.home.videoTitle}</h2>
             </div>
             <div className="max-w-screen-sw w-full mx-auto aspect-video rounded-xl overflow-hidden shadow-lg">
-                {!isPlaying ? (
-                    <div
-                        className="group cursor-pointer relative w-full h-full"
-                        onClick={() => setIsPlaying(true)}
-                    >
-                        <Image
-                            src="/images/home/thumbnail.jpg"
-                            alt="Play video"
-                            fill
-                            className="object-cover"
+                <AnimatePresence mode="wait" initial={false}>
+                    {!isPlaying ? (
+                        <motion.div
+                            key="thumbnail"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="group relative w-full h-full"
+                        >
+                            <Image
+                                src="/images/home/thumbnail.jpg"
+                                alt="Video thumbnail"
+                                fill
+                                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                            />
+                            <div
+                                aria-hidden
+                                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"
+                            />
+                            <button
+                                onClick={() => setIsPlaying(true)}
+                                aria-label={t.home.videoTitle}
+                                className="absolute flex items-center justify-center h-[60px] w-[60px] md:h-[100px] md:w-[100px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white bg-[var(--color-primary-transparent)] hover:cursor-pointer rounded-full group-hover:bg-[var(--color-secondary)] transition-all duration-300 group-hover:scale-110"
+                            >
+                                <FaPlay size={24} className='md:hidden group-hover:text-[var(--color-primary)] transition-colors duration-300' />
+                                <FaPlay size={32} className='max-md:hidden group-hover:text-[var(--color-primary)] transition-colors duration-300' />
+                            </button>
+                        </motion.div>
+                    ) : (
+                        <motion.iframe
+                            key="iframe"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.2 }}
+                            className="w-full h-full"
+                            src="https://www.youtube.com/embed/TarFvVhdXus?autoplay=1"
+                            title="YouTube video player"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
                         />
-                        <button className="absolute max-md:hidden flex items-center justify-center h-[100px] w-[100px] top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white bg-primary hover:cursor-pointer bg-opacity-50 px-4 py-2 rounded-full group-hover:bg-[#D7DED4] transition-colors duration-300">
-                            <FaPlay size={32} className='group-hover:text-[#0E3A27] transition-colors duration-300' />
-                        </button>
-                        <button className="absolute md:hidden flex items-center justify-center h-[50px] w-[50px] top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white bg-primary hover:cursor-pointer bg-opacity-50 px-4 py-2 rounded-full group-hover:bg-[#D7DED4] transition-colors duration-300">
-                            <FaPlay size={24} className='group-hover:text-[#0E3A27] transition-colors duration-300' />
-                        </button>
-                    </div>
-                ) : (
-                    <iframe
-                        className="w-full h-full"
-                        src="https://www.youtube.com/embed/TarFvVhdXus?autoplay=1"
-                        title="YouTube video player"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                    />
-                )}
+                    )}
+                </AnimatePresence>
             </div>
         </div>
     );

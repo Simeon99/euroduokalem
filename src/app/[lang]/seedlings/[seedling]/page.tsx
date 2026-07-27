@@ -1,6 +1,14 @@
 import React from 'react';
 import Seedling from '@/app/components/Seedling';
 import { getDictionary, Locale } from '../../dictionaries';
+import JsonLd from '@/app/components/JsonLd';
+import {
+  SITE_URL,
+  buildAlternates,
+  ogLocale,
+  breadcrumbSchema,
+  productSchema,
+} from '@/lib/structuredData';
 
 interface PageProps {
   params: Promise<{
@@ -62,9 +70,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
     title: t.seo.seedling[fruitName].title,
     description: t.seo.seedling[fruitName].description,
     keywords: t.seo.seedling[fruitName].keywords,
+    alternates: buildAlternates(lang, `/seedlings/${seedling}`),
     openGraph: {
       title: t.seo.seedling[fruitName].openGraph.title,
       description: t.seo.seedling[fruitName].openGraph.description,
+      locale: ogLocale(lang),
+      url: `${SITE_URL}/${lang}/seedlings/${seedling}`,
+      type: 'website',
+      siteName: 'Euro Duo Kalem',
       images: [
         {
           url: selectedImage,
@@ -81,9 +94,31 @@ export default async function FruitPage({ params }: PageProps) {
   const { lang, seedling } = await params;
   const t = await getDictionary(lang);
 
+  const fruitName = seedling as SeedlingKey;
+  const meta = t.seo.seedling[fruitName];
+  const canonical = `${SITE_URL}/${lang}/seedlings/${seedling}`;
+
+  const jsonLd = meta
+    ? [
+        productSchema({
+          name: meta.title,
+          description: meta.description,
+          image: fruitImages[fruitName],
+          url: canonical,
+          category: 'Fruit tree seedlings',
+        }),
+        breadcrumbSchema([
+          { name: 'Euro Duo Kalem', url: `${SITE_URL}/${lang}` },
+          { name: t.footer.seedlings, url: `${SITE_URL}/${lang}/seedlings` },
+          { name: meta.title, url: canonical },
+        ]),
+      ]
+    : null;
+
   return (
     <div className="flex justify-center px-4">
       <div className="max-w-screen-sw w-full">
+        {jsonLd && <JsonLd data={jsonLd} />}
         <Seedling fruit={seedling} lang={lang} t={t} />
       </div>
     </div>

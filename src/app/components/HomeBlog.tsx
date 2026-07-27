@@ -5,35 +5,35 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 
 const HomeBlog = () => {
     const params = useParams();
     const lang = params?.lang as string;
 
-    const [suggested, setSuggested] = useState<BlogPost[] | null>();
-
-    async function fetchBlogPost() {
-        try {
-            const res = await fetch(`/api/suggestedBlogs?lang=${lang}&blogIds=2,3,4`);
-            const suggestedRes = await res.json();
-            setSuggested(suggestedRes);
-            console.log(suggested)
-        } catch (e) {
-            console.log("Error: ", e)
-        }
-        finally {
-
-        }
-
-    }
+    const [suggested, setSuggested] = useState<BlogPost[] | null>(null);
 
     useEffect(() => {
+        async function fetchBlogPost() {
+            try {
+                const res = await fetch(`/api/suggestedBlogs?lang=${lang}&blogIds=2,3,4`);
+                const suggestedRes = await res.json();
+                setSuggested(suggestedRes);
+            } catch (e) {
+                console.error('Error fetching suggested blogs:', e);
+            }
+        }
+
         fetchBlogPost();
-    }, [])
+    }, [lang])
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ">
-            
+        <motion.div
+            initial={false}
+            animate={{ opacity: suggested ? 1 : 0 }}
+            transition={{ duration: 0.3 }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 "
+        >
             {suggested && suggested.map((post, index) => (
                 <Link
                     key={index}
@@ -53,7 +53,7 @@ const HomeBlog = () => {
                     </div>
                 </Link>
             ))}
-        </div>
+        </motion.div>
     );
 };
 

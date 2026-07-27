@@ -30,7 +30,7 @@ const Footer = ({ t }: { t: Translation }) => {
 
           <Image
             src={'/images/home/logo-footer.svg'}
-            alt={"Logo"}
+            alt={"Euro Duo Kalem"}
             width={110}
             height={70}
           // className="w-[250px] h-[100px] object-cover"
@@ -66,22 +66,22 @@ const Footer = ({ t }: { t: Translation }) => {
                 <div className='flex flex-row items-center gap-4'>
                   <Image
                     src={'/images/home/mail-icon.svg'}
-                    alt={"Instagram"}
+                    alt=""
                     width={30}
                     height={30}
                   />
-                  <span className='font-heading font-bold text-secondary-light text-[24px] max-md:text-[18px] '>info@euroduokalem.com</span>
+                  <a href="mailto:info@euroduokalem.com" className='font-heading font-bold text-secondary-light text-[24px] max-md:text-[18px] '>info@euroduokalem.com</a>
                 </div>
                 {/* </Link> */}
                 {/* <Link href={' '} className=''> */}
                 <div className='flex flex-row items-center gap-4 text-secondary-light hover:opacity-60'>
                   <Image
                     src={'/images/home/phone-icon.svg'}
-                    alt={"Phone"}
+                    alt=""
                     width={30}
                     height={30}
                   />
-                  <a href="tel:+1234567890" className='font-heading font-bold text-secondary-light text-[24px] max-md:text-[18px] '>+381 63 684 953</a>
+                  <a href="tel:+38163684953" className='font-heading font-bold text-secondary-light text-[24px] max-md:text-[18px] '>+381 63 684 953</a>
                 </div>
                 {/* </Link> */}
 
@@ -94,7 +94,7 @@ const Footer = ({ t }: { t: Translation }) => {
               <div className='flex flex-row items-center gap-4 text-secondary-light hover:opacity-60'>
                 <Image
                   src={'/images/home/adress-icon.svg'}
-                  alt={"Instagram"}
+                  alt=""
                   width={30}
                   height={30}
                 />
@@ -106,27 +106,35 @@ const Footer = ({ t }: { t: Translation }) => {
             </div>
             <div className='flex flex-col items-baseline   max-md:pt-4 max-md:gap-4'>
               <span className='font-light opacity-60 text-secondary-light text-[24px] max-md:text-[18px] md:mb-4'>{t.footer.social}</span>
-              <div className='flex flex-row items-baseline gap-4 z-50'>
-                <a href={'https://www.instagram.com/euroduokalem/'} target="_blank" className='hover:opacity-60'>
+              <div className='flex flex-row items-center gap-2 z-50'>
+                <a
+                  href={'https://www.instagram.com/euroduokalem/'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className='inline-flex items-center justify-center w-11 h-11 hover:opacity-60'
+                >
                   <Image
                     src={'/images/home/instagram-icon.svg'}
-                    alt={"Instagram"}
-
+                    alt=""
                     width={30}
                     height={30}
-                  // className="w-full h-full object-cover"
                   />
                 </a>
-                <a href={'https://www.facebook.com/profile.php?id=61566524104473'} target="_blank" className=' hover:opacity-60'>
+                <a
+                  href={'https://www.facebook.com/profile.php?id=61566524104473'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className='inline-flex items-center justify-center w-11 h-11 hover:opacity-60'
+                >
                   <Image
                     src={'/images/home/facebook-icon.svg'}
-                    alt={"Facebook"}
+                    alt=""
                     width={30}
                     height={30}
-                  // className="w-full h-full object-cover"
                   />
                 </a>
-
               </div>
             </div>
           </div>
@@ -134,7 +142,7 @@ const Footer = ({ t }: { t: Translation }) => {
         <div className='absolute md:top-0 max-md:bottom-0'>
           <Image
             src={'/images/home/logo-footer-loght.svg'}
-            alt={"Logo"}
+            alt=""
             width={200}
             height={200}
             className="w-full h-full object-cover "

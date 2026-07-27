@@ -3,6 +3,8 @@ import "../globals.css";
 import { getDictionary, Locale } from "./dictionaries";
 import ClientLayout from "./ClientLayout";
 import Script from "next/script";
+import JsonLd from "../components/JsonLd";
+import { SITE_URL, buildAlternates, ogLocale, organizationSchema, websiteSchema } from "@/lib/structuredData";
 
 interface PageProps {
   params: Promise<{
@@ -16,21 +18,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   const t = await getDictionary(lang);
 
   return {
-    metadataBase: new URL("https://euroduokalem.com"),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: t.seo.home.title,
-      template: '%s | Euro duo kalem',
+      template: '%s | Euro Duo Kalem',
     },
     description: t.seo.home.description,
     keywords: t.seo.home.keywords,
-    alternates: {
-       canonical: `/${lang}`,
-      languages: {
-        sr: '/sr',
-        en: '/en',
-        ru: '/ru',
-      },
-    },
+    alternates: buildAlternates(lang, ''),
     robots: {
       index: true,
       follow: true,
@@ -41,14 +36,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
     openGraph: {
       title: t.seo.home.title,
       description: t.seo.home.description,
-      locale: lang,
-      url: `/${lang}`,
-      siteName: 'Euro duo kalem',
+      locale: ogLocale(lang),
+      url: `${SITE_URL}/${lang}`,
+      siteName: 'Euro Duo Kalem',
       type: 'website',
       images: [
         {
-          url: `/images/seo/thumbnail.jpg`,
-          secureUrl: '/images/seo/thumbnail.jpg',
+          url: `${SITE_URL}/images/seo/thumbnail.jpg`,
+          secureUrl: `${SITE_URL}/images/seo/thumbnail.jpg`,
           width: 1200,
           height: 630,
           alt: t.seo.home.title,
@@ -98,6 +93,7 @@ export default async function RootLayout({ children, params }: PageProps) {
         />
       </head>
       <body className="antialiased">
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <ClientLayout t={t}>
           {children}
         </ClientLayout>

@@ -11,7 +11,7 @@
     "title": "Seedlings that bring \nabundant harvests and \na secure future!",
     "titleBtn": "Our seedlings",
     "stats": {
-      "varieties":"Varieties",
+      "varieties": "Varieties",
       "trees": "Trees shipped",
       "countries": "Countries"
     },
@@ -88,6 +88,36 @@
     },
     "blog": {
       "title": "Our blog"
+    },
+    "whyUs": {
+      "title": "Why choose us",
+      "subtitle": "Two decades of experience behind every seedling we grow."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "cta": "Still have a question? Contact us",
+      "items": [
+        {
+          "q": "Which fruit species do you offer?",
+          "a": "Our nursery grows certified seedlings of apples, pears, plums, sweet and sour cherries, apricots, peaches, nectarines, quinces, hazelnuts, walnuts, grapevines and more — from early to late-ripening varieties on carefully selected rootstocks."
+        },
+        {
+          "q": "Are your seedlings certified?",
+          "a": "Yes. Every seedling comes with a certificate of origin, phytosanitary approval and guaranteed varietal purity, so you receive healthy, true-to-type planting material with stable yields."
+        },
+        {
+          "q": "Do you deliver, and where?",
+          "a": "We organize safe transport of seedlings across Serbia and abroad, following optimal storage and shipping conditions so the plants arrive fresh and ready for planting."
+        },
+        {
+          "q": "How do I place an order?",
+          "a": "Get in touch through the contact form below, by phone or by email. Tell us which species, varieties and quantities you need and we will prepare an offer and delivery details for you."
+        },
+        {
+          "q": "Can you help me choose the right variety?",
+          "a": "Absolutely. Our team advises on the varieties and rootstocks best suited to your soil, climate, market and production goals — from the first planting all the way to harvest."
+        }
+      ]
     }
   },
   "seedlings": {
@@ -102,7 +132,8 @@
         "In addition to selling seedlings, we also provide <strong>expert advice, planting and care recommendations</strong>, as well as the option to deliver seedlings across Serbia and abroad.",
         "👉 Check out our recommended products and equipment for planting, protection, and orchard maintenance - <strong>find everything you need in one place</strong>."
       ]
-    }
+    },
+    "noResults": "No results for the entered term."
   },
   "seedling": {
     "characteristics": "Variety characteristics",
@@ -222,7 +253,7 @@
       ]
     },
     "seedlings": {
-      "title": "Seedling Offer",
+      "title": "Fruit Seedlings for Sale — Wholesale Catalog",
       "description": "Explore our extensive selection of fruit tree seedlings: apples, pears, plums, apricots, peaches, and other varieties suitable for consumption, processing, and export. All seedlings are high-quality, certified, and available for delivery across Europe, Russia, and worldwide.",
       "keywords": [
         "fruit seedlings",
@@ -660,7 +691,7 @@
       }
     },
     "about": {
-      "title": "About Us | Euro Duo Kalem",
+      "title": "About Us — Fruit Seedling Nursery in Serbia",
       "description": "Learn more about our team, experience, and the quality seedlings we have been offering for over a decade.",
       "keywords": [
         "fruit seedlings",

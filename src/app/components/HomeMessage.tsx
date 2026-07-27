@@ -34,13 +34,13 @@ const HomeMessage = ({ t }: { t: Translation }) => {
                             fill
                             sizes="100vw"
                             priority={i === 0}
-                            className={`absolute inset-0 object-cover transition-opacity duration-1300 ease-in-out
+                            className={`absolute inset-0 object-cover transition-opacity duration-[1300ms] ease-in-out
                 ${i === index ? "opacity-100" : "opacity-0"}`}
                         />
                     ))}
                 </div>
                 <div className='h-[685px] max-md:h-[300px] bg-secondary-light rounded-xl -ml-5 max-md:ml-0 max-md:-mt-5 z-20 flex flex-col justify-center'>
-                    <p className='text-primary font-heading text-[48px] max-w-[650px] px-8 max-lsw:text-[36px] max-md:text-[24px]'>{t.home.message}</p>
+                    <p className='text-primary font-heading text-5xl max-w-[650px] px-8 max-lsw:text-4xl max-md:text-2xl'>{t.home.message}</p>
                 </div>
             </div>
         </div>

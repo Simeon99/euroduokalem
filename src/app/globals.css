@@ -32,9 +32,20 @@
   --color-primary: #0E3A27;
   --color-secondary: #D7DED4;
   --color-secondary-transparent: rgba(215, 222, 212, 0.3);
+  --color-primary-transparent: rgba(14, 58, 39, 0.5);
   --color-secondary-light: #F6F8F5;
   --color-orange: #D7740A;
   --color-orange-hover: #fd8a0f;
+  /* Deeper orange for solid white-on-orange fills (buttons): #D7740A only
+     measures ~3.3:1 with white text, below WCAG AA's 4.5:1 for normal text.
+     These two shades keep the same hue but pass AA, so brand color elsewhere
+     (icons, links, the lighter --color-orange) is untouched. */
+  --color-orange-deep: #AA5806;
+  --color-orange-deep-hover: #B65E08;
+  /* Anniversary-badge accent introduced in the hero; formalized as a token
+     so it's part of the system instead of an inline one-off. */
+  --color-gold: #D8B260;
+  --color-gold-transparent: rgba(216, 178, 96, 0.28);
   --foreground: #171717;
 }
 
@@ -63,6 +74,29 @@
   .text-orange {
     color: var(--color-orange);
   }
+  .bg-gold {
+    background-color: var(--color-gold);
+  }
+  .text-gold {
+    color: var(--color-gold);
+  }
+}
+
+/* Shared section-heading rhythm: every top-level home-page section title
+   should scale identically instead of each component picking its own
+   arbitrary pixel value or breakpoint step. */
+.section-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+  font-size: 3.75rem; /* text-6xl */
+}
+@media (max-width: 1080px) {
+  .section-heading { font-size: 3rem; } /* max-lsw:text-5xl */
+}
+@media (max-width: 768px) {
+  .section-heading { font-size: 2.25rem; } /* max-md:text-4xl */
 }
 
 @theme {
@@ -175,4 +209,15 @@ body {
 .animate-wave { animation: wave 12s ease-in-out infinite alternate; }
 .animate-wave-slow { animation: wave-slow 16s ease-in-out infinite alternate; }
 
-
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-pulse-slow,
+  .animate-pulse-slower,
+  .animate-revolve,
+  .animate-wave,
+  .animate-wave-slow,
+  .animate-slide-in-left,
+  .animate-slide-in-right {
+    animation: none;
+  }
+}

@@ -21,20 +21,20 @@ const Seedlings = ({ lang, t }: { lang: string, t: Translation }) => {
     const [loading, setLoading] = useState<boolean>(false);
     const [searchTerm, setSearchTerm] = useState<string>("");
 
-    async function fetchData() {
-        setLoading(true);
-        try {
-            const res = await fetch(`/api/seedlings?lang=${lang}`);
-            const seedlings = await res.json();
-            setData(seedlings);
-        } catch (e) {
-            console.error('Error fetching seedlings:', e);
-        } finally {
-            setLoading(false);
-        }
-    }
-
     useEffect(() => {
+        async function fetchData() {
+            setLoading(true);
+            try {
+                const res = await fetch(`/api/seedlings?lang=${lang}`);
+                const seedlings = await res.json();
+                setData(seedlings);
+            } catch (e) {
+                console.error('Error fetching seedlings:', e);
+            } finally {
+                setLoading(false);
+            }
+        }
+
         fetchData();
     }, [lang]);
 
@@ -53,7 +53,7 @@ const Seedlings = ({ lang, t }: { lang: string, t: Translation }) => {
 
             {/* Search input */}
             <div className="relative w-full max-w-md mb-8">
-                <FiSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-primray" size={20} />
+                <FiSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-primary" size={20} />
                 <input
                     type="text"
                     placeholder={t.seedlings.search}
@@ -75,7 +75,7 @@ const Seedlings = ({ lang, t }: { lang: string, t: Translation }) => {
                 <div className='grid grid-cols-4 max-sw:grid-cols-3 max-lsw:grid-cols-2 max-ssw:grid-cols-1 gap-8'>
                     {filteredSeedlings.length === 0 ? (
                         <p className='text-gray-500 text-xl col-span-full text-center'>
-                            {"Nema rezultata za uneti pojam."}
+                            {t.seedlings.noResults}
                         </p>
                     ) : (
                         filteredSeedlings.map(seedling => (

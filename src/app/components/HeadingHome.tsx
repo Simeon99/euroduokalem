@@ -29,7 +29,7 @@ const HeadingHome = ({ t }: { t: Translation }) => {
                             className="object-contain  top-9 right-9 msw:hidden"
                             priority
                         />
-                        <h2 className='font-heading text-6xl text-primary  py-8 max-lsw:text-5xl max-md:text-4xl font-bold text-center line max-w-[700px]'>{t.home.heading}</h2>
+                        <h2 className='section-heading py-8 text-center max-w-[700px]'>{t.home.heading}</h2>
 
                     </div>
                     <p className='text-center max-ssw:text-justify text-[24px] max-md:text-[20px] max-w-[70%] max-md:max-w-full'>

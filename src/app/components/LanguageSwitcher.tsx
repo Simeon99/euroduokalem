@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 import { GrLanguage } from "react-icons/gr";
 
@@ -42,9 +43,11 @@ export default function LangSwitcher() {
             <div className="relative inline-block text-left max-md:hidden">
                 <button
                     onClick={() => setOpen(!open)}
-                    className="hover:cursor-pointer inline-flex items-center gap-2 justify-center w-full rounded-md border border-[#0E3A27] md:shadow-sm px-4 py-2  text-sm font-medium text-primary hover:bg-[var(--color-secondary-transparent)] hover:backdrop-blur-md"
+                    aria-haspopup="listbox"
+                    aria-expanded={open}
+                    className="hover:cursor-pointer inline-flex items-center gap-2 justify-center w-full rounded-md border border-[var(--color-primary)] md:shadow-sm px-4 py-2  text-sm font-medium text-primary hover:bg-[var(--color-secondary-transparent)] hover:backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-primary)]"
                 >
-                    <GrLanguage color='#0E3A27' className='max-md:hidden' />
+                    <GrLanguage className='max-md:hidden text-primary' />
 
                     {currentLang.toUpperCase()}
                     <svg
@@ -62,14 +65,22 @@ export default function LangSwitcher() {
                     </svg>
                 </button>
 
+                <AnimatePresence>
                 {open && (
-                    <div className="absolute right-0 mt-2 w-28 rounded-md shadow-lg bg-[#D7DED4] text-[#0E3A27]  z-50">
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95, y: -4 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.95, y: -4 }}
+                        transition={{ duration: 0.15 }}
+                        style={{ transformOrigin: 'top right' }}
+                        className="absolute right-0 mt-2 w-28 rounded-md shadow-lg bg-[var(--color-secondary)] text-[var(--color-primary)] z-50"
+                    >
                         <div className="py-1">
                             {availableLangs.map((lang) => (
                                 <button
                                     key={lang}
                                     onClick={() => changeLanguage(lang)}
-                                    className={`block hover:cursor-pointer px-4 py-2 text-sm w-full text-left ${currentLang === lang ? 'bg-[#0E3A27] text-[#F6F8F5] font-semibold' : 'hover:bg-[#F6F8F5]'
+                                    className={`block hover:cursor-pointer px-4 py-2 text-sm w-full text-left ${currentLang === lang ? 'bg-[var(--color-primary)] text-[var(--color-secondary-light)] font-semibold' : 'hover:bg-[var(--color-secondary-light)]'
                                         }`}
                                 >
                                     <div className='flex flex-row items-center gap-4'>
@@ -79,7 +90,7 @@ export default function LangSwitcher() {
                                                     src="/images/home/united-kingdom.png"
                                                     width={20}
                                                     height={20}
-                                                    alt="Picture of the author"
+                                                    alt=""
                                                 />
                                             </>
                                             : lang.toUpperCase() === 'SR' ?
@@ -88,7 +99,7 @@ export default function LangSwitcher() {
                                                         src="/images/home/serbia.png"
                                                         width={20}
                                                         height={20}
-                                                        alt="Picture of the author"
+                                                        alt=""
                                                     />
                                                 </> :
                                                 <>
@@ -96,7 +107,7 @@ export default function LangSwitcher() {
                                                         src="/images/home/square.png"
                                                         width={20}
                                                         height={20}
-                                                        alt="Picture of the author"
+                                                        alt=""
                                                     />
                                                 </>}
                                         {lang.toUpperCase()}
@@ -104,8 +115,9 @@ export default function LangSwitcher() {
                                 </button>
                             ))}
                         </div>
-                    </div>
+                    </motion.div>
                 )}
+                </AnimatePresence>
             </div>
             {/* Mobile */}
             <div className='md:hidden '>
@@ -124,7 +136,7 @@ export default function LangSwitcher() {
                                             src="/images/home/united-kingdom.png"
                                             width={20}
                                             height={20}
-                                            alt="Picture of the author"
+                                            alt=""
                                         />
                                     </>
                                     : lang.toUpperCase() === 'SR' ?
@@ -133,7 +145,7 @@ export default function LangSwitcher() {
                                                 src="/images/home/serbia.png"
                                                 width={20}
                                                 height={20}
-                                                alt="Picture of the author"
+                                                alt=""
                                             />
                                         </> :
                                         <>
@@ -141,7 +153,7 @@ export default function LangSwitcher() {
                                                 src="/images/home/square.png"
                                                 width={20}
                                                 height={20}
-                                                alt="Picture of the author"
+                                                alt=""
                                             />
                                         </>}
                                 {lang.toUpperCase()}

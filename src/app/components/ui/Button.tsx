@@ -4,7 +4,7 @@ import React from 'react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   label: string;
-  variant?: 'primary' | 'secondary' | 'contact';
+  variant?: 'primary' | 'secondary' | 'ghost';
   isLoading?: boolean;
 }
 
@@ -16,19 +16,21 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseClasses =
-    `px-10 max-xsw:px-4  py-4 rounded-xl text-[20px] font-semibold transition-all duration-300 ${disabled ? '': 'active:scale-95'} `;
+    `px-10 max-xsw:px-4 py-4 rounded-xl text-xl font-semibold transition-all duration-300
+     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-orange-deep)]
+     ${disabled ? '' : 'active:scale-95 hover:-translate-y-0.5 hover:shadow-lg'}`;
 
   const variants = {
-    primary: `bg-orange text-white ${disabled ? '': 'hover:bg-[var(--color-orange-hover)]'}`,
+    // #D7740A (--color-orange) only measures ~3.3:1 with white text; the
+    // deep/deep-hover pair keeps the same hue at AA-passing contrast.
+    primary: `bg-[var(--color-orange-deep)] text-white ${disabled ? '' : 'hover:bg-[var(--color-orange-deep-hover)]'}`,
     secondary: `text-[var(--color-primary)] border border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-[var(--color-secondary-light)]`,
-    contact: `bg-gray-100 text-[var(--color-primary)] 
-            hover:bg-gray-200 
-            text-[var(--color-primary)]
-            border border-gray-300 
-            shadow-sm`,
+    // Light/glass button for use over photography (the hero), not tied to
+    // any specific section — kept visually distinct from the solid CTAs.
+    ghost: `bg-gray-100 text-[var(--color-primary)] hover:bg-gray-200 border border-gray-300 shadow-sm`,
   };
 
-  const disabledClasses = `opacity-50 cursor-not-allowed  ${disabled ? '' : 'hover:scale-100 hover:bg-inherit'} `;
+  const disabledClasses = `opacity-50 cursor-not-allowed ${disabled ? '' : 'hover:scale-100 hover:bg-inherit'}`;
 
   return (
     <button

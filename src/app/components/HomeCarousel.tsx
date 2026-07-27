@@ -8,21 +8,10 @@ import { useParams, usePathname } from 'next/navigation';
 import Link from 'next/link';
 
 interface HomeCarouselProps {
-    data: HomeCaraouselData[];
     currentCard: number;
     setCurrentCard: (value: number) => void;
     t: Translation;
 }
-
-interface HomeCaraouselData {
-    image: string;
-    title: string;
-    text: string;
-
-
-}
-
-// const dmSans = DM_Sans({ subsets: ['latin'] })
 
 const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard, t }) => {
 
@@ -32,11 +21,6 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
     const pathname = usePathname()?.substring(1);
     const [isHovered, setIsHovered] = useState({ item: 0, hover: false });
     const [carouselSize, setCarouselSize] = useState({ width: 1004, height: 496 })
-    // const [isOpen, setIsOpen] = useState(false);
-    // const [popUpItems, setPopUpItems] = useState({
-    //     title: '',
-    //     text: ''
-    // });
     const carouselRef = useRef<HTMLDivElement | null>(null)
     const carouselSmall = useRef<HTMLDivElement | null>(null)
     const touchStartX = useRef(0)
@@ -150,14 +134,14 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
                                         </div>
                                         <Image
                                             className='absolute bottom-0 left-6 max-md:hidden max-lsw: '
-                                            alt={`carousel-image-${0}`}
+                                            alt={`${i.tittle} seedlings`}
                                             width={300}
                                             height={300}
                                             src={i.src}
                                         />
                                         <Image
                                             className='absolute bottom-0 md:hidden max-lsw: '
-                                            alt={`carousel-image-${0}`}
+                                            alt={`${i.tittle} seedlings`}
                                             width={150}
                                             height={300}
                                             src={i.src}
@@ -250,7 +234,7 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
 
                                             <Image
                                                 className='max-lsw: max-lsw: '
-                                                alt={`carousel-image-${0}`}
+                                                alt={`${i.tittle} seedlings`}
                                                 width={170}
                                                 height={300}
                                                 src={i.src}

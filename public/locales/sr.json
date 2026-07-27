@@ -88,6 +88,36 @@
     },
     "blog": {
       "title": "Naš blog"
+    },
+    "whyUs": {
+      "title": "Zašto izabrati nas",
+      "subtitle": "Dve decenije iskustva iza svake sadnice koju uzgajamo."
+    },
+    "faq": {
+      "title": "Često postavljana pitanja",
+      "cta": "Imaš još pitanja? Kontaktiraj nas",
+      "items": [
+        {
+          "q": "Koje vrste voća nudite?",
+          "a": "U našem rasadniku uzgajamo sertifikovane sadnice jabuke, kruške, šljive, trešnje i višnje, kajsije, breskve, nektarine, dunje, leske, oraha, vinove loze i drugih vrsta — od ranih do poznih sorti na pažljivo odabranim podlogama."
+        },
+        {
+          "q": "Da li su vaše sadnice sertifikovane?",
+          "a": "Da. Svaka sadnica dolazi sa sertifikatom o poreklu, fitosanitarnom dozvolom i garantovanom sortnom čistoćom, tako da dobijate zdrav i sortno ispravan sadni materijal sa stabilnim prinosom."
+        },
+        {
+          "q": "Da li vršite isporuku i gde?",
+          "a": "Organizujemo bezbedan transport sadnica širom Srbije i u inostranstvo, uz optimalne uslove čuvanja i otpreme, tako da biljke stižu sveže i spremne za sadnju."
+        },
+        {
+          "q": "Kako da poručim sadnice?",
+          "a": "Javite nam se putem kontakt forme ispod, telefonom ili mejlom. Recite nam koje vrste, sorte i količine vam trebaju i pripremićemo ponudu i detalje isporuke."
+        },
+        {
+          "q": "Da li mi možete pomoći pri izboru sorte?",
+          "a": "Naravno. Naš tim savetuje o sortama i podlogama koje najbolje odgovaraju vašem zemljištu, klimi, tržištu i ciljevima proizvodnje — od prve sadnje pa sve do berbe."
+        }
+      ]
     }
   },
   "seedlings": {
@@ -102,7 +132,8 @@
         "Pored same prodaje sadnica, nudimo i <strong>stručne savete, preporuke za sadnju i negu</strong>, kao i mogućnost isporuke sadnica širom Srbije i inostranstva.",
         "👉 Pogledajte i naše preporučene proizvode i opremu za sadnju, zaštitu i održavanje voćnjaka – <strong>pronađite sve što vam je potrebno na jednom mestu</strong>."
       ]
-    }
+    },
+    "noResults": "Nema rezultata za uneti pojam."
   },
   "seedling": {
     "characteristics": "Karakteristike sorte",
@@ -222,7 +253,7 @@
       ]
     },
     "seedlings": {
-      "title": "Ponuda sadnica",
+      "title": "Voćne sadnice na prodaju — Veleprodajni katalog",
       "description": "Pogledajte našu bogatu ponudu voćnih sadnica: jabuka, krušaka, šljiva, kajsija, breskvi i drugih sorti, pogodnih za konzumaciju, preradu i izvoz. Sve sadnice su visokog kvaliteta, sa sertifikatom i dostupne za isporuku širom Evrope, Rusije i sveta.",
       "keywords": [
         "sadnice voća",
@@ -660,7 +691,7 @@
       }
     },
     "about": {
-      "title": "O nama | Euro Duo Kalem",
+      "title": "O nama — Rasadnik voćnih sadnica",
       "description": "Saznajte više o našem timu, iskustvu i kvalitetu sadnica koje nudimo više od decenije.",
       "keywords": [
         "voćne sadnice",

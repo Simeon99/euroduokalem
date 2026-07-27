@@ -2,6 +2,9 @@
 
 import Image from 'next/image';
 import React, { useEffect, useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { LuAward } from 'react-icons/lu';
+import { IoIosArrowDown } from 'react-icons/io';
 import { Translation } from '../[lang]/dictionaries';
 import { formatTextWithBreaks } from './ui/SplitText';
 import Button from './ui/Button';
@@ -22,8 +25,13 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
     const router = useRouter();
     const { scrollTo } = useNavbar();
     const pathname = usePathname();
+    const prefersReducedMotion = useReducedMotion();
 
     const { start, complete } = useLoadingBar({ color: 'orange', height: 2 });
+
+    // Serbian is written in both scripts; sr-RS formats compact numbers in
+    // Cyrillic ("4 мил."). sr-Latn keeps the site's Latin script ("4 mil.").
+    const numberLocale = lang === 'sr' ? 'sr-Latn' : lang === 'ru' ? 'ru-RU' : 'en';
 
     const handleClick = () => {
         start();
@@ -64,12 +72,21 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
         }
     };
 
+    const stats = [
+        { k: t.home?.stats?.varieties ?? 'Varieties', to: 150, suffix: '+' },
+        { k: t.home?.stats?.trees ?? 'Trees shipped', to: 4000000, suffix: '+', compact: true },
+        { k: t.home?.stats?.countries ?? 'Countries', to: 20, suffix: '+' },
+    ];
+
     return (
         <section
             className="relative w-full h-full -mt-[69.35px] overflow-hidden"
             aria-label="Hero section"
+            // Branded backdrop: shown from the very first paint so the hero is a
+            // deep-green gradient (not a white blank) while the photo decodes.
+            style={{ background: 'linear-gradient(155deg, #15563A 0%, #0E3A27 45%, #06180F 100%)' }}
         >
-            {/* BACKDROP: stack all images and cross-fade like in HomeMessage */}
+            {/* BACKDROP: stack all images and cross-fade */}
             <div className="absolute inset-0">
                 <div className="relative w-full h-full">
                     {slides.map((src, i) => (
@@ -96,9 +113,14 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
             </div>
 
             {/* OVERLAYS */}
+            {/* top scrim keeps the glass navbar legible over bright photos */}
             <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent"
+            />
+            <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent"
             />
             <div
                 aria-hidden
@@ -107,47 +129,49 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
 
             {/* CONTENT */}
             <div className="relative z-10 mx-auto flex h-full max-w-screen-2xl items-end">
-                <div className="w-full px-6 pb-10 sm:pb-14 md:pb-16 lg:pb-20 flex flex-col items-end">
+                <div className="w-full px-6 pb-12 sm:pb-16 md:pb-20 lg:pb-24 flex flex-col items-end gap-5">
+                    {/* Anniversary badge (eyebrow) */}
+                    <div
+                        className="inline-flex items-center gap-3 rounded-full border bg-black/35 backdrop-blur-md pl-2 pr-5 py-2 shadow-lg"
+                        style={{ borderColor: 'rgba(216, 178, 96, 0.45)' }}
+                    >
+                        <span className="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-gold text-primary">
+                            <LuAward size={20} />
+                        </span>
+                        <p className="text-white text-sm sm:text-base leading-snug text-right">
+                            <span className="font-bold text-gold">{formatTextWithBreaks(t.home.anniversary)}</span>{' '}
+                            {formatTextWithBreaks(t.home.anniversaryMess)}
+                        </p>
+                    </div>
+
                     <h1
-                        className="font-heading tracking-tight text-right text-secondary-light drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]
-                       text-[clamp(32px,6vw,72px)] leading-[1.05]"
+                        className="font-heading tracking-tight text-right text-secondary-light drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]
+                       text-[clamp(34px,6vw,76px)] leading-[1.03] max-w-[16ch]"
                     >
                         {formatTextWithBreaks(t.home.title)}
                     </h1>
 
-                    <div className=" pt-4 z-20">
-                        <div
-                            className="rounded-2xl border border-white/25 px-5 py-3 backdrop-blur-md shadow-lg"
-                            style={{ backgroundColor: "rgba(216, 178, 96, 0.28)" }} // #d8b260 w/ opacity
-                        >
-                            <p className="text-white text-lg leading-tight">
-                                <span className='font-bold text-[#d8b260] '><b>{formatTextWithBreaks(t.home.anniversary)}</b></span> {formatTextWithBreaks(t.home.anniversaryMess)}
-                            </p>
-                        </div>
-                    </div>
-
                     {/* Stats strip */}
-                    <div className="mt-5 grid w-full max-w-xl grid-cols-3 gap-2 text-center text-white/90">
-                        {[
-                            { k: t.home?.stats?.varieties ?? 'Varieties', to: 150, suffix: '+' },
-                            { k: t.home?.stats?.trees ?? 'Trees shipped', to: 4000000, suffix: '+', compact: true },
-                            { k: t.home?.stats?.countries ?? 'Countries', to: 20, suffix: '+' },
-                        ].map((item) => (
-                            <div key={item.k} className="rounded-xl bg-black/30 backdrop-blur-[2px] p-3">
+                    <div className="grid w-full max-w-xl grid-cols-3 gap-3 text-center">
+                        {stats.map((item) => (
+                            <div
+                                key={item.k}
+                                className="rounded-2xl border border-white/15 bg-black/25 backdrop-blur-md px-3 py-4"
+                            >
                                 <CountUp
                                     to={item.to}
                                     suffix={item.suffix}
                                     compact={item.compact}
-                                    locale={lang === 'sr' ? 'sr-RS' : lang === 'ru' ? 'ru-RU' : 'en'}
-                                    className="text-xl font-bold sm:text-2xl"
-                                    durationMs={700}
+                                    locale={numberLocale}
+                                    className="block font-heading text-2xl sm:text-3xl font-bold text-white"
+                                    durationMs={900}
                                 />
-                                <div className="text-[13px] sm:text-sm">{item.k}</div>
+                                <div className="mt-1 text-xs sm:text-sm text-white/70">{item.k}</div>
                             </div>
                         ))}
                     </div>
 
-                    <div className="mt-6 flex justify-start gap-4">
+                    <div className="mt-1 flex justify-end gap-4">
                         <Button
                             label={t.home.titleBtn}
                             onClick={handleClick}
@@ -159,11 +183,21 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
                                 handleScroll('contact');
                             }}
                             aria-label={t.home.contactBtn ?? 'Contact'}
-                            variant="contact"
+                            variant="ghost"
                         />
                     </div>
                 </div>
             </div>
+
+            {/* Scroll cue (desktop only, subtle) */}
+            <motion.div
+                aria-hidden
+                className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-white/60 max-md:hidden"
+                animate={prefersReducedMotion ? { opacity: 0.6 } : { opacity: [0.35, 0.85, 0.35], y: [0, 8, 0] }}
+                transition={prefersReducedMotion ? undefined : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            >
+                <IoIosArrowDown size={30} />
+            </motion.div>
 
             {/* GRAIN */}
             <div

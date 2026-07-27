@@ -1,4 +1,5 @@
 import Contact from "../components/Contact";
+import Faq from "../components/Faq";
 import HeaderLabel from "../components/HeaderLabel";
 import HeadingHome from "../components/HeadingHome";
 import HomeBlog from "../components/HomeBlog";
@@ -6,7 +7,9 @@ import HomeMessage from "../components/HomeMessage";
 import HomeProducts from "../components/HomeProducts";
 import HomeSeedlings from "../components/HomeSeedlings";
 import Landing from "../components/Landing";
+import WhyChooseUs from "../components/WhyChooseUs";
 import YouTubeVideo from "../components/YouTubeVideo";
+import Reveal from "../components/ui/Reveal";
 
 import { getDictionary, Locale } from "./dictionaries";
 
@@ -21,40 +24,43 @@ export default async function Home({ params }: PageProps) {
   const t = await getDictionary(lang);
 
   return (
-    <div className="">
-      <div className=" top-0 w-full h-[100dvh]">
+    <div>
+      <div className="top-0 w-full h-[100dvh]">
         <Landing t={t} />
       </div>
-      <div className="">
-        <HeaderLabel t={t} />
+      <HeaderLabel t={t} />
+      <Reveal>
         <HeadingHome t={t} />
-      </div>
-      <div className="overflow-hidden py-[60px] bg-white md:py-[140px]">
+      </Reveal>
+      <Reveal className="overflow-hidden py-[60px] bg-white md:py-[140px]">
         <HomeProducts t={t} />
-      </div>
-      <div className="">
+      </Reveal>
+      <Reveal>
+        <WhyChooseUs t={t} />
+      </Reveal>
+      <Reveal>
         <HomeSeedlings t={t} />
-      </div>
-      <div className="pt-[140px] pb-[140px] bg-white">
+      </Reveal>
+      <Reveal className="pt-[140px] pb-[140px] bg-white">
         <HomeMessage t={t} />
-      </div>
-      {/* <div className=" pb-[140px] bg-white">
-        <SlowCarousel />
-      </div> */}
-      <div className="pb-[140px] bg-white">
+      </Reveal>
+      <Reveal className="pb-[140px] bg-white">
         <YouTubeVideo t={t}/>
-      </div>
-      <div  className="">
+      </Reveal>
+      <Reveal className="py-[140px] bg-white">
+        <Faq t={t} />
+      </Reveal>
+      <Reveal>
         <Contact t={t} />
-      </div>
-      <div className="py-[140px] bg-white px-4">
-        <div  className="max-w-screen-sw  w-full  mx-auto flex flex-col gap-8">
-          <h2  className='font-heading text-6xl text-primary   max-lsw:text-5xl max-md:text-4xl font-bold line'>
+      </Reveal>
+      <Reveal className="py-[140px] bg-white px-4">
+        <div className="max-w-screen-sw w-full mx-auto flex flex-col gap-8">
+          <h2 className='section-heading'>
             {t.home.blog.title}
           </h2>
           <HomeBlog />
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 }

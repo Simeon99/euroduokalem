@@ -1,6 +1,7 @@
 import BlogPostsHeading from '@/app/components/BlogPostsHeading'
 import React from 'react'
 import { getDictionary, Locale } from '../dictionaries';
+import { SITE_URL, buildAlternates, ogLocale } from '@/lib/structuredData';
 
 interface PageProps {
     params: Promise<{
@@ -16,25 +17,18 @@ export async function generateMetadata({ params }: PageProps) {
         title: t.seo.blog.title,
         description: t.seo.blog.description,
         keywords: t.seo.blog.keywords,
-        alternates: {
-            canonical: `https://euroduokalem.com/${lang}/blog`,
-            languages: {
-                sr: 'https://euroduokalem.com/sr/blog',
-                en: 'https://euroduokalem.com/en/blog',
-                ru: 'https://euroduokalem.com/ru/blog',
-            },
-        },
+        alternates: buildAlternates(lang, '/blog'),
         openGraph: {
             title: t.seo.blog.title,
             description: t.seo.blog.description,
-            locale: lang,
-            url: `https://euroduokalem.com/${lang}/blog`,
+            locale: ogLocale(lang),
+            url: `${SITE_URL}/${lang}/blog`,
             type: 'website',
-            siteName: 'Euro duo kalem',
+            siteName: 'Euro Duo Kalem',
             images: [
                 {
-                    url: 'https://euroduokalem.com/images/seo/thumbnailSeedlings.jpg', // prefer JPG
-                    secureUrl: 'https://euroduokalem.com/images/seo/thumbnailSeedlings.jpg',
+                    url: `${SITE_URL}/images/seo/thumbnailSeedlings.jpg`,
+                    secureUrl: `${SITE_URL}/images/seo/thumbnailSeedlings.jpg`,
                     width: 1200,
                     height: 630,
                     alt: t.seo.blog.title,

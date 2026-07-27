@@ -59,7 +59,7 @@ const About = ({ t }: { t: Translation }) => {
                                 <div className='w-full h-[500px]'>
                                     <Image
                                         src="/images/about/procvetaleSadnice.jpeg"         // path to your image in the /public folder
-                                        alt="Apple"
+                                        alt=""
                                         width={400}              // required
                                         height={300}             // required
                                         className="rounded-r-2xl w-full h-full object-cover"   // optional Tailwind class
@@ -68,7 +68,7 @@ const About = ({ t }: { t: Translation }) => {
                                 <div className='w-full h-[500px]'>
                                     <Image
                                         src="/images/about/grozdje.jpeg"         // path to your image in the /public folder
-                                        alt="Apple"
+                                        alt=""
                                         width={400}              // required
                                         height={300}             // required
                                         className="rounded-r-2xl w-full h-full object-cover"   // optional Tailwind class
@@ -119,7 +119,7 @@ const About = ({ t }: { t: Translation }) => {
                                 <div className='w-full h-[500px]'>
                                     <Image
                                         src="/images/about/tresnje.jpg"         // path to your image in the /public folder
-                                        alt="Apple"
+                                        alt=""
                                         width={400}              // required
                                         height={300}             // required
                                         className="rounded-l-2xl w-full h-full object-cover"   // optional Tailwind class
@@ -128,7 +128,7 @@ const About = ({ t }: { t: Translation }) => {
                                 <div className='w-full h-[500px]'>
                                     <Image
                                         src="/images/about/kruske.jpg"         // path to your image in the /public folder
-                                        alt="Apple"
+                                        alt=""
                                         width={400}              // required
                                         height={300}             // required
                                         className="rounded-l-2xl w-full h-full object-cover"   // optional Tailwind class
@@ -144,7 +144,7 @@ const About = ({ t }: { t: Translation }) => {
                             {/* <div className='w-1/3 h-[500px]'>
                                 <Image
                                     src="/images/about/sadnice.jpeg"         // path to your image in the /public folder
-                                    alt="Apple"
+                                    alt=""
                                     width={400}              // required
                                     height={300}             // required
                                     className="rounded-b-2xl w-full h-full object-cover"   // optional Tailwind class
@@ -188,7 +188,7 @@ const About = ({ t }: { t: Translation }) => {
                                 <div className='w-[80%] h-[300px] xsw:h-[400px]'>
                                     <Image
                                         src="/images/about/procvetaleSadnice.jpeg"         // path to your image in the /public folder
-                                        alt="Apple"
+                                        alt=""
                                         width={400}              // required
                                         height={600}             // required
                                         className="rounded-2xl w-full h-full object-cover"   // optional Tailwind class
@@ -210,7 +210,7 @@ const About = ({ t }: { t: Translation }) => {
                                 <div className='w-[80%] h-[300px] xsw:h-[400px]'>
                                     <Image
                                         src="/images/about/tresnje.jpg"         // path to your image in the /public folder
-                                        alt="Apple"
+                                        alt=""
                                         width={400}              // required
                                         height={300}             // required
                                         className="rounded-2xl w-full h-full object-cover"   // optional Tailwind class
@@ -232,7 +232,7 @@ const About = ({ t }: { t: Translation }) => {
                                 <div className='w-[80%] h-[300px] xsw:h-[400px]'>
                                     <Image
                                         src="/images/about/kruske.jpg"         // path to your image in the /public folder
-                                        alt="Apple"
+                                        alt=""
                                         width={400}              // required
                                         height={300}             // required
                                         className="rounded-2xl w-full h-full object-cover"   // optional Tailwind class
@@ -254,7 +254,7 @@ const About = ({ t }: { t: Translation }) => {
                                 <div className='w-[80%] h-[300px] xsw:h-[400px]'>
                                     <Image
                                         src="/images/about/sadnice.jpeg"         // path to your image in the /public folder
-                                        alt="Apple"
+                                        alt=""
                                         width={400}              // required
                                         height={300}             // required
                                         className="rounded-2xl w-full h-full object-cover"   // optional Tailwind class

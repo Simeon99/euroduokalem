@@ -19,12 +19,12 @@ const HomeSeedlings = ({ t }: { t: Translation }) => {
         <div className='flex  justify-center px-4 bg-secondary'>
             <div className='max-w-screen-sw  w-full flex flex-row max-md:flex-col    py-16 max-md:py-2  items-center gap-16 justify-between'>
                 <div className='flex flex-col flex-1 py-8 gap-4'>
-                    <h2 className='font-heading  text-6xl text-primary py-8 max-lsw:text-5xl max-md:text-4xl font-bold '>{t.home.seedlingsTitle}</h2>
+                    <h2 className='section-heading py-8'>{t.home.seedlingsTitle}</h2>
                     {/* Mobile image */}
-                    <div className=" md:hidden relative full h-[500px] overflow-hidden rounded-md shadow-lg">
+                    <div className="md:hidden relative w-full h-[500px] overflow-hidden rounded-xl shadow-lg">
                         <Image
                             src="/images/home/seedling.png"
-                            alt="Example"
+                            alt={t.home.seedlingsTitle}
                             fill
                             className="object-cover"
                             priority
@@ -33,12 +33,12 @@ const HomeSeedlings = ({ t }: { t: Translation }) => {
                     <div className='flex flex-col gap-4 '>
                         {t.home.seedlings.map((i, index) => {
                                 return (
-                                    <div key={index} className='flex flex-row  gap-4'>
-                                        <div className=''>
-                                            <PiChecksBold color='#0E3A27' size={30} />
+                                    <div key={index} className='flex flex-row items-center gap-4'>
+                                        <div className='flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-primary text-secondary-light'>
+                                            <PiChecksBold size={18} />
                                         </div>
                                         <div>
-                                            <p className=' text-[24px] max-md:text-[20px]  '>{splitBold(i)}</p>
+                                            <p className='text-2xl max-md:text-xl'>{splitBold(i)}</p>
                                         </div>
                                     </div>
                                 )
@@ -51,15 +51,15 @@ const HomeSeedlings = ({ t }: { t: Translation }) => {
                 {/* Desktop image */}
                 <div className='max-md:hidden'>
                     <Image
-                        className="rounded-xl shadow-md max-lsw:hidden"
-                        alt={`carousel-image`}
+                        className="rounded-xl shadow-lg max-lsw:hidden"
+                        alt={t.home.seedlingsTitle}
                         width={416}
                         height={566}
                         src={'/images/home/seedling.png'}
                     />
                     <Image
-                        className="rounded-xl shadow-md lsw:hidden"
-                        alt={`carousel-image`}
+                        className="rounded-xl shadow-lg lsw:hidden"
+                        alt={t.home.seedlingsTitle}
                         width={300}
                         height={566}
                         src={'/images/home/seedling.png'}
