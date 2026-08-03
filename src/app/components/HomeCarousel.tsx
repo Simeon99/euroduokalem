@@ -151,8 +151,10 @@ function useSnapTrack(index: number, onIndexChange: (i: number) => void) {
 const TRACK_BASE =
     'h-full flex mr-[calc(50%_-_50vw)] pr-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory ' +
     // overscroll-x-contain also stops a swipe past the last card from
-    // triggering the browser's back-navigation gesture.
-    '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+    // triggering the browser's back-navigation gesture. `no-scrollbar` is the
+    // unlayered class from globals.css, not a Tailwind arbitrary variant —
+    // see the comment there for why the utility form is not safe here.
+    'no-scrollbar';
 
 /**
  * Cards sit slightly narrower than the track so the next one peeks in. The

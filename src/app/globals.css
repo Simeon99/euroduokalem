@@ -36,6 +36,24 @@
     scrollbar-color: var(--color-primary) var(--color-secondary);
   }
 }
+
+/* Opt-out for scroll containers that navigate by swipe or by buttons, where a
+   scrollbar is chrome the visitor never uses.
+   Deliberately unlayered, exactly like the block above it, and a real class
+   rather than a Tailwind arbitrary variant: a utility only wins here while
+   nothing unlayered claims `::-webkit-scrollbar`, and that assumption already
+   broke silently once. Both properties are needed — `scrollbar-width` is what
+   Firefox honours, `::-webkit-scrollbar` is what Chrome and Safari honour. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 :root {
   --background: #F6F8F5;
   --color-primary: #0E3A27;
