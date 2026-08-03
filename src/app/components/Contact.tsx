@@ -84,7 +84,19 @@ const Contact = ({ t }: { t: Translation }) => {
         const scrollTo = params.get('scrollTo');
         if (!scrollTo) return;
 
-        document.getElementById(scrollTo)?.scrollIntoView({ behavior: 'smooth' });
+        // The calculator asks for `contact-form` specifically, because it has
+        // already written the grower's message and that is what they need to
+        // see. On desktop the form sits beside the contact details at the top
+        // of the section, so the section anchor already lands on it and is the
+        // better framing — keep it. Only the stacked mobile layout, where the
+        // details come first and the form is a screen further down, needs the
+        // form itself. 768px is the `md` breakpoint the layout switches at.
+        const target =
+            scrollTo === 'contact-form' && window.matchMedia('(min-width: 768px)').matches
+                ? 'contact'
+                : scrollTo;
+
+        document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
     }, []);
 
     return (
@@ -93,7 +105,14 @@ const Contact = ({ t }: { t: Translation }) => {
                 <div className='max-w-screen-sw  w-full  mx-auto'>
                     <h2 className='section-heading pb-8'>{t.home.contact.title}</h2>
                     <div className='flex flex-row  max-md:flex-col max-md:gap-16' >
-                        <div className='flex flex-col max-md:order-2 w-1/2 max-md:w-full md:pr-8'>
+                        {/* scroll-mt keeps the form heading clear of the fixed
+                            navbar (69px) when the calculator scrolls straight
+                            here. 32 rather than 24 because the page settles
+                            about 40px past the smooth-scroll target — the same
+                            overshoot the plain #contact anchor has always had —
+                            and 96 - 40 would have tucked the heading under the
+                            navbar. */}
+                        <div id='contact-form' className='scroll-mt-32 flex flex-col max-md:order-2 w-1/2 max-md:w-full md:pr-8'>
                             <h2 className='font-heading text-[32px] leading-none text-primary  max-lsw:text-3xl max-md:text-2xl font-bold'>{t.home.contact.sendMessage}</h2>
                             <Input
                                 label={t.home.contact.name}
