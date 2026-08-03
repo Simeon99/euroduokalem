@@ -148,8 +148,14 @@ export default function PlantingCalculator({
   // The contact form lives on the home page, and its `scrollTo` effect already
   // reads the query string — so the CTA is a plain link with no new route and
   // no client-side handoff.
+  //
+  // Targets the FORM, not the contact section. On mobile the section stacks
+  // the phone/email/address details first (order-1) and the form second, so
+  // landing on the section left the grower looking at a phone number with
+  // their prefilled message a screen below. Contact.tsx maps this back to the
+  // section on desktop, where the form is already beside the details.
   const quoteHref = (() => {
-    const params = new URLSearchParams({ scrollTo: 'contact' });
+    const params = new URLSearchParams({ scrollTo: 'contact-form' });
     params.set('species', species.name);
     if (variety) params.set('variety', variety.name);
     params.set(species.axis === 'type' ? 'type' : 'rootstock', option.name);
