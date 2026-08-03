@@ -6,8 +6,10 @@ import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 import { GrLanguage } from "react-icons/gr";
+import { LOCALES, isValidLang, type Lang } from '@/lib/locale';
+import { switchLocalePath } from '@/lib/plantingCalculator';
 
-const availableLangs = ['en', 'sr', 'ru'];
+const availableLangs = LOCALES;
 
 export default function LangSwitcher() {
     const router = useRouter();
@@ -17,24 +19,20 @@ export default function LangSwitcher() {
 
     useEffect(() => {
         const parts = pathname?.split('/') || '';
-        if (availableLangs.includes(parts[1])) {
+        if (isValidLang(parts[1])) {
             setCurrentLang(parts[1]);
         }
     }, [pathname]);
 
-    const changeLanguage = (lang: string) => {
+    const changeLanguage = (lang: Lang) => {
         document.cookie = `lang=${lang}; path=/; max-age=31536000`; // 1 year
 
-        const parts = pathname?.split('/') || [''];
-        if (availableLangs.includes(parts[1])) {
-            parts[1] = lang;
-        } else {
-            parts.splice(1, 0, lang);
-        }
-
-        const newPath = parts.join('/');
+        // Swapping the locale segment and keeping the rest is only correct
+        // while every page has the same slug in all three languages. The
+        // planting calculator does not, so the rewrite lives in one shared
+        // helper that translates localized slugs too.
         setOpen(false);
-        router.push(newPath);
+        router.push(switchLocalePath(pathname ?? '', lang));
     };
 
     return (

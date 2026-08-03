@@ -6,7 +6,6 @@ import Input from './ui/Input'
 import Button from './ui/Button';
 import MyMap from './ui/MyMap';
 import { Translation } from '../[lang]/dictionaries';
-import { useSearchParams } from 'next/navigation';
 import { FaPhone } from 'react-icons/fa6';
 import { MdEmail } from 'react-icons/md';
 import { IoLocationSharp } from 'react-icons/io5';
@@ -20,8 +19,6 @@ const Contact = ({ t }: { t: Translation }) => {
 
     const [formData, setFormData] = useState({ name: '', email: '', message: '', phone: '' });
     const [status, setStatus] = useState<{ type: StatusType; message: string }>({ type: 'idle', message: '' });
-    const searchParams = useSearchParams();
-    const scrollTo = searchParams?.get('scrollTo');
 
     const isValid =
         formData.name.trim() !== '' &&
@@ -68,14 +65,27 @@ const Contact = ({ t }: { t: Translation }) => {
         }
     };
 
+    // Read from `window` rather than `useSearchParams()`: that hook opts the
+    // whole subtree out of static prerendering, which would have kept the
+    // contact details and the form out of the served HTML. The params are only
+    // ever needed here, after mount.
     useEffect(() => {
-        if (scrollTo) {
-            const el = document.getElementById(scrollTo);
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth' });
-            }
+        const params = new URLSearchParams(window.location.search);
+
+        // The planting calculator links here with the orchard already
+        // described, so the grower lands on a form that only needs their name
+        // and number. Capped because the value is whatever is in the URL, and
+        // it ends up in an email.
+        const message = params.get('message');
+        if (message) {
+            setFormData((prev) => ({ ...prev, message: message.slice(0, 2000) }));
         }
-    }, [scrollTo]);
+
+        const scrollTo = params.get('scrollTo');
+        if (!scrollTo) return;
+
+        document.getElementById(scrollTo)?.scrollIntoView({ behavior: 'smooth' });
+    }, []);
 
     return (
         <div id='contact' className='bg-secondary-light '>

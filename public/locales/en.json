@@ -25,6 +25,8 @@
     "mostWanted": {
       "title": "Discover our most sought-after fruit tree seedlings",
       "more": "Learn more ",
+      "prev": "Previous seedling",
+      "next": "Next seedling",
       "pear": {
         "title": "pear",
         "text": "Our pear seedlings yield abundant harvests and are adapted to various climatic conditions. The varieties we offer are known for their excellent balance of sweetness and freshness, making them perfect for both fresh consumption and processing..."
@@ -153,7 +155,16 @@
   "seedling": {
     "characteristics": "Variety characteristics",
     "suggested": "Suggested for you",
-    "about": "About varieties"
+    "about": "About varieties",
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "selectVariety": "Choose a variety",
+    "varietyCount": {
+      "one": "variety",
+      "few": "varieties",
+      "many": "varieties",
+      "other": "varieties"
+    }
   },
   "aboutUs": {
     "title": "Who We Are and What Makes Us Different",
@@ -228,7 +239,8 @@
     "contact": "Contact",
     "address": "Address",
     "addressOf": "Village Lazarevac, Kruševac, Serbia",
-    "social": "Networks"
+    "social": "Networks",
+    "calculator": "Planting calculator"
   },
   "blog": {
     "title": "Latest posts",
@@ -746,6 +758,48 @@
         "beginner fruit growing tips",
         "choosing fruit seedlings"
       ]
+    },
+    "calculator": {
+      "title": "Planting Density Calculator | Trees per Hectare",
+      "description": "Work out how many fruit seedlings you need. Pick a species, rootstock and variety for a recommended spacing, adjust it to your plot, and get trees per hectare instantly.",
+      "keywords": "planting density calculator, trees per hectare, orchard spacing, planting distance, rootstock spacing, fruit tree spacing, apple M9 spacing"
     }
+  },
+  "calculator": {
+    "title": "Planting density calculator",
+    "lead": "Pick what you are planting and how much land you have. Every distance stays editable — the numbers update as you type.",
+    "speciesLabel": "Seedling",
+    "rootstockLabel": "Rootstock",
+    "typeLabel": "Rose type",
+    "varietyLabel": "Variety",
+    "rowSpacingLabel": "Row spacing (m)",
+    "inRowSpacingLabel": "In-row spacing (m)",
+    "areaLabel": "Area",
+    "unitHa": "ha",
+    "unitM2": "m²",
+    "unitLegend": "Area unit",
+    "reset": "Reset to recommended",
+    "recommended": "Recommended: {row} × {inRow} m",
+    "resultsTitle": "Your orchard",
+    "results": {
+      "plants": "Seedlings needed",
+      "perHectare": "Seedlings per hectare",
+      "rows": "Rows",
+      "plantsPerRow": "Seedlings per row"
+    },
+    "disclaimer": "These distances are guidance, not a planting plan. The right spacing depends on the rootstock, your soil and the training system you use — confirm it with us or with an agronomist before ordering. Rows and seedlings per row assume a square plot; the total is a density figure and does not subtract headlands or turning space.",
+    "cta": "Request a quote for this orchard",
+    "ctaMessage": "Hello,\n\nI am planning an orchard and would like a quote.\n\nSeedling: {species} — {variety}\n{axisLabel}: {option}\nSpacing: {row} × {inRow} m\nArea: {area}\nSeedlings needed: {plants}\n\nPlease send me availability and pricing.",
+    "errors": {
+      "required": "Enter a value.",
+      "notNumber": "Enter a number.",
+      "notPositive": "Must be greater than zero."
+    },
+    "warnings": {
+      "belowMin": "That is unusually close — please double-check it.",
+      "aboveMax": "That is unusually wide — please double-check it."
+    },
+    "howTitle": "How the calculation works",
+    "howBody": "<p>The calculator runs one formula: your plot area divided by the ground a single seedling occupies. That ground is the row spacing multiplied by the in-row spacing, so a tree planted 4 m between rows and 2 m within the row takes 8 m², and one hectare — 10,000 m² — holds 1,250 of them.</p><p><strong>The rootstock is what really moves the number.</strong> How large a tree finally grows is decided by the rootstock, not the variety. An apple on M9 stays small enough to plant at 3.5 × 0.9 m, roughly 3,000 trees per hectare. The same variety grafted onto a vigorous seedling rootstock needs 5 × 4 m and fits closer to 500. That is a sevenfold difference from a single decision, which is why the rootstock is a separate choice here rather than an average.</p><p>The variety matters less, but it does matter: a vigorous cultivar is given a little more room in the row than a compact one on the same rootstock. Soil depth, irrigation and your training system shift the figure again — which is why every field stays editable.</p>"
   }
 }

@@ -1,12 +1,18 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
-// Import your fruit datasets (apple.json, later pear.json, etc.)
-const fruitDataApple = require('./src/data/apple.json');
-// If you add more fruits later, require them here and add to DATASETS
-// const fruitDataPear = require('./src/data/pear.json');
-// const fruitDataPlum = require('./src/data/plum.json');
+// `seedlings.json` is what the catalog and the router actually use, so its
+// `url` values ARE the set of /seedlings/* routes. Deriving the sitemap from
+// anything else drifts: this used to read apple.json's keys, which omitted
+// `grapevine` and `roses` and left those 6 URLs out of the sitemap entirely.
+const seedlingsData = require('./src/data/seedlings.json');
 
 // Import blog posts JSON
 const blogPostsData = require('./src/data/blogPosts.json');
+
+// The planting calculator is the one page whose slug differs per locale, so it
+// cannot go through `localizedEntries` below. Read from the same JSON that
+// `src/lib/plantingCalculator.ts` reads, so the sitemap can never advertise a
+// slug the app does not serve.
+const calculatorSlugs = require('./src/data/calculatorSlugs.json');
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 /** @type {import('next-sitemap').IConfig} */
@@ -18,12 +24,8 @@ const ORIGIN = 'https://www.euroduokalem.com';
 // Supported locales
 const LOCALES = ['en', 'sr', 'ru'];
 
-// Put all fruit datasets into one array for merging
-const DATASETS = [
-  fruitDataApple,
-  // fruitDataPear,
-  // fruitDataPlum,
-];
+// Every routable seedling slug, in catalog order.
+const SEEDLING_SLUGS = (seedlingsData.seedlings ?? []).map((s) => s.url);
 
 // Helper: build correct per-path hreflang alternates (one URL per locale plus
 // an x-default) for a locale-LESS path such as '' (home), '/seedlings', or
@@ -42,6 +44,28 @@ const buildAlternateRefs = (path) => {
   return refs;
 };
 
+// Same as `buildAlternateRefs`, but for a page whose PATH differs per locale
+// (the planting calculator). `paths` is { en, sr, ru } -> locale-less path.
+const buildAlternateRefsFor = (paths) => {
+  const refs = LOCALES.map((lng) => ({
+    href: `${ORIGIN}/${lng}${paths[lng]}`,
+    hreflang: lng,
+    hrefIsAbsolute: true,
+  }));
+  refs.push({ href: `${ORIGIN}/en${paths.en}`, hreflang: 'x-default', hrefIsAbsolute: true });
+  return refs;
+};
+
+// Helper: emit one entry per locale for a page with per-locale slugs.
+const localizedSlugEntries = (paths, priority) =>
+  LOCALES.map((lng) => ({
+    loc: `${ORIGIN}/${lng}${paths[lng]}`,
+    changefreq: 'monthly',
+    priority,
+    lastmod: new Date().toISOString(),
+    alternateRefs: buildAlternateRefsFor(paths),
+  }));
+
 // Helper: emit one sitemap entry per locale for a locale-less path.
 const localizedEntries = (path, priority) =>
   LOCALES.map((lng) => ({
@@ -51,17 +75,6 @@ const localizedEntries = (path, priority) =>
     lastmod: new Date().toISOString(),
     alternateRefs: buildAlternateRefs(path),
   }));
-
-// Helper: merge multiple fruit JSONs for one locale into one object
-function getLocaleFruitMap(locale) {
-  return DATASETS.reduce((acc, ds) => {
-    const src = ds?.[locale];
-    if (src && typeof src === 'object') {
-      Object.assign(acc, src);
-    }
-    return acc;
-  }, {});
-}
 
 const config = {
   siteUrl: ORIGIN,
@@ -96,13 +109,21 @@ const config = {
     extra.push(...localizedEntries('/about-us', 0.8));
     extra.push(...localizedEntries('/blog', 0.8));
 
+    // Planting calculator — per-locale slugs, so it gets its own helper.
+    extra.push(
+      ...localizedSlugEntries(
+        {
+          en: `/${calculatorSlugs.en}`,
+          sr: `/${calculatorSlugs.sr}`,
+          ru: `/${calculatorSlugs.ru}`,
+        },
+        0.7
+      )
+    );
+
     // Seedlings (fruit-level)
-    const fruitKeys = new Set();
-    LOCALES.forEach((lng) => {
-      Object.keys(getLocaleFruitMap(lng)).forEach((k) => fruitKeys.add(k));
-    });
-    fruitKeys.forEach((fruitKey) => {
-      extra.push(...localizedEntries(`/seedlings/${fruitKey}`, 0.85));
+    SEEDLING_SLUGS.forEach((slug) => {
+      extra.push(...localizedEntries(`/seedlings/${slug}`, 0.85));
     });
 
     // Blog posts (by ID)

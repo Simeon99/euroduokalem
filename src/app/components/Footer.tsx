@@ -5,11 +5,17 @@ import React from 'react'
 import { Translation } from '../[lang]/dictionaries'
 import { useParams, usePathname, useRouter } from 'next/navigation'
 import { useNavbar } from '../context/NavbarContext'
+import { DEFAULT_LANG, isValidLang } from '@/lib/locale'
+import { CALCULATOR_PATHS } from '@/lib/plantingCalculator'
 
 const Footer = ({ t }: { t: Translation }) => {
 
   const params = useParams();
   const lang = params?.lang as string;
+
+  // The calculator's slug differs per language, so the link needs a validated
+  // locale rather than whatever is in the URL segment.
+  const calculatorPath = CALCULATOR_PATHS[isValidLang(lang) ? lang : DEFAULT_LANG];
 
   const { scrollTo } = useNavbar();
   const router = useRouter();
@@ -51,6 +57,9 @@ const Footer = ({ t }: { t: Translation }) => {
               </Link>
               <Link href={`/${lang}/blog`} className='text-secondary-light hover:opacity-60'>
                 <span className='font-heading font-bold text-secondary-light text-[24px] max-md:text-[18px] '>{t.footer.blog}</span>
+              </Link>
+              <Link href={`/${lang}${calculatorPath}`} className='text-secondary-light hover:opacity-60'>
+                <span className='font-heading font-bold text-secondary-light text-[24px] max-md:text-[18px] '>{t.footer.calculator}</span>
               </Link>
               <div
                 onClick={() => {

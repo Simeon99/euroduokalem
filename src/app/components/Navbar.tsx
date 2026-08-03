@@ -7,6 +7,8 @@ import LangSwitcher from './LanguageSwitcher';
 import { Translation } from '../[lang]/dictionaries';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useNavbar } from '../context/NavbarContext';
+import { DEFAULT_LANG, isValidLang } from '@/lib/locale';
+import { CALCULATOR_PATHS } from '@/lib/plantingCalculator';
 
 
 
@@ -14,6 +16,10 @@ export default function Navbar({ t }: { t: Translation }) {
 
     const params = useParams();
     const lang = params?.lang as string;
+
+    // The calculator's slug differs per language, so the link needs a
+    // validated locale rather than whatever is in the URL segment.
+    const calculatorPath = CALCULATOR_PATHS[isValidLang(lang) ? lang : DEFAULT_LANG];
     const { scrollTo } = useNavbar();
     const router = useRouter();
     const pathname = usePathname();
@@ -45,8 +51,14 @@ export default function Navbar({ t }: { t: Translation }) {
                         />
                     </Link>
 
-                    {/* Hamburger Menu (mobile) */}
-                    <div className='md:hidden flex flex-row gap-4'>
+                    {/* Hamburger Menu (mobile)
+                        The horizontal menu switches to the burger at `lsw`
+                        (1080px), not `md` (768px). A fourth item does not fit:
+                        at 768px the four links plus the contact CTA and the
+                        language switcher need 737px in Serbian and 816px in
+                        Russian against 704px of bar, so the labels wrapped onto
+                        two lines. Three items fitted; four do not. */}
+                    <div className='lsw:hidden flex flex-row gap-4'>
 
                         <button
                             className=" text-3xl text-primary"
@@ -63,7 +75,7 @@ export default function Navbar({ t }: { t: Translation }) {
                     </div>
 
                     {/* Desktop Menu */}
-                    <ul className="hidden md:flex gap-8 items-center font-body text-primary ">
+                    <ul className="hidden lsw:flex gap-8 items-center font-body text-primary ">
                         <li className="relative group">
                             <Link
                                 href={`/${lang}/seedlings`}
@@ -91,11 +103,20 @@ export default function Navbar({ t }: { t: Translation }) {
                                 <span className="absolute left-0 -bottom-1 h-[2px] w-full origin-center scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
                             </Link>
                         </li>
+                        <li className="relative group">
+                            <Link
+                                href={`/${lang}${calculatorPath}`}
+                                className="text-primary font-body transition-colors duration-300 whitespace-nowrap"
+                            >
+                                {t.footer.calculator}
+                                <span className="absolute left-0 -bottom-1 h-[2px] w-full origin-center scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
+                            </Link>
+                        </li>
                     </ul>
 
                     {/* CTA Button */}
-                    <div className='hidden md:flex flex-row items-center gap-4'>
-                        <div className="hidden gap-4 items-center relative group md:block">
+                    <div className='hidden lsw:flex flex-row items-center gap-4'>
+                        <div className="hidden gap-4 items-center relative group lsw:block">
                             <div
                                 onClick={() => {
                                     handleScroll("contact")
@@ -117,12 +138,13 @@ export default function Navbar({ t }: { t: Translation }) {
                     className={`h-[2px] w-full bg-primary origin-center transform transition-transform duration-300 ${isOpen ? 'scale-x-100' : 'scale-x-0'
                         }`}
                 />
-                <div id="mobile-menu" className={`z-50 p-4  bg-[var(--color-secondary-transparent)] backdrop-blur-md  rounded-b-md   transition-all duration-300 ease-in-out overflow-hidden  md:hidden ${isOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+                <div id="mobile-menu" className={`z-50 p-4  bg-[var(--color-secondary-transparent)] backdrop-blur-md  rounded-b-md   transition-all duration-300 ease-in-out overflow-hidden  lsw:hidden ${isOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
                     }`}>
                     <ul className="flex flex-col  gap-4 font-body text-xl font-bold text-primary ">
                         <li><Link href={`/${lang}/seedlings`} className='block active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]' onClick={() => setIsOpen(false)}>{t.header.fruiteSeedlings}</Link></li>
                         <li><Link href={`/${lang}/about-us`} className='block active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]' onClick={() => setIsOpen(false)}>{t.header.aboutUs}</Link></li>
                         <li><Link href={`/${lang}/blog`} className='block active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]' onClick={() => setIsOpen(false)}>{t.header.blog}</Link></li>
+                        <li><Link href={`/${lang}${calculatorPath}`} className='block active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]' onClick={() => setIsOpen(false)}>{t.footer.calculator}</Link></li>
                         <li>
                             <button
                                 onClick={() => handleScroll("contact")}
