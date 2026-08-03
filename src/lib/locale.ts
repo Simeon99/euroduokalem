@@ -25,6 +25,32 @@ export function getLang(value: unknown): Lang {
   return isValidLang(value) ? value : DEFAULT_LANG;
 }
 
+/**
+ * The plural forms of one noun, keyed by CLDR plural category.
+ *
+ * Serbian and Russian each need three forms for integers (1 sorta / 2 sorte /
+ * 5 sorti), and they do not agree on which category to use: Serbian selects
+ * `other` from five upward, Russian selects `many`. English fills every slot
+ * with the same two words. All four keys exist in every locale file because
+ * `public/locales/en.json` defines the `Translation` type.
+ */
+export interface PluralForms {
+  one: string;
+  few: string;
+  many: string;
+  other: string;
+}
+
+/**
+ * Picks the right form for `count`. `Intl.PluralRules` already encodes each
+ * language's rules — including the awkward ones, like Serbian treating 11 as
+ * `other` but 21 as `one` — so there is nothing here to get wrong by hand.
+ */
+export function plural(lang: Lang, count: number, forms: PluralForms): string {
+  const category = new Intl.PluralRules(lang).select(count);
+  return forms[category as keyof PluralForms] ?? forms.other;
+}
+
 /** Parses a comma-separated `?ids=1,2,3` query value into a list of numbers. */
 export function parseIdList(value: unknown): number[] {
   if (typeof value !== 'string') return [];

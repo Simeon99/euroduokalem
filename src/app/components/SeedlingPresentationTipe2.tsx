@@ -1,56 +1,62 @@
 import React from 'react'
-import { SubvarietyRoseGrapevine } from './Seedling'
+import type { SubvarietyRoseGrapevine } from '@/lib/seedlingDetail'
 import Image from 'next/image'
 import { Translation } from '../[lang]/dictionaries'
 import { renderWithBold } from './ui/RenderWithBold'
-import SeedlingSuggested from './SeedlingSuggested'
 
-const SeedlingPresentationTipe2 = ({ selectedData, frutiName, t }: { selectedData: SubvarietyRoseGrapevine, frutiName: string, t: Translation }) => {
+/**
+ * One group of grapevines or roses: its description, then a tile per variety.
+ *
+ * The group name is an `<h2>`. It used to be an `<h1>`, which gave these two
+ * pages a second top-level heading competing with the page title.
+ */
+const SeedlingPresentationTipe2 = ({ selectedData, t }: { selectedData: SubvarietyRoseGrapevine, t: Translation }) => {
 
   return (
-    <div className='w-full flex flex-col gap-8'>
-      <div className='mb-16 flex flex-col gap-4'>
-        <h3 className="text-4xl max-lsw:text-3xl text-primary font-bold font-heading">{t.seedling.about}</h3>
-        <p className="text-lg text-gray-700 text-justify">{renderWithBold(selectedData.about)}</p>
-      </div>
-      <div className='grid grid-cols-4 gap-4 max-sw:grid-cols-3 max-[900px]:grid-cols-2 max-ssw:grid-cols-1 place-items-center'>
-
-        {selectedData && selectedData.subvarietys.map((item, index) =>
-          <div key={index} className='relative w-[280px] max-ssw:w-full h-[320px] rounded-2xl shadow-2xl'>
-
-
-            <div className=" overflow-hidden rounded-2xl h-[320px] w-full">
-              <Image
-                src={'/images/seedling/' + item?.url}
-                alt={item.name}
-                width={200}
-                height={48}
-                className="w-full h-full object-cover transform transition-transform duration-[3000ms] ease-in-out hover:cursor-pointer hover:scale-105"
-              />
-            </div>
-            <div className='absolute bottom-0 w-full z-50 h-[100px]  rounded-b-2xl
-            flex items-end p-4
-             bg-[linear-gradient(to_bottom,transparent_0%,var(--color-primary)_50%,var(--color-primary)_100%)]'>
-              <span className='text-secondary-light absolute text-xl font-bold font-heading'>
-                {item?.name}
-              </span>
-            </div>
-
-          </div>
-        )}
-      </div>
-
-
-      <div className='flex flex-col gap-8 my-16'>
-        <h2 className='font-heading text-6xl text-primary   max-lsw:text-5xl max-md:text-4xl font-bold line'>
-          {t.seedling.suggested}
+    <main className='animate-panel-swap flex-1 min-w-0'>
+      <div className='flex flex-col gap-4 max-w-[70ch]'>
+        <h2 className='font-heading font-bold text-primary text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] tracking-[-0.025em] text-balance'>
+          {selectedData.name}
         </h2>
-        <SeedlingSuggested
-          key={`${frutiName}-${selectedData.name}`}
-          frutiName={frutiName}
-        />
+        <p className='text-[17px] leading-relaxed text-primary/75 text-pretty'>
+          {renderWithBold(selectedData.about)}
+        </p>
       </div>
-    </div>
+
+      <section className='mt-12 max-md:mt-9'>
+        <h3 className='text-[13px] font-medium uppercase tracking-[0.14em] text-primary/50'>
+          {t.seedling.about}
+        </h3>
+        {/* Two columns all the way down: a group runs to ten tiles, and one
+            column of those on a phone made the page over 8000px tall. */}
+        <ul className='mt-5 grid grid-cols-4 max-sw:grid-cols-3 max-lsw:grid-cols-2 gap-5 max-md:gap-4'>
+          {selectedData.subvarietys.map((item, index) => (
+            <li
+              key={index}
+              className='group relative aspect-[4/5] overflow-hidden rounded-2xl bg-primary/5 ring-1 ring-primary/8
+                         shadow-[0_1px_2px_rgba(14,58,39,0.05),0_10px_28px_-16px_rgba(14,58,39,0.25)]'
+            >
+              <Image
+                src={'/images/seedling/' + item.url}
+                alt={item.name}
+                fill
+                sizes='(max-width: 1080px) 50vw, (max-width: 1440px) 33vw, 260px'
+                className='object-cover transition-transform duration-[600ms] ease-[var(--ease-out-strong)] group-hover:scale-[1.06]'
+              />
+              {/* A gradient that starts from nothing rather than a hard band of
+                  solid green across the lower third of every tile. */}
+              <span
+                aria-hidden
+                className='absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_top,var(--color-primary)_0%,rgba(14,58,39,0.72)_45%,transparent_100%)]'
+              />
+              <span className='absolute inset-x-0 bottom-0 p-4 font-heading text-[17px] font-bold text-secondary-light text-balance'>
+                {item.name}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   )
 }
 

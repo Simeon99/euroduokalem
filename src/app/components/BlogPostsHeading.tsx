@@ -1,30 +1,38 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import Button from './ui/Button'
 import Image from 'next/image'
+import Link from 'next/link'
 import BlogPosts from './BlogPosts'
-import { useParams, useRouter } from 'next/navigation'
-import { IBlogPost } from '@/pages/api/blogPosts'
+import { useParams } from 'next/navigation'
+import { IBlogPost } from '@/lib/blogPosts'
 import { Translation } from '../[lang]/dictionaries'
 
-const BlogPostsHeading = ({t}: {t: Translation}) => {
+const limit = 7;
+
+/**
+ * The first page of posts comes from the server so `/blog` ships real links to
+ * every post in the initial HTML; "show more" pages the rest in from the API.
+ */
+const BlogPostsHeading = ({ t, initialPosts, initialHasMore }: {
+    t: Translation,
+    initialPosts: IBlogPost[],
+    initialHasMore: boolean,
+}) => {
 
     const params = useParams();
     const lang = params?.lang as string;
-    const router = useRouter();
 
-    const [posts, setPosts] = useState<IBlogPost[]>([]);
-    const [primaryPost, setPrimaryPost] = useState<IBlogPost>();
-    const [offset, setOffset] = useState(0);
-    const [hasMore, setHasMore] = useState(true);
+    const [posts, setPosts] = useState<IBlogPost[]>(
+        () => initialPosts.filter(p => p?.primary !== true)
+    );
+    const [primaryPost, setPrimaryPost] = useState<IBlogPost | undefined>(
+        () => initialPosts.find(p => p?.primary === true)
+    );
+    const [offset, setOffset] = useState(initialPosts.length);
+    const [hasMore, setHasMore] = useState(initialHasMore);
     const [loading, setLoading] = useState<boolean>(false);
-    const limit = 7;
-
-
-    const handleClick = (id: number) => {
-        router.push(`/${lang}/blog/${id}`)
-    }
 
     const fetchPosts = async () => {
         setLoading(true)
@@ -43,11 +51,6 @@ const BlogPostsHeading = ({t}: {t: Translation}) => {
         setLoading(false)
     };
 
-    useEffect(() => {
-        fetchPosts();
-
-    }, []);
-
 
     return (
         <>
@@ -60,8 +63,21 @@ const BlogPostsHeading = ({t}: {t: Translation}) => {
                                     {primaryPost?.title}
                                 </h1>
                                 <div>
+                                    {/* A real anchor, not router.push: this is the only
+                                        link to the featured post and a crawler has to
+                                        see it in the HTML. */}
                                     {primaryPost?.id !== undefined && (
-                                        <Button variant='secondary' onClick={() => handleClick(primaryPost?.id)} label={t.blog.button} />
+                                        <Link
+                                            href={`/${lang}/blog/${primaryPost.id}`}
+                                            className='inline-block px-10 max-xsw:px-4 py-4 rounded-xl text-xl font-semibold
+                                                       text-[var(--color-primary)] border border-[var(--color-primary)]
+                                                       transition-all duration-300 active:scale-95 hover:-translate-y-0.5 hover:shadow-lg
+                                                       hover:bg-[var(--color-primary)] hover:text-[var(--color-secondary-light)]
+                                                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+                                                       focus-visible:ring-[var(--color-orange-deep)]'
+                                        >
+                                            {t.blog.button}
+                                        </Link>
                                     )}
                                 </div>
 

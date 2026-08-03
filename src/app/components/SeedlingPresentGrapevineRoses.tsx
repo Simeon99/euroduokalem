@@ -1,23 +1,19 @@
 import React from 'react'
-import { FruitDataRoseGrapevine, SubvarietyRoseGrapevine } from './Seedling'
+import type { FruitDataRoseGrapevine, SubvarietyRoseGrapevine } from '@/lib/seedlingDetail'
 import { Translation } from '../[lang]/dictionaries';
 import SeedlingPresentationTipe2 from './SeedlingPresentationTipe2';
 import SeedlingPresentMenuRoseGrapevine from './SeedlingPresentMenuRoseGrapevine';
 
+/**
+ * Same shell as the fruit pages so the two page types read as one site: group
+ * picker on the left, the selected group's copy and tiles on the right.
+ */
 const SeedlingPresentGrapevineRoses = ({ selectedData, fruitData, setSelected, t }: { selectedData: SubvarietyRoseGrapevine, fruitData: FruitDataRoseGrapevine, setSelected: (value: SubvarietyRoseGrapevine) => void, t: Translation }) => {
     return (
-        <div className='flex flex-row max-lsw:flex-col gap-4 '>
-            {/* Desktop side nav*/}
-            <SeedlingPresentMenuRoseGrapevine selected={selectedData} setSelected={setSelected} fruitData={fruitData} />
-
-            <div className='flex flex-col gap-8 w-full mb-8'>
-                <div className='flex justify-end'>
-                    <h1 className="text-4xl max-lsw:text-3xl text-primary font-bold font-heading max-md:hidden">{selectedData?.name}</h1>
-
-                </div>
-                    <SeedlingPresentationTipe2 selectedData={selectedData} frutiName={fruitData.title} t={t}/>
-            </div>
-
+        <div className='flex flex-row max-lsw:flex-col gap-12 max-lsw:gap-8'>
+            <SeedlingPresentMenuRoseGrapevine selected={selectedData} setSelected={setSelected} fruitData={fruitData} t={t} />
+            {/* Keyed on the group so the panel replays its entrance on change. */}
+            <SeedlingPresentationTipe2 key={selectedData.name} selectedData={selectedData} t={t} />
         </div>
     )
 }

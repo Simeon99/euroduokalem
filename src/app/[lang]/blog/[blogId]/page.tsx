@@ -1,7 +1,10 @@
 import BlogPost from '@/app/components/BlogPost'
 import React from 'react'
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation';
 import { getDictionary, Locale } from '../../dictionaries';
+import { LOCALES } from '@/lib/locale';
+import { BLOG_POST_IDS } from '@/lib/blogPosts';
 import JsonLd from '@/app/components/JsonLd';
 import {
     SITE_URL,
@@ -45,14 +48,22 @@ const toDescription = (raw: string) => {
     return clean.length > 160 ? `${clean.slice(0, 157).trimEnd()}…` : clean;
 };
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return LOCALES.flatMap((lang) =>
+        BLOG_POST_IDS.map((blogId) => ({ lang, blogId: String(blogId) }))
+    );
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const { lang, blogId } = await params;
     const t = await getDictionary(lang);
     const post = findPost(blogId);
 
-    if (!post) {
-        return { title: t.seo.blog.title, robots: { index: false, follow: true } };
-    }
+    // An unknown id used to render an empty page with a 200 and the site-wide
+    // canonical — a soft 404 Google keeps recrawling. 404 properly instead.
+    if (!post) notFound();
 
     const title = localized(post.title, lang) || t.seo.blog.title;
     const description = toDescription(localized(post.text, lang)) || t.seo.blog.description;
@@ -82,32 +93,32 @@ const page = async ({ params }: Params) => {
     const t = await getDictionary(lang);
     const post = findPost(blogId);
 
-    const jsonLd = post
-        ? [
-              blogPostingSchema({
-                  headline: localized(post.title, lang) || t.seo.blog.title,
-                  description: toDescription(localized(post.text, lang)),
-                  image: post.imageUrl
-                      ? `${SITE_URL}${post.imageUrl}`
-                      : `${SITE_URL}/images/seo/thumbnailSeedlings.jpg`,
-                  url: `${SITE_URL}/${lang}/blog/${post.id}`,
-                  inLanguage: lang,
-              }),
-              breadcrumbSchema([
-                  { name: 'Euro Duo Kalem', url: `${SITE_URL}/${lang}` },
-                  { name: t.footer.blog, url: `${SITE_URL}/${lang}/blog` },
-                  {
-                      name: localized(post.title, lang) || t.seo.blog.title,
-                      url: `${SITE_URL}/${lang}/blog/${post.id}`,
-                  },
-              ]),
-          ]
-        : null;
+    if (!post) notFound();
+
+    const jsonLd = [
+        blogPostingSchema({
+            headline: localized(post.title, lang) || t.seo.blog.title,
+            description: toDescription(localized(post.text, lang)),
+            image: post.imageUrl
+                ? `${SITE_URL}${post.imageUrl}`
+                : `${SITE_URL}/images/seo/thumbnailSeedlings.jpg`,
+            url: `${SITE_URL}/${lang}/blog/${post.id}`,
+            inLanguage: lang,
+        }),
+        breadcrumbSchema([
+            { name: 'Euro Duo Kalem', url: `${SITE_URL}/${lang}` },
+            { name: t.footer.blog, url: `${SITE_URL}/${lang}/blog` },
+            {
+                name: localized(post.title, lang) || t.seo.blog.title,
+                url: `${SITE_URL}/${lang}/blog/${post.id}`,
+            },
+        ]),
+    ];
 
     return (
         <div className='flex justify-center px-4'>
             <div className='max-w-screen-sw  w-full '>
-                {jsonLd && <JsonLd data={jsonLd} />}
+                <JsonLd data={jsonLd} />
                 <BlogPost blogId={blogId} t={t} />
             </div>
         </div>

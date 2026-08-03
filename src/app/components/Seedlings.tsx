@@ -1,21 +1,11 @@
 'use client'
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { Translation } from '../[lang]/dictionaries';
-import Loading from './ui/Loading';
 import Image from 'next/image';
 import { FiSearch, FiX, FiArrowRight } from "react-icons/fi";
 import Link from 'next/link';
-
-type Seedling = {
-    id: number;
-    name: string;
-    description: string[];
-    category: string;
-    varieties: number;
-    url: string;
-    imageUrl: string[];
-};
+import type { Seedling } from '@/lib/seedlings';
 
 /** Chip order, and the only categories `seedlings.json` is allowed to use. */
 const CATEGORIES = ['all', 'trees', 'nuts', 'berries', 'vine'] as const;
@@ -30,28 +20,16 @@ const DIACRITICS = /[\u0300-\u036f]/g;
 const fold = (value: string) =>
     value.normalize('NFD').replace(DIACRITICS, '').toLowerCase();
 
-const Seedlings = ({ lang, t }: { lang: string, t: Translation }) => {
-    const [data, setData] = useState<Seedling[]>([]);
-    const [loading, setLoading] = useState<boolean>(true);
+/**
+ * The catalog arrives as a prop from the server page rather than from an
+ * effect, so all 19 cards — and their links to the detail pages — are in the
+ * initial HTML. Search and filtering stay client-side; they run over data the
+ * crawler has already seen.
+ */
+const Seedlings = ({ lang, t, initialSeedlings }: { lang: string, t: Translation, initialSeedlings: Seedling[] }) => {
+    const data = initialSeedlings;
     const [searchTerm, setSearchTerm] = useState<string>("");
     const [category, setCategory] = useState<Category>('all');
-
-    useEffect(() => {
-        async function fetchData() {
-            setLoading(true);
-            try {
-                const res = await fetch(`/api/seedlings?lang=${lang}`);
-                const seedlings = await res.json();
-                setData(seedlings);
-            } catch (e) {
-                console.error('Error fetching seedlings:', e);
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        fetchData();
-    }, [lang]);
 
     const counts = useMemo(() => {
         const totals: Record<Category, number> = { all: data.length, trees: 0, nuts: 0, berries: 0, vine: 0 };
@@ -103,14 +81,14 @@ const Seedlings = ({ lang, t }: { lang: string, t: Translation }) => {
                         <div className='flex flex-row items-baseline gap-2.5'>
                             <dt className='text-[15px] text-primary/70'>{t.seedlings.stats.species}</dt>
                             <dd className='font-heading font-bold text-primary text-2xl tabular-nums'>
-                                {loading ? '—' : filteredSeedlings.length}
+                                {filteredSeedlings.length}
                             </dd>
                         </div>
                         <span aria-hidden className='h-1.5 w-1.5 rounded-full bg-orange self-center' />
                         <div className='flex flex-row items-baseline gap-2.5'>
                             <dt className='text-[15px] text-primary/70'>{t.seedlings.stats.varieties}</dt>
                             <dd className='font-heading font-bold text-primary text-2xl tabular-nums'>
-                                {loading ? '—' : visibleVarieties}
+                                {visibleVarieties}
                             </dd>
                         </div>
                     </dl>
@@ -200,13 +178,7 @@ const Seedlings = ({ lang, t }: { lang: string, t: Translation }) => {
                 </div>
             </div>
 
-            {loading ? (
-                <div className='grid grid-cols-4 max-sw:grid-cols-3 max-lsw:grid-cols-2 max-ssw:grid-cols-1 gap-x-6 gap-y-8'>
-                    {Array.from({ length: 8 }).map((_, index) => (
-                        <Loading key={index} />
-                    ))}
-                </div>
-            ) : filteredSeedlings.length === 0 ? (
+            {filteredSeedlings.length === 0 ? (
                 <div className='flex flex-col items-center justify-center gap-5 rounded-2xl border border-dashed border-primary/25 py-20 px-6 text-center'>
                     <p className='max-w-[34ch] font-heading text-2xl max-md:text-xl font-bold text-primary text-balance'>
                         {t.seedlings.noResults}
@@ -302,7 +274,7 @@ const Seedlings = ({ lang, t }: { lang: string, t: Translation }) => {
                 </div>
             )}
 
-            {isFiltered && !loading && filteredSeedlings.length > 0 && (
+            {isFiltered && filteredSeedlings.length > 0 && (
                 <div className='pt-10 flex justify-center'>
                     <button
                         type='button'
