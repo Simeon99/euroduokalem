@@ -149,7 +149,12 @@ function useSnapTrack(index: number, onIndexChange: (i: number) => void) {
  * exactly where the old layout did.
  */
 const TRACK_BASE =
-    'h-full flex mr-[calc(50%_-_50vw)] pr-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory ' +
+    // `overflow-y-hidden` is load-bearing, not tidiness. Per spec, giving one
+    // axis a non-`visible` overflow promotes the other from `visible` to
+    // `auto`, so `overflow-x-auto` alone quietly made the track scrollable
+    // VERTICALLY too. Any card whose content ran past the fixed height gave it
+    // slack, and a diagonal thumb swipe dragged the whole strip up and down.
+    'h-full flex mr-[calc(50%_-_50vw)] pr-4 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory ' +
     // overscroll-x-contain also stops a swipe past the last card from
     // triggering the browser's back-navigation gesture. `no-scrollbar` is the
     // unlayered class from globals.css, not a Tailwind arbitrary variant —
@@ -318,8 +323,8 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
                                 <Link href={i.url} key={index} className={`${CARD_BASE} relative flex flex-row justify-between rounded-2xl ${index === 1 ? 'bg-[#E0F1E2] text-[#245E1D]' : index === 2 ? 'bg-[#f0deec] text-[#330427]' : index === 3 ? 'bg-[#ffd2d5] text-[#9E030C]' : index === 4 ? 'bg-[#ffe5eb] text-[#D20A2E]' : 'bg-[#FFFBE4] text-[#FF910A]'} hover:cursor-pointer`}
                                     onMouseEnter={() => animateHover(index, true)}
                                     onMouseLeave={() => animateHover(index, false)}>
-                                    <div className='w-full   flex flex-col justify-between'>
-                                        <div className='px-4'>
+                                    <div className='w-full h-full min-h-0 flex flex-col justify-between'>
+                                        <div className='px-4 shrink-0'>
                                             <div className='pt-4 '>
                                                 <h3 className={`text-4xl font-bold font-heading`}>{i.tittle}</h3>
 
@@ -334,10 +339,15 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className='flex flex-row justify-between items-end pl-4'>
+                                        {/* flex-1 + min-h-0 so this row takes exactly the space the
+                                            text leaves, and the photo is capped to it. The two cherry
+                                            images have a taller intrinsic aspect than the rest, so at
+                                            a fixed 170x300 they pushed their cards 50px past the card
+                                            height — which is what gave the track something to scroll. */}
+                                        <div className='flex flex-1 min-h-0 flex-row justify-between items-end pl-4'>
 
                                             <Image
-                                                className='max-lsw: max-lsw: '
+                                                className='w-auto max-h-full object-contain object-bottom'
                                                 alt={`${i.tittle} seedlings`}
                                                 width={170}
                                                 height={300}
