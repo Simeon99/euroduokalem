@@ -1,27 +1,28 @@
-import { NextApiRequest, NextApiResponse } from "next";
-import fruitData from '@/data/grapevineAndRoses.json'
+import { NextApiRequest, NextApiResponse } from 'next';
 
-const fruits = fruitData;
+import { getLang } from '@/lib/locale';
+import { getGrapevineRosesDetail } from '@/lib/seedlingDetail';
+
+/**
+ * Delegates to `@/lib/seedlingDetail` so this route and the server-rendered
+ * detail page read the dataset the same way.
+ */
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
-  const { lang = 'sr', fruit } = req.query;
-  const content = fruits[lang as keyof typeof fruits];
+  const { fruit } = req.query;
+  const lang = getLang(req.query.lang);
 
-
-  if (!content) {
-    return res.status(400).json({ error: 'Language not supported' });
+  if (!fruit) {
+    return res.status(400).json({ error: 'Missing `fruit` query parameter' });
   }
 
-  if (fruit) {
-    const selectedFruit = content[fruit as keyof typeof content];
+  const selectedFruit = getGrapevineRosesDetail(
+    lang,
+    Array.isArray(fruit) ? fruit[0] : fruit
+  );
 
-    if (!selectedFruit) {
-      return res.status(404).json({ error: 'Fruit not found' });
-    }
-
-
-    return res.status(200).json(selectedFruit);
+  if (!selectedFruit) {
+    return res.status(404).json({ error: 'Fruit not found' });
   }
 
-  // Return all fruits for the language
-  return res.status(200).json(content);
+  return res.status(200).json(selectedFruit);
 }

@@ -25,6 +25,8 @@
     "mostWanted": {
       "title": "Orkrijte naše najtraženije \nsadnice voća",
       "more": "Saznaj više",
+      "prev": "Prethodna sadnica",
+      "next": "Sledeća sadnica",
       "pear": {
         "title": "kruška",
         "text": "Naše sadnice kruške donose obilan rod i prilagođene su različitim klimatskim uslovima. Sorte iz naše ponude odlikuju se odličnim balansom slatkoće i svežine, savršene za svežu potrošnju i preradu..."
@@ -153,7 +155,16 @@
   "seedling": {
     "characteristics": "Karakteristike sorte",
     "suggested": "Preporučeno za vas",
-    "about": "O sortama"
+    "about": "O sortama",
+    "home": "Početna",
+    "breadcrumb": "Putanja navigacije",
+    "selectVariety": "Izaberite sortu",
+    "varietyCount": {
+      "one": "sorta",
+      "few": "sorte",
+      "many": "sorti",
+      "other": "sorti"
+    }
   },
   "aboutUs": {
     "title": "Ko smo mi i šta nas čini drugačijima",
@@ -228,7 +239,8 @@
     "contact": "Kontakt",
     "address": "Adresa",
     "addressOf": "Selo Lazarevac, Kruševac, Srbija",
-    "social": "Mreže"
+    "social": "Mreže",
+    "calculator": "Kalkulator sadnica"
   },
   "blog": {
     "title": "Najnovije objave",
@@ -746,6 +758,48 @@
         "saveti za voćare početnike",
         "odabir sadnica voća"
       ]
+    },
+    "calculator": {
+      "title": "Kalkulator gustine sadnje | Broj sadnica po hektaru",
+      "description": "Izračunajte koliko vam sadnica treba. Izaberite voćnu vrstu, podlogu i sortu za preporučeni razmak, prilagodite ga svojoj parceli i odmah vidite broj sadnica po hektaru.",
+      "keywords": "kalkulator gustine sadnje, broj sadnica po hektaru, razmak sadnje, rastojanje između redova, podloga M9, sadnja voćnjaka, gustina zasada"
     }
+  },
+  "calculator": {
+    "title": "Kalkulator gustine sadnje",
+    "lead": "Izaberite šta sadite i koliko zemlje imate. Svako rastojanje možete promeniti — brojevi se ažuriraju dok kucate.",
+    "speciesLabel": "Sadnica",
+    "rootstockLabel": "Podloga",
+    "typeLabel": "Tip ruže",
+    "varietyLabel": "Sorta",
+    "rowSpacingLabel": "Razmak između redova (m)",
+    "inRowSpacingLabel": "Razmak u redu (m)",
+    "areaLabel": "Površina",
+    "unitHa": "ha",
+    "unitM2": "m²",
+    "unitLegend": "Jedinica površine",
+    "reset": "Vrati na preporučeno",
+    "recommended": "Preporučeno: {row} × {inRow} m",
+    "resultsTitle": "Vaš zasad",
+    "results": {
+      "plants": "Potrebno sadnica",
+      "perHectare": "Sadnica po hektaru",
+      "rows": "Redova",
+      "plantsPerRow": "Sadnica po redu"
+    },
+    "disclaimer": "Ova rastojanja su smernica, a ne plan sadnje. Pravi razmak zavisi od podloge, vašeg zemljišta i uzgojnog oblika — proverite sa nama ili sa agronomom pre porudžbine. Broj redova i sadnica po redu računa se za kvadratnu parcelu; ukupan broj je gustina sadnje i ne oduzima uvratine ni prostor za okretanje mehanizacije.",
+    "cta": "Zatražite ponudu za ovaj zasad",
+    "ctaMessage": "Poštovani,\n\nPlaniram podizanje zasada i želeo bih ponudu.\n\nSadnica: {species} — {variety}\n{axisLabel}: {option}\nRazmak: {row} × {inRow} m\nPovršina: {area}\nPotrebno sadnica: {plants}\n\nMolim vas da mi pošaljete raspoloživost i cene.",
+    "errors": {
+      "required": "Unesite vrednost.",
+      "notNumber": "Unesite broj.",
+      "notPositive": "Mora biti veće od nule."
+    },
+    "warnings": {
+      "belowMin": "Ovo je neuobičajeno gusto — proverite vrednost.",
+      "aboveMax": "Ovo je neuobičajeno retko — proverite vrednost."
+    },
+    "howTitle": "Kako se računa",
+    "howBody": "<p>Kalkulator koristi jednu formulu: površinu parcele podeli prostorom koji zauzima jedna sadnica. Taj prostor je razmak između redova pomnožen razmakom u redu — sadnica posađena na 4 m između redova i 2 m u redu zauzima 8 m², pa jedan hektar, odnosno 10.000 m², prima 1.250 takvih sadnica.</p><p><strong>Podloga je ono što zaista menja broj.</strong> Koliko će stablo na kraju narasti određuje podloga, a ne sorta. Jabuka na podlozi M9 ostaje dovoljno mala da se sadi na 3,5 × 0,9 m, oko 3.000 stabala po hektaru. Ista sorta kalemljena na bujnu sejanac podlogu traži 5 × 4 m i staje ih blizu 500. To je sedmostruka razlika iz jedne jedine odluke — zato je podloga ovde poseban izbor, a ne prosek.</p><p>Sorta znači manje, ali znači: bujnijoj sorti se u redu ostavlja nešto više prostora nego zbijenoj na istoj podlozi. Dubina zemljišta, navodnjavanje i uzgojni oblik ponovo pomeraju cifru — zato svako polje ostaje izmenjivo.</p>"
   }
 }

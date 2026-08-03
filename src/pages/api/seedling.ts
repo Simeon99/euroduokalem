@@ -1,48 +1,38 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 
-import fruitData from '@/data/apple.json'
+import { getLang } from '@/lib/locale';
+import { getFruitDetail } from '@/lib/seedlingDetail';
 
-const fruits = fruitData;
-
+/**
+ * Delegates to `@/lib/seedlingDetail` so this route and the server-rendered
+ * detail page read the dataset the same way.
+ */
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
-  const { lang = 'sr', fruit, subvariety } = req.query;
+  const { fruit, subvariety } = req.query;
+  const lang = getLang(req.query.lang);
 
-  const content = fruits[lang as keyof typeof fruits];
-
-  if (!content) {
-    return res.status(400).json({ error: 'Language not supported' });
+  if (!fruit) {
+    return res.status(400).json({ error: 'Missing `fruit` query parameter' });
   }
 
-  if (fruit) {
-    const selectedFruit = content[fruit as keyof typeof content];
+  const selectedFruit = getFruitDetail(lang, Array.isArray(fruit) ? fruit[0] : fruit);
 
-    if (!selectedFruit) {
-      return res.status(404).json({ error: 'Fruit not found' });
-    }
-
-    const { subvarietys } = selectedFruit;
-
-    if (!Array.isArray(subvarietys)) {
-      return res.status(500).json({ error: 'Data format error: subvarietys is not an array' });
-    }
-
-    if (subvariety) {
-      const querySub = Array.isArray(subvariety) ? subvariety[0] : subvariety;
-      const found = subvarietys.find(
-        (item) => item.subvariety.toLowerCase() === querySub.toLowerCase()
-      );
-
-      if (!found) {
-        return res.status(404).json({ error: 'Subvariety not found' });
-      }
-
-      return res.status(200).json(found);
-    }
-
-    // Return full fruit object (with title and subvarietys)
-    return res.status(200).json(selectedFruit);
+  if (!selectedFruit) {
+    return res.status(404).json({ error: 'Fruit not found' });
   }
 
-  // Return all fruits for the language
-  return res.status(200).json(content);
+  if (subvariety) {
+    const querySub = Array.isArray(subvariety) ? subvariety[0] : subvariety;
+    const found = selectedFruit.subvarietys.find(
+      (item) => item.subvariety.toLowerCase() === querySub.toLowerCase()
+    );
+
+    if (!found) {
+      return res.status(404).json({ error: 'Subvariety not found' });
+    }
+
+    return res.status(200).json(found);
+  }
+
+  return res.status(200).json(selectedFruit);
 }

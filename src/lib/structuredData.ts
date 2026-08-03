@@ -54,6 +54,25 @@ export function buildAlternates(lang: Locale, path: string) {
   };
 }
 
+/**
+ * `buildAlternates` above assumes one path shared by every locale, which is
+ * true for `/seedlings`, `/blog`, `/about-us` and the rest. A page with a
+ * LOCALIZED slug — `/sr/kalkulator-sadnica` vs `/en/planting-calculator` —
+ * cannot be expressed that way, so it passes the whole map instead.
+ */
+export function buildAlternatesFor(lang: Locale, paths: Record<Locale, string>) {
+  const url = (l: Locale) => `${SITE_URL}/${l}${paths[l]}`;
+  return {
+    canonical: url(lang),
+    languages: {
+      en: url('en'),
+      sr: url('sr'),
+      ru: url('ru'),
+      'x-default': url('en'),
+    },
+  };
+}
+
 type JsonLdObject = Record<string, unknown>;
 
 export function organizationSchema(): JsonLdObject {

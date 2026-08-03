@@ -32,7 +32,19 @@ const HeadingHome = ({ t }: { t: Translation }) => {
                         <h2 className='section-heading py-8 text-center max-w-[700px]'>{t.home.heading}</h2>
 
                     </div>
-                    <p className='text-center max-ssw:text-justify text-[24px] max-md:text-[20px] max-w-[70%] max-md:max-w-full'>
+                    {/* Left-aligned, not justified, below 640px. Justifying a
+                        ~35-character measure forces the browser to stretch the
+                        few spaces a line has; Russian's long words leave very
+                        few, so it opened rivers of whitespace down the whole
+                        paragraph. Same call as SeedlingPresentationTipe1. */}
+                    {/* 20px on a phone gave Russian a 27-character measure —
+                        half the 45–75 that reads comfortably — so the paragraph
+                        became a 22-line ribbon. A clamp buys the line length
+                        back. Deliberately NOT two `max-*` steps: Tailwind emits
+                        this project's custom @theme breakpoints (xsw/ssw/...)
+                        before its built-ins, so `max-md:` silently overrides
+                        `max-xsw:` on a phone no matter which value is smaller. */}
+                    <p className='text-center max-ssw:text-left text-pretty leading-relaxed text-[clamp(17px,3.6vw,24px)] max-w-[70%] max-md:max-w-full'>
                         {t.home.desc}
                     </p>
 

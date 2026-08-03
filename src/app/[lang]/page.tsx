@@ -6,6 +6,7 @@ import HomeBlog from "../components/HomeBlog";
 import HomeMessage from "../components/HomeMessage";
 import HomeProducts from "../components/HomeProducts";
 import HomeSeedlings from "../components/HomeSeedlings";
+import CalculatorCta from "../components/CalculatorCta";
 import Landing from "../components/Landing";
 import WhyChooseUs from "../components/WhyChooseUs";
 import YouTubeVideo from "../components/YouTubeVideo";
@@ -41,7 +42,15 @@ export default async function Home({ params }: PageProps) {
       <Reveal>
         <HomeSeedlings t={t} />
       </Reveal>
-      <Reveal className="pt-[140px] pb-[140px] bg-white">
+      {/* Straight after the seedlings teaser: the visitor has just seen what we
+          grow, and "how many do I need" is the next thing they ask. This band
+          owns the top padding of the white block that HomeMessage continues. */}
+      <Reveal className="pt-[140px] max-md:pt-[70px] bg-white px-4">
+        <div className="max-w-screen-sw w-full mx-auto">
+          <CalculatorCta t={t} lang={lang} />
+        </div>
+      </Reveal>
+      <Reveal className="pt-[100px] max-md:pt-[70px] pb-[140px] bg-white">
         <HomeMessage t={t} />
       </Reveal>
       <Reveal className="pb-[140px] bg-white">

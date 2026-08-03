@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDictionary, Locale } from "./dictionaries";
 import ClientLayout from "./ClientLayout";
 import Script from "next/script";
 import JsonLd from "../components/JsonLd";
 import { SITE_URL, buildAlternates, ogLocale, organizationSchema, websiteSchema } from "@/lib/structuredData";
+import { LOCALES, isValidLang } from "@/lib/locale";
 
 interface PageProps {
   params: Promise<{
@@ -13,9 +15,23 @@ interface PageProps {
   children: React.ReactNode;
 }
 
+export function generateStaticParams() {
+  return LOCALES.map((lang) => ({ lang }));
+}
+
+/**
+ * Nothing downstream validates `lang`, and an unknown one used to blow up the
+ * dictionary lookup with a 500. Middleware normally prevents that, but it can
+ * be bypassed, so the check lives here too.
+ */
+async function dictionaryFor(lang: Locale) {
+  if (!isValidLang(lang)) notFound();
+  return getDictionary(lang);
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
-  const t = await getDictionary(lang);
+  const t = await dictionaryFor(lang);
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -60,7 +76,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
 
 export default async function RootLayout({ children, params }: PageProps) {
   const { lang } = await params;
-  const t = await getDictionary(lang);
+  const t = await dictionaryFor(lang);
 
   return (
     <html lang={lang}>

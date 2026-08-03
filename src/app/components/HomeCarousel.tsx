@@ -1,10 +1,11 @@
 'use client'
 
 import Image from 'next/image'
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { BsArrowRightCircle } from 'react-icons/bs';
 import { Translation } from '../[lang]/dictionaries';
 import { useParams, usePathname } from 'next/navigation';
+import { useReducedMotion } from 'framer-motion';
 import Link from 'next/link';
 
 interface HomeCarouselProps {
@@ -13,6 +14,159 @@ interface HomeCarouselProps {
     t: Translation;
 }
 
+/**
+ * Drives one scroll-snap track and keeps it in sync with the shared card index.
+ *
+ * Swiping is handled by the browser's own scrolling, not by JS. The previous
+ * touch handlers measured a start and end X and jumped the track by animating
+ * `left` on release, which meant: nothing moved while the finger was down, a
+ * fast flick under 50px did nothing at all, and — because `touchEndX` was never
+ * reset on touchstart — a plain TAP computed its delta against the previous
+ * gesture and navigated backwards. Native scrolling gives momentum, rubber-band
+ * at the ends, mid-fling interruption, and correct arbitration against vertical
+ * page scroll, none of which that code could do.
+ *
+ * The only JS left is the two-way sync with the arrows and the "n/6" counter.
+ */
+function useSnapTrack(index: number, onIndexChange: (i: number) => void) {
+    const ref = useRef<HTMLDivElement | null>(null);
+    // Suppresses index sync while WE are animating the track, so a smooth
+    // programmatic scroll doesn't report its own intermediate positions back as
+    // user intent and fight the animation.
+    const programmatic = useRef(false);
+    // The last index the TRACK reported. Without this the sync is circular:
+    // a fling passes card 2, the scroll handler sets the index to 2, the effect
+    // below sees a new index and fires a smooth scrollTo(card 2) *into* the
+    // still-running fling. The two fought, which is what made a hard swipe feel
+    // like it stuttered, and left the "n/6" counter reading the card the
+    // animation was aiming at rather than the one that won.
+    const lastFromScroll = useRef(0);
+    const releaseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const prefersReducedMotion = useReducedMotion();
+
+    const cardsOf = (el: HTMLElement) => Array.from(el.children) as HTMLElement[];
+
+    const scrollToIndex = useCallback((i: number, behavior: ScrollBehavior) => {
+        const el = ref.current;
+        // A track that is `display:none` (the other breakpoint's copy) has no
+        // box to scroll; leave it alone and let the resize handler catch it.
+        if (!el || el.clientWidth === 0) return;
+
+        const card = cardsOf(el)[i];
+        if (!card) return;
+
+        const target =
+            card.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
+        if (Math.abs(el.scrollLeft - target) < 2) return;
+
+        programmatic.current = true;
+        el.scrollTo({ left: target, behavior });
+
+        if (releaseTimer.current) clearTimeout(releaseTimer.current);
+        releaseTimer.current = setTimeout(
+            () => { programmatic.current = false; },
+            behavior === 'smooth' ? 700 : 100
+        );
+    }, []);
+
+    // Track -> state. rAF-throttled: scroll fires far more often than we can
+    // usefully re-render, and reading rects is a forced layout.
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+
+        let frame = 0;
+        const onScroll = () => {
+            if (programmatic.current || frame) return;
+            frame = requestAnimationFrame(() => {
+                frame = 0;
+                const left = el.getBoundingClientRect().left;
+                let best = 0;
+                let bestDistance = Infinity;
+                cardsOf(el).forEach((card, i) => {
+                    const distance = Math.abs(card.getBoundingClientRect().left - left);
+                    if (distance < bestDistance) {
+                        bestDistance = distance;
+                        best = i;
+                    }
+                });
+                lastFromScroll.current = best;
+                onIndexChange(best);
+            });
+        };
+
+        el.addEventListener('scroll', onScroll, { passive: true });
+        return () => {
+            el.removeEventListener('scroll', onScroll);
+            if (frame) cancelAnimationFrame(frame);
+        };
+    }, [onIndexChange]);
+
+    // State -> track, for the arrow buttons ONLY. An index the track itself
+    // just reported is already where it wants to be; driving it again would
+    // animate against the user's own scroll.
+    useEffect(() => {
+        if (index === lastFromScroll.current) return;
+        scrollToIndex(index, prefersReducedMotion ? 'auto' : 'smooth');
+    }, [index, prefersReducedMotion, scrollToIndex]);
+
+    // Crossing the 480px breakpoint swaps which track is displayed; the one
+    // that was hidden never moved, so re-seat it on the current card.
+    useEffect(() => {
+        const onResize = () => scrollToIndex(index, 'auto');
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
+    }, [index, scrollToIndex]);
+
+    useEffect(() => () => {
+        if (releaseTimer.current) clearTimeout(releaseTimer.current);
+    }, []);
+
+    return {
+        ref,
+        // Grabbing the track mid-animation is the user taking over: stop
+        // suppressing sync immediately so the counter tracks their finger.
+        onPointerDown: () => { programmatic.current = false; },
+    };
+}
+
+/**
+ * Native horizontal scroller: momentum and snapping come from the browser.
+ *
+ * `mr-[calc(50%_-_50vw)]` is what preserves the peek of the next card. The old
+ * track was absolutely positioned inside an `overflow-visible` parent, so the
+ * next card spilled well past the 1004px column — 345px of it visible at a
+ * 1432px viewport, 609px at 1920px. A scroll container clips at its own padding
+ * box, which killed that spill outright on desktop.
+ *
+ * The negative right margin stretches the track (width is `auto`, so a negative
+ * margin genuinely widens it) until its right edge lands on the viewport edge,
+ * at every width. `pr-4` then hands the gutter back to the content box, so the
+ * cards keep measuring against the column and not against the stretched track.
+ *
+ * `100vw` includes the scrollbar, so the track overshoots the visible area by
+ * its width — harmless, because the section's `overflow-hidden` Reveal clips
+ * exactly where the old layout did.
+ */
+const TRACK_BASE =
+    'h-full flex mr-[calc(50%_-_50vw)] pr-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory ' +
+    // overscroll-x-contain also stops a swipe past the last card from
+    // triggering the browser's back-navigation gesture. `no-scrollbar` is the
+    // unlayered class from globals.css, not a Tailwind arbitrary variant —
+    // see the comment there for why the utility form is not safe here.
+    'no-scrollbar';
+
+/**
+ * Cards sit slightly narrower than the track so the next one peeks in. The
+ * 1004px cap used to live on the track; it belongs on the card now that the
+ * track is stretched to the viewport.
+ *
+ * Deliberately NOT `snap-always`: a harder swipe should be free to carry
+ * several cards. Capping it needed JS to pin the scroll position every frame,
+ * which fought the compositor's fling and flickered.
+ */
+const CARD_BASE = 'snap-start shrink-0 w-full max-w-[1004px] max-lsw:w-[95%] h-full';
+
 const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard, t }) => {
 
     const params = useParams();
@@ -20,12 +174,11 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
 
     const pathname = usePathname()?.substring(1);
     const [isHovered, setIsHovered] = useState({ item: 0, hover: false });
-    const [carouselSize, setCarouselSize] = useState({ width: 1004, height: 496 })
-    const carouselRef = useRef<HTMLDivElement | null>(null)
-    const carouselSmall = useRef<HTMLDivElement | null>(null)
-    const touchStartX = useRef(0)
-    const touchEndX = useRef(0)
-    const [windowWidth, setWindowWidth] = useState(0);
+
+    const desktopTrack = useSnapTrack(currentCard, setCurrentCard);
+    const mobileTrack = useSnapTrack(currentCard, setCurrentCard);
+
+    const carouselLabel = t.home.mostWanted.title.replace(/\s*\n\s*/g, ' ');
 
     const cardItems = [
         {
@@ -65,66 +218,20 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
         setIsHovered({ item, hover })
     }
 
-    useEffect(() => {
-
-        function handleResize() {
-            setWindowWidth(window.innerWidth);
-        }
-        window.addEventListener('resize', handleResize);
-        handleResize();
-        if (windowWidth < 480) {
-            const elem = carouselSmall.current as unknown as HTMLDivElement;
-            const { width, height } = elem.getBoundingClientRect();
-            if (carouselSmall.current) {
-                setCarouselSize({
-                    width,
-                    height,
-                });
-            }
-        } else {
-            const elem = carouselRef.current as unknown as HTMLDivElement;
-            const { width, height } = elem.getBoundingClientRect();
-            if (carouselRef.current) {
-                setCarouselSize({
-                    width,
-                    height,
-                });
-            }
-        }
-    }, [windowWidth])
-    const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-        touchStartX.current = e.touches[0].clientX
-    }
-
-    const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-        touchEndX.current = e.touches[0].clientX
-    }
-    const handleTouchEnd = () => {
-        const deltaX = touchStartX.current - touchEndX.current
-        if (deltaX > 50 && currentCard < cardItems.length) {
-            setCurrentCard(currentCard + 1) // swipe left
-        } else if (deltaX < -50 && currentCard > 0) {
-            setCurrentCard(currentCard - 1) // swipe right
-        }
-    }
-
     return (
-        <div className='max-w-[1004px] max-lsw:w-[95%] w-full lsw:h-[496px] md:h-[538px] h-[500px]'>
-            <div className='w-full h-full overflow-visible relative'>
+        <div className='w-full lsw:h-[496px] md:h-[538px] h-[500px]'>
+            <div className='w-full h-full relative'>
                 {/* Desktop */}
                 <div
-                    ref={carouselRef}
-                    onTouchStart={handleTouchStart}
-                    onTouchMove={handleTouchMove}
-                    onTouchEnd={handleTouchEnd}
-                    style={{
-                        left: windowWidth < 1080 ? -currentCard * (carouselSize.width + 28) : -currentCard * (carouselSize.width + 67)
-                    }}
-                    className={`left-[${-currentCard * carouselSize.width + 32}px] left-[50px] w-full h-full absolute flex gap-[67px] max-lsw:gap-[29px] transition-all duration-300 max-xsw:hidden py-4`}>
+                    ref={desktopTrack.ref}
+                    onPointerDown={desktopTrack.onPointerDown}
+                    role="region"
+                    aria-label={carouselLabel}
+                    className={`${TRACK_BASE} gap-[67px] max-lsw:gap-[29px] max-xsw:hidden py-4`}>
                     {
                         cardItems.map((i, index) => {
                             return (
-                                <Link href={i.url} key={index} className={` hover:scale-101 transform  duration-300 relative flex flex-row justify-between shrink-0 w-full h-full rounded-2xl  ${index === 1 ? 'bg-[#E0F1E2] text-[#245E1D]' : index === 2 ? 'bg-[#f0deec] text-[#330427]' : index === 3 ? 'bg-[#ffd2d5] text-[#9E030C]' : index === 4 ? 'bg-[#ffe5eb] text-[#D20A2E]' : 'bg-[#FFFBE4] text-[#FF910A]'}  hover:cursor-pointer shadow-md hover:shadow-lg transition `}
+                                <Link href={i.url} key={index} className={`${CARD_BASE} hover:scale-101 transform  duration-300 relative flex flex-row justify-between rounded-2xl  ${index === 1 ? 'bg-[#E0F1E2] text-[#245E1D]' : index === 2 ? 'bg-[#f0deec] text-[#330427]' : index === 3 ? 'bg-[#ffd2d5] text-[#9E030C]' : index === 4 ? 'bg-[#ffe5eb] text-[#D20A2E]' : 'bg-[#FFFBE4] text-[#FF910A]'}  hover:cursor-pointer shadow-md hover:shadow-lg transition `}
                                     onMouseEnter={() => animateHover(index, true)}
                                     onMouseLeave={() => animateHover(index, false)}>
                                     <div className='w-[370px] max-md:w-[200px] '>
@@ -166,7 +273,7 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
 
                     }
 
-                    <Link href={`/${lang}/seedlings`} className={`hover:scale-101 transform  duration-300 relative flex flex-row justify-between shrink-0 w-full h-full rounded-2xl  bg-primary text-secondary-light  hover:cursor-pointer shadow-md hover:shadow-lg transition `}
+                    <Link href={`/${lang}/seedlings`} className={`${CARD_BASE} hover:scale-101 transform  duration-300 relative flex flex-row justify-between rounded-2xl  bg-primary text-secondary-light  hover:cursor-pointer shadow-md hover:shadow-lg transition `}
                         onMouseEnter={() => animateHover(5, true)}
                         onMouseLeave={() => animateHover(5, false)}>
                         <div className='w-[500px] '>
@@ -181,12 +288,12 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
                             <div className='flex flex-col max-lsw:flex-col max-lsw:items-baseline gap-4 items-end'>
                                 <div className='flex flex-row gap-4 items-center max-lsw:items-baseline'>
                                     <BsArrowRightCircle
-                                        className={`transform  transition-all duration-300 ease-out 
+                                        className={`transform  transition-all duration-300 ease-out
                                         ${isHovered.item === 5 && isHovered.hover ? '-translate-x-[0px] -rotate-45 ' : pathname === 'ru' ? 'translate-x-[250px]' : pathname === 'sr' ? 'translate-x-[130px]' : 'translate-x-[110px]'}`}
                                         size={50}
                                     />
                                     <span
-                                        className={`font-black text-[30px] transition-all duration-300 ease-out 
+                                        className={`font-black text-[30px] transition-all duration-300 ease-out
                                         ${isHovered.item === 5 && isHovered.hover ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'}`}
                                     >
                                         {t.home.mostWanted.allProducts.text}
@@ -200,18 +307,15 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
                 </div>
                 {/* Mobile */}
                 <div
-                    ref={carouselSmall}
-                    onTouchStart={handleTouchStart}
-                    onTouchMove={handleTouchMove}
-                    onTouchEnd={handleTouchEnd}
-                    style={{
-                        left: -currentCard * (carouselSize.width + 16)
-                    }}
-                    className='w-full h-full absolute flex gap-[16px] transition-all  duration-300  xsw:hidden'>
+                    ref={mobileTrack.ref}
+                    onPointerDown={mobileTrack.onPointerDown}
+                    role="region"
+                    aria-label={carouselLabel}
+                    className={`${TRACK_BASE} gap-[16px] xsw:hidden`}>
                     {
                         cardItems.map((i, index) => {
                             return (
-                                <Link href={i.url} key={index} className={`relative flex flex-row justify-between shrink-0 w-full h-full rounded-2xl ${index === 1 ? 'bg-[#E0F1E2] text-[#245E1D]' : index === 2 ? 'bg-[#f0deec] text-[#330427]' : index === 3 ? 'bg-[#ffd2d5] text-[#9E030C]' : index === 4 ? 'bg-[#ffe5eb] text-[#D20A2E]' : 'bg-[#FFFBE4] text-[#FF910A]'} hover:cursor-pointer`}
+                                <Link href={i.url} key={index} className={`${CARD_BASE} relative flex flex-row justify-between rounded-2xl ${index === 1 ? 'bg-[#E0F1E2] text-[#245E1D]' : index === 2 ? 'bg-[#f0deec] text-[#330427]' : index === 3 ? 'bg-[#ffd2d5] text-[#9E030C]' : index === 4 ? 'bg-[#ffe5eb] text-[#D20A2E]' : 'bg-[#FFFBE4] text-[#FF910A]'} hover:cursor-pointer`}
                                     onMouseEnter={() => animateHover(index, true)}
                                     onMouseLeave={() => animateHover(index, false)}>
                                     <div className='w-full   flex flex-col justify-between'>
@@ -252,7 +356,7 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
                         )
                     }
 
-                    <Link href={`/${lang}/seedlings`} className={`relative flex flex-row justify-between shrink-0 w-full h-full rounded-2xl  bg-primary text-secondary-light hover:cursor-pointer`}
+                    <Link href={`/${lang}/seedlings`} className={`${CARD_BASE} relative flex flex-row justify-between rounded-2xl  bg-primary text-secondary-light hover:cursor-pointer`}
                         onMouseEnter={() => animateHover(5, true)}
                         onMouseLeave={() => animateHover(5, false)}>
                         <div className='w-full   flex flex-col justify-between'>

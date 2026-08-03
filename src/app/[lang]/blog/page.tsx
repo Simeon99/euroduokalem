@@ -2,6 +2,11 @@ import BlogPostsHeading from '@/app/components/BlogPostsHeading'
 import React from 'react'
 import { getDictionary, Locale } from '../dictionaries';
 import { SITE_URL, buildAlternates, ogLocale } from '@/lib/structuredData';
+import { getBlogPosts, BLOG_POST_IDS } from '@/lib/blogPosts';
+import { LOCALES } from '@/lib/locale';
+
+/** Matches the client-side "show more" page size in BlogPostsHeading. */
+const PAGE_SIZE = 7;
 
 interface PageProps {
     params: Promise<{
@@ -38,13 +43,22 @@ export async function generateMetadata({ params }: PageProps) {
     };
 }
 
+export function generateStaticParams() {
+    return LOCALES.map((lang) => ({ lang }));
+}
+
 const page = async ({ params }: PageProps) => {
 
     const { lang } = await params;
     const t = await getDictionary(lang);
 
+    // First page of posts is server-rendered so /blog ships real links to every
+    // post; "show more" keeps paginating from the API on the client.
+    const initialPosts = getBlogPosts(lang, 0, PAGE_SIZE);
+    const hasMore = BLOG_POST_IDS.length > PAGE_SIZE;
+
     return (
-        <BlogPostsHeading t={t} />
+        <BlogPostsHeading t={t} initialPosts={initialPosts} initialHasMore={hasMore} />
     )
 }
 

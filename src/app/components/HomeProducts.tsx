@@ -30,14 +30,18 @@ const HomeProducts = ({ t }: { t: Translation }) => {
                   <button
                     disabled={currentCard === 0}
                     onClick={() => setCurrentCard(prev => prev - 1)}
-                    className={`z-10 hover:cursor-pointer`}
+                    aria-label={t.home.mostWanted.prev}
+                    className={`z-10 transition-transform duration-150 ease-out enabled:hover:cursor-pointer enabled:active:scale-90
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-full`}
                   >
                     <IoIosArrowBack size={36} className={`text-primary ${currentCard === 0 && 'opacity-50'}`} />
                   </button>
                   <button
                     disabled={currentCard === totalPages-1}
                     onClick={() => setCurrentCard(prev => prev + 1)}
-                    className={`z-10 hover:cursor-pointer  ${currentCard === totalPages-1 && 'opacity-50'}`}
+                    aria-label={t.home.mostWanted.next}
+                    className={`z-10 transition-transform duration-150 ease-out enabled:hover:cursor-pointer enabled:active:scale-90
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-full`}
                   >
                     <IoIosArrowForward className={`text-primary ${currentCard === totalPages-1 && 'opacity-50'}`} size={36} />
                   </button>

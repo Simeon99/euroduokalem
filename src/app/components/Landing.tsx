@@ -127,9 +127,16 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
                 className="pointer-events-none absolute inset-0 [box-shadow:_inset_0_0_200px_rgba(0,0,0,0.5)]"
             />
 
-            {/* CONTENT */}
+            {/* CONTENT
+                Every vertical measurement here is viewport-height-relative. The
+                hero is locked to 100dvh with `overflow-hidden`, so anything the
+                content column cannot fit is not scrolled — it is silently cut
+                off the top, behind the navbar. Sizing on width alone (which is
+                what `6vw` type did) meant a 1366x640 laptop got the same 76px
+                headline as a 1440x900 desktop and lost 141px of content in
+                Russian. Scale on the SHORTER dimension instead. */}
             <div className="relative z-10 mx-auto flex h-full max-w-screen-2xl items-end">
-                <div className="w-full px-6 pb-12 sm:pb-16 md:pb-20 lg:pb-24 flex flex-col items-end gap-5">
+                <div className="w-full px-6 lg:px-10 pb-[clamp(2rem,7vh,6rem)] flex flex-col items-end gap-[clamp(0.75rem,2.2vh,1.25rem)]">
                     {/* Anniversary badge (eyebrow) */}
                     <div
                         className="inline-flex items-center gap-3 rounded-full border bg-black/35 backdrop-blur-md pl-2 pr-5 py-2 shadow-lg"
@@ -138,25 +145,35 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
                         <span className="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-gold text-primary">
                             <LuAward size={20} />
                         </span>
-                        <p className="text-white text-sm sm:text-base leading-snug text-right">
+                        <p className="text-white text-sm sm:text-base leading-snug text-right text-balance">
                             <span className="font-bold text-gold">{formatTextWithBreaks(t.home.anniversary)}</span>{' '}
                             {formatTextWithBreaks(t.home.anniversaryMess)}
                         </p>
                     </div>
 
+                    {/* The hard `\n` breaks in the dictionary were tuned to
+                        English's three-line shape and were never actually
+                        honoured: `16ch` re-wrapped them anyway, so EN rendered 4
+                        lines and RU 5. Balancing beats authored breaks here
+                        because the right shape differs per language AND per
+                        viewport — let the browser pick, within a measure. */}
                     <h1
-                        className="font-heading tracking-tight text-right text-secondary-light drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]
-                       text-[clamp(34px,6vw,76px)] leading-[1.03] max-w-[16ch]"
+                        className="font-heading tracking-tight text-right text-balance text-secondary-light drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]
+                       text-[clamp(34px,min(5.4vw,8vh),72px)] leading-[1.05] max-w-[18ch]"
                     >
-                        {formatTextWithBreaks(t.home.title)}
+                        {t.home.title.replace(/\s*\n\s*/g, ' ')}
                     </h1>
 
-                    {/* Stats strip */}
-                    <div className="grid w-full max-w-xl grid-cols-3 gap-3 text-center">
+                    {/* Stats strip.
+                        Hidden below 520px of viewport height (landscape phones,
+                        very short desktop windows) — at that point it is the
+                        difference between a headline that fits and one that is
+                        cut in half. */}
+                    <div className="grid w-full max-w-2xl grid-cols-3 gap-3 text-center [@media(max-height:520px)]:hidden">
                         {stats.map((item) => (
                             <div
                                 key={item.k}
-                                className="rounded-2xl border border-white/15 bg-black/25 backdrop-blur-md px-3 py-4"
+                                className="rounded-2xl border border-white/15 bg-black/25 backdrop-blur-md px-3 py-[clamp(0.6rem,1.6vh,1rem)]"
                             >
                                 <CountUp
                                     to={item.to}
@@ -166,12 +183,12 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
                                     className="block font-heading text-2xl sm:text-3xl font-bold text-white"
                                     durationMs={900}
                                 />
-                                <div className="mt-1 text-xs sm:text-sm text-white/70">{item.k}</div>
+                                <div className="mt-1 text-xs sm:text-sm text-white/70 text-balance">{item.k}</div>
                             </div>
                         ))}
                     </div>
 
-                    <div className="mt-1 flex justify-end gap-4">
+                    <div className="flex justify-end gap-4">
                         <Button
                             label={t.home.titleBtn}
                             onClick={handleClick}
