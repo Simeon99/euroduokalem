@@ -15,6 +15,23 @@ interface HomeCarouselProps {
 }
 
 /**
+ * Where the browser measures snapping from, and therefore where we have to
+ * measure from too: the start of the snapport — the padding box, pushed in by
+ * `scroll-padding-left`. The track now hangs a gutter past the column on BOTH
+ * sides (see TRACK_BASE), so its border box no longer starts where the cards
+ * do; measuring from a bare `getBoundingClientRect().left` would land every
+ * arrow click one gutter left of the card it aimed at, and make the "n/6"
+ * counter read a card ahead.
+ *
+ * Reads `padding-left` rather than `scroll-padding-left` because TRACK_BASE
+ * sets the two to the same value and padding always computes to a plain px
+ * used value, whereas a `scroll-padding` math function can serialise back as
+ * `calc(...)` and defeat parseFloat.
+ */
+const snapportLeft = (el: HTMLElement) =>
+    el.getBoundingClientRect().left + (parseFloat(getComputedStyle(el).paddingLeft) || 0);
+
+/**
  * Drives one scroll-snap track and keeps it in sync with the shared card index.
  *
  * Swiping is handled by the browser's own scrolling, not by JS. The previous
@@ -40,7 +57,14 @@ function useSnapTrack(index: number, onIndexChange: (i: number) => void) {
     // still-running fling. The two fought, which is what made a hard swipe feel
     // like it stuttered, and left the "n/6" counter reading the card the
     // animation was aiming at rather than the one that won.
-    const lastFromScroll = useRef(0);
+    //
+    // Starts at -1, an index no card has, because 0 is a real answer here and
+    // the ref is only ever written by a USER scroll — our own scrolls suppress
+    // the handler. Seeded with 0, a visitor who navigated purely by arrow left
+    // it reading 0 the whole time, so the guard below matched on the way back
+    // to the first card and swallowed that one click: the counter went to 1/6
+    // and the track stayed on card 2.
+    const lastFromScroll = useRef(-1);
     const releaseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const prefersReducedMotion = useReducedMotion();
 
@@ -56,7 +80,7 @@ function useSnapTrack(index: number, onIndexChange: (i: number) => void) {
         if (!card) return;
 
         const target =
-            card.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
+            card.getBoundingClientRect().left - snapportLeft(el) + el.scrollLeft;
         if (Math.abs(el.scrollLeft - target) < 2) return;
 
         programmatic.current = true;
@@ -80,7 +104,7 @@ function useSnapTrack(index: number, onIndexChange: (i: number) => void) {
             if (programmatic.current || frame) return;
             frame = requestAnimationFrame(() => {
                 frame = 0;
-                const left = el.getBoundingClientRect().left;
+                const left = snapportLeft(el);
                 let best = 0;
                 let bestDistance = Infinity;
                 cardsOf(el).forEach((card, i) => {
@@ -147,6 +171,27 @@ function useSnapTrack(index: number, onIndexChange: (i: number) => void) {
  * `100vw` includes the scrollbar, so the track overshoots the visible area by
  * its width — harmless, because the section's `overflow-hidden` Reveal clips
  * exactly where the old layout did.
+ *
+ * The LEFT edge needs the same treatment for the opposite reason. A scroll
+ * container clips at its padding box, so a card leaving to the left vanished at
+ * the column edge — sliced off in a straight vertical line mid-page, with empty
+ * white to the left of the cut. `ml`/`pl` push the clip out to the viewport
+ * edge so an outgoing card stays whole until it genuinely leaves the screen.
+ *
+ * The three left values are deliberately ONE expression (`GUTTER`, the distance
+ * from the viewport edge to the column: the page's 16px, plus half of whatever
+ * is left once the 1440px column is centred):
+ *
+ *   - `ml` and `pl` cancel, so the content box — and therefore every card —
+ *     stays exactly where it was. Card positions are unchanged.
+ *   - `scroll-pl` matches `pl`, so card 1 still snaps at scrollLeft 0 and each
+ *     card still comes to rest flush with the column, under the heading.
+ *
+ * They have to agree numerically, which is why this is a length and not the
+ * percentage the right margin uses: percentages in `scroll-padding` resolve
+ * against the scrollport, but in `padding` against the containing block, so a
+ * `%` pair would NOT cancel and every card would rest a gutter off-column.
+ * Overshooting `GUTTER` is safe (the Reveal clips it); disagreeing is not.
  */
 const TRACK_BASE =
     // `overflow-y-hidden` is load-bearing, not tidiness. Per spec, giving one
@@ -155,6 +200,10 @@ const TRACK_BASE =
     // VERTICALLY too. Any card whose content ran past the fixed height gave it
     // slack, and a diagonal thumb swipe dragged the whole strip up and down.
     'h-full flex mr-[calc(50%_-_50vw)] pr-4 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory ' +
+    // The left stretch. Written out literally rather than built from a shared
+    // constant because Tailwind scans this file as text — an interpolated
+    // class name generates no CSS at all.
+    'ml-[calc(-1_*_max(16px,50vw_-_720px))] pl-[max(16px,50vw_-_720px)] scroll-pl-[max(16px,50vw_-_720px)] ' +
     // overscroll-x-contain also stops a swipe past the last card from
     // triggering the browser's back-navigation gesture. `no-scrollbar` is the
     // unlayered class from globals.css, not a Tailwind arbitrary variant —
