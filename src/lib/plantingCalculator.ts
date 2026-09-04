@@ -32,6 +32,7 @@ import {
   isGrapevineOrRoses,
 } from '@/lib/seedlingDetail';
 import { getSeedlingBySlug } from '@/lib/seedlings';
+import { translateBlogRouteSlug } from '@/lib/blogPosts';
 
 /* ─── Routing ──────────────────────────────────────────────────────────── */
 
@@ -74,6 +75,11 @@ const CALCULATOR_SLUG_SET = new Set<string>(Object.values(CALCULATOR_SLUGS));
  *
  * Slugs are translated by looking the segment up in the set of ALL calculator
  * slugs, so it works no matter which language you are switching from.
+ *
+ * Blog posts have the same problem — each locale has its own translated
+ * slug — so this also rewrites `/blog/[slug]` via `translateBlogRouteSlug`.
+ * This function has outgrown its "calculator" name; it is the one place the
+ * language switcher rewrites ANY per-locale-slug path.
  */
 export function switchLocalePath(pathname: string, to: Lang): string {
   const parts = (pathname || '/').split('/');
@@ -82,6 +88,11 @@ export function switchLocalePath(pathname: string, to: Lang): string {
   else parts.splice(1, 0, to);
 
   if (parts[2] && CALCULATOR_SLUG_SET.has(parts[2])) parts[2] = CALCULATOR_SLUGS[to];
+
+  if (parts[2] === 'blog' && parts[3]) {
+    const translated = translateBlogRouteSlug(parts[3], to);
+    if (translated) parts[3] = translated;
+  }
 
   return parts.join('/') || `/${to}`;
 }

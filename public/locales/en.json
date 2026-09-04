@@ -95,6 +95,26 @@
       "title": "Why choose us",
       "subtitle": "Two decades of experience behind every seedling we grow."
     },
+    "orchardResults": {
+      "eyebrow": "PROVEN IN THE ORCHARD",
+      "headline": {
+        "line1Number": "12 kg",
+        "line1Rest": " of sour cherries from one tree.",
+        "line2Prefix": "Already in its ",
+        "line2Number": "4th",
+        "line2Suffix": " year."
+      },
+      "body": "See a real result from the orchard. The tree is loaded with uniform fruit, and the variety is suitable for mechanized harvesting.",
+      "proofPoints": [
+        "Uniform fruit quality",
+        "Suitable for mechanized harvesting",
+        "For professional and commercial orchards"
+      ],
+      "cta": "Explore sour cherry seedlings",
+      "videoLabel": "Real orchard result",
+      "playAriaLabel": "Play real sour cherry orchard result video",
+      "thumbnailAlt": "Crate overflowing with sour cherries harvested from a single Euro Duo Kalem tree"
+    },
     "faq": {
       "title": "Frequently asked questions",
       "cta": "Still have a question? Contact us",
@@ -205,6 +225,9 @@
       },
       {
         "title": "From Orchard to Global Markets: The Journey of Pears 🍐✈️"
+      },
+      {
+        "title": "12 kg of Sour Cherries from One Tree in Its 4th Year"
       }
     ],
     "seedlingsPath": {

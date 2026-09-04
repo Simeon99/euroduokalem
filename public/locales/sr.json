@@ -95,6 +95,26 @@
       "title": "Zašto izabrati nas",
       "subtitle": "Dve decenije iskustva iza svake sadnice koju uzgajamo."
     },
+    "orchardResults": {
+      "eyebrow": "DOKAZANO U VOĆNJAKU",
+      "headline": {
+        "line1Number": "12 kg",
+        "line1Rest": " višnje sa jednog stabla.",
+        "line2Prefix": "Već u ",
+        "line2Number": "4.",
+        "line2Suffix": " godini."
+      },
+      "body": "Pogledajte stvaran rezultat iz zasada. Stablo je puno ujednačenih plodova, a sorta je pogodna za mehanizovanu berbu.",
+      "proofPoints": [
+        "Ujednačen kvalitet ploda",
+        "Pogodno za mehanizovanu berbu",
+        "Za profesionalne i industrijske zasade"
+      ],
+      "cta": "Pogledajte sadnice višnje",
+      "videoLabel": "Stvaran rezultat iz zasada",
+      "playAriaLabel": "Pusti video sa stvarnim rezultatom iz zasada višnje",
+      "thumbnailAlt": "Gajba puna višanja ubranih sa jednog stabla u zasadu Euro Duo Kalem"
+    },
     "faq": {
       "title": "Često postavljana pitanja",
       "cta": "Imaš još pitanja? Kontaktiraj nas",
@@ -205,6 +225,9 @@
       },
       {
         "title": "Od voćnjaka do globalnih tržišta: Putovanje krušaka 🍐✈️"
+      },
+      {
+        "title": "12 kg višnje sa jednog stabla u 4. godini"
       }
     ],
     "seedlingsPath": {

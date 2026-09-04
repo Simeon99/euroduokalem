@@ -16,7 +16,7 @@ const HomeBlog = () => {
     useEffect(() => {
         async function fetchBlogPost() {
             try {
-                const res = await fetch(`/api/suggestedBlogs?lang=${lang}&blogIds=2,3,4`);
+                const res = await fetch(`/api/suggestedBlogs?lang=${lang}&blogIds=8,2,3`);
                 const suggestedRes = await res.json();
                 setSuggested(suggestedRes);
             } catch (e) {
@@ -37,7 +37,7 @@ const HomeBlog = () => {
             {suggested && suggested.map((post, index) => (
                 <Link
                     key={index}
-                    href={`/${lang}/blog/${post.id}`}
+                    href={`/${lang}/blog/${post.routeSlug}`}
                     className="hover:scale-101 transform   block rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition duration-300 bg-secondary-light"
                 >
                     <Image

@@ -8,6 +8,7 @@ import HomeProducts from "../components/HomeProducts";
 import HomeSeedlings from "../components/HomeSeedlings";
 import CalculatorCta from "../components/CalculatorCta";
 import Landing from "../components/Landing";
+import OrchardResults from "../components/OrchardResults";
 import WhyChooseUs from "../components/WhyChooseUs";
 import YouTubeVideo from "../components/YouTubeVideo";
 import Reveal from "../components/ui/Reveal";
@@ -32,6 +33,12 @@ export default async function Home({ params }: PageProps) {
       <HeaderLabel t={t} />
       <Reveal>
         <HeadingHome t={t} />
+      </Reveal>
+      {/* Real proof, placed right after the "Built on tradition" heading:
+          the visitor has just read the nursery's pitch, so this is where a
+          real harvest video backs it up before they see anything else. */}
+      <Reveal>
+        <OrchardResults t={t} />
       </Reveal>
       <Reveal className="overflow-hidden py-[60px] bg-white md:py-[140px]">
         <HomeProducts t={t} />

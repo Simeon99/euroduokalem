@@ -30,7 +30,7 @@ const BlogPosts = ({ blogPosts, t }: { blogPosts: IBlogPost[], t: Translation })
                 {/* Desktop */}
                 <div className='flex flex-row gap-8 max-lsw:hidden'>
                     <article className='flex flex-col gap-4 w-2/3 hover:scale-101 hover:cursor-pointer transform  duration-300'>
-                        <Link href={`/${lang}/blog/${firstThree[0]?.id}`}>
+                        <Link href={`/${lang}/blog/${firstThree[0]?.routeSlug}`}>
                             <div className='relative w-full h-[500px] '>
                                 {
                                     firstThree[0]?.imageUrl &&
@@ -57,7 +57,7 @@ const BlogPosts = ({ blogPosts, t }: { blogPosts: IBlogPost[], t: Translation })
                             if (index > 0) {
                                 return (
                                     <article key={post.id} className='flex flex-col gap-4 hover:scale-101 hover:cursor-pointer transform  duration-300'>
-                                        <Link href={`/${lang}/blog/${post?.id}`}>
+                                        <Link href={`/${lang}/blog/${post?.routeSlug}`}>
                                             <div className='relative w-full h-[200px] '>
                                                 <Image
                                                     src={post.imageUrl}
@@ -82,7 +82,7 @@ const BlogPosts = ({ blogPosts, t }: { blogPosts: IBlogPost[], t: Translation })
                 <div className='grid grid-cols-3 gap-x-8 gap-y-16 max-lsw:hidden'>
                     {remaining && remaining.map(post =>
                         <article key={post.id} className='flex flex-col gap-4 hover:scale-101 hover:cursor-pointer transform  duration-300'>
-                            <Link href={`/${lang}/blog/${post.id}`}>
+                            <Link href={`/${lang}/blog/${post.routeSlug}`}>
                                 <div className='relative w-full h-[250px]'>
                                     <Image
                                         src={post.imageUrl}
@@ -106,7 +106,7 @@ const BlogPosts = ({ blogPosts, t }: { blogPosts: IBlogPost[], t: Translation })
                 <div className='grid grid-cols-2 max-md:grid-cols-1 gap-x-8 gap-y-16 lsw:hidden'>
                     {blogPosts.map(post =>
                         <article key={post.id} className='flex flex-col gap-4 hover:scale-101 hover:cursor-pointer transform  duration-300'>
-                            <Link href={`/${lang}/blog/${post.id}`}>
+                            <Link href={`/${lang}/blog/${post.routeSlug}`}>
                                 <div className='relative w-full h-[250px]'>
                                     <Image
                                         src={post.imageUrl}

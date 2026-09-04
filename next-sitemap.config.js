@@ -126,12 +126,25 @@ const config = {
       extra.push(...localizedEntries(`/seedlings/${slug}`, 0.85));
     });
 
-    // Blog posts (by ID)
+    // Blog posts — by localized slug (see routeSlug in src/lib/blogPosts.ts:
+    // old posts keep their numeric id as a slug prefix since they were
+    // already indexed at /blog/<id>; new posts get a clean slug). The slug
+    // text differs per locale, so this needs the per-locale-path helper
+    // rather than `localizedEntries`.
     const posts = Array.isArray(blogPostsData?.blogPosts)
       ? blogPostsData.blogPosts
       : [];
     posts.forEach((p) => {
-      extra.push(...localizedEntries(`/blog/${p.id}`, 0.6));
+      extra.push(
+        ...localizedSlugEntries(
+          {
+            en: `/blog/${p.routeSlug.en}`,
+            sr: `/blog/${p.routeSlug.sr}`,
+            ru: `/blog/${p.routeSlug.ru}`,
+          },
+          0.6
+        )
+      );
     });
 
     return extra;

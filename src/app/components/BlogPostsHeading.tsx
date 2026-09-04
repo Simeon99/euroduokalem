@@ -66,9 +66,9 @@ const BlogPostsHeading = ({ t, initialPosts, initialHasMore }: {
                                     {/* A real anchor, not router.push: this is the only
                                         link to the featured post and a crawler has to
                                         see it in the HTML. */}
-                                    {primaryPost?.id !== undefined && (
+                                    {primaryPost?.routeSlug !== undefined && (
                                         <Link
-                                            href={`/${lang}/blog/${primaryPost.id}`}
+                                            href={`/${lang}/blog/${primaryPost.routeSlug}`}
                                             className='inline-block px-10 max-xsw:px-4 py-4 rounded-xl text-xl font-semibold
                                                        text-[var(--color-primary)] border border-[var(--color-primary)]
                                                        transition-all duration-300 active:scale-95 hover:-translate-y-0.5 hover:shadow-lg

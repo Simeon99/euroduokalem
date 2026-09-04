@@ -10,6 +10,9 @@ import SeedlingsPath from './SeedlingsPath'
 
 const About = ({ t }: { t: Translation }) => {
     const videos = [
+        // Same real-orchard sour cherry Short used on the home page's proof
+        // section — reusing its thumbnail here too. Shown first.
+        { id: "i5Qz7OG3Gyo", title: t.aboutUs.ytVideos[4].title, poster: '/images/home/sour-cherry-orchard-thumbnail.png' },
         { id: "lyF7cPUOs9U", title: t.aboutUs.ytVideos[0].title, poster: '/images/about/thubnail1.png' },
         { id: "JBWNHtacwF8", title: t.aboutUs.ytVideos[3].title, poster: '/images/about/thubnail4.png' },
         { id: "9SCulActjY8", title: t.aboutUs.ytVideos[1].title, poster: '/images/about/thubnail3.png' },

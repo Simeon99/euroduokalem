@@ -234,36 +234,45 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
 
     const carouselLabel = t.home.mostWanted.title.replace(/\s*\n\s*/g, ' ');
 
+    // `theme` travels with the fruit rather than being picked by array
+    // position (the old `index === 1 ? ... : index === 2 ? ...` chain below):
+    // sour cherry is now first, and it still needs to render red/pink, not
+    // whatever color used to sit at index 0.
     const cardItems = [
+        {
+            src: '/images/home/sour-cherry.png',
+            tittle: t.home.mostWanted['sour-cherry'].title,
+            text: t.home.mostWanted['sour-cherry'].text,
+            url: `/${lang}/seedlings/sour-cherry`,
+            theme: 'bg-[#ffd2d5] text-[#9E030C]',
+        },
         {
             src: '/images/home/pear.png',
             tittle: t.home.mostWanted.pear.title,
             text: t.home.mostWanted.pear.text,
-            url: `/${lang}/seedlings/pear`
+            url: `/${lang}/seedlings/pear`,
+            theme: 'bg-[#FFFBE4] text-[#FF910A]',
         },
         {
             src: '/images/home/apple.png',
             tittle: t.home.mostWanted.apple.title,
             text: t.home.mostWanted.apple.text,
-            url: `/${lang}/seedlings/apple`
+            url: `/${lang}/seedlings/apple`,
+            theme: 'bg-[#E0F1E2] text-[#245E1D]',
         },
         {
             src: '/images/home/plum.png',
             tittle: t.home.mostWanted.plum.title,
             text: t.home.mostWanted.plum.text,
-            url: `/${lang}/seedlings/plum`
-        },
-        {
-            src: '/images/home/sour-cherry.png',
-            tittle: t.home.mostWanted['sour-cherry'].title,
-            text: t.home.mostWanted['sour-cherry'].text,
-            url: `/${lang}/seedlings/sour-cherry`
+            url: `/${lang}/seedlings/plum`,
+            theme: 'bg-[#f0deec] text-[#330427]',
         },
         {
             src: '/images/home/cherry.png',
             tittle: t.home.mostWanted['sweet-cherry'].title,
             text: t.home.mostWanted['sweet-cherry'].text,
-            url: `/${lang}/seedlings/sweet-cherry`
+            url: `/${lang}/seedlings/sweet-cherry`,
+            theme: 'bg-[#ffe5eb] text-[#D20A2E]',
         },
 
     ]
@@ -285,7 +294,7 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
                     {
                         cardItems.map((i, index) => {
                             return (
-                                <Link href={i.url} key={index} className={`${CARD_BASE} hover:scale-101 transform  duration-300 relative flex flex-row justify-between rounded-2xl  ${index === 1 ? 'bg-[#E0F1E2] text-[#245E1D]' : index === 2 ? 'bg-[#f0deec] text-[#330427]' : index === 3 ? 'bg-[#ffd2d5] text-[#9E030C]' : index === 4 ? 'bg-[#ffe5eb] text-[#D20A2E]' : 'bg-[#FFFBE4] text-[#FF910A]'}  hover:cursor-pointer shadow-md hover:shadow-lg transition `}
+                                <Link href={i.url} key={index} className={`${CARD_BASE} hover:scale-101 transform  duration-300 relative flex flex-row justify-between rounded-2xl  ${i.theme}  hover:cursor-pointer shadow-md hover:shadow-lg transition `}
                                     onMouseEnter={() => animateHover(index, true)}
                                     onMouseLeave={() => animateHover(index, false)}>
                                     <div className='w-[370px] max-md:w-[200px] '>
@@ -369,7 +378,7 @@ const HomeCarousel: React.FC<HomeCarouselProps> = ({ currentCard, setCurrentCard
                     {
                         cardItems.map((i, index) => {
                             return (
-                                <Link href={i.url} key={index} className={`${CARD_BASE} relative flex flex-row justify-between rounded-2xl ${index === 1 ? 'bg-[#E0F1E2] text-[#245E1D]' : index === 2 ? 'bg-[#f0deec] text-[#330427]' : index === 3 ? 'bg-[#ffd2d5] text-[#9E030C]' : index === 4 ? 'bg-[#ffe5eb] text-[#D20A2E]' : 'bg-[#FFFBE4] text-[#FF910A]'} hover:cursor-pointer`}
+                                <Link href={i.url} key={index} className={`${CARD_BASE} relative flex flex-row justify-between rounded-2xl ${i.theme} hover:cursor-pointer`}
                                     onMouseEnter={() => animateHover(index, true)}
                                     onMouseLeave={() => animateHover(index, false)}>
                                     <div className='w-full h-full min-h-0 flex flex-col justify-between'>

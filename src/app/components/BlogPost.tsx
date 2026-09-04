@@ -91,6 +91,12 @@ const BlogPost = ({ blogId, t }: { blogId: number, t: Translation }) => {
                                     {...props}
                                 />
                             ),
+                            a: ({ ...props }) => (
+                                <a
+                                    className="text-primary underline decoration-primary/40 underline-offset-2 transition-colors hover:decoration-primary hover:text-[var(--color-orange-deep)]"
+                                    {...props}
+                                />
+                            ),
                         }}
                     >
                         {blogPost?.markdown}
