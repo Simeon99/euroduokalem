@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Seedling from '@/app/components/Seedling';
 import SeedlingSuggested from '@/app/components/SeedlingSuggested';
+import SeedlingInquireModal from '@/app/components/SeedlingInquireModal';
 import { getDictionary, Locale } from '../../dictionaries';
 import JsonLd from '@/app/components/JsonLd';
 import {
@@ -210,19 +211,26 @@ export default async function FruitPage({ params }: PageProps) {
               {meta.description}
             </p>
 
-            {varieties ? (
-              <p className="flex flex-row items-baseline gap-2.5 shrink-0">
-                {/* No `tabular-nums` here, unlike the catalog: that number is
-                    static, and Space Grotesk's tabular "1" sits cramped against
-                    its neighbour. Proportional figures space it properly. */}
-                <span className="font-heading font-bold text-primary text-2xl">
-                  {varieties}
-                </span>
-                <span className="text-[15px] text-primary/70">
-                  {plural(lang, varieties, t.seedling.varietyCount)}
-                </span>
-              </p>
-            ) : null}
+            {/* Variety count and the inquire button are both secondary meta
+                next to the description, not a competing headline action — so
+                they sit together on one side instead of the button getting a
+                full-width row (and the CTA weight) of its own. */}
+            <div className="flex flex-col items-end max-msw:items-start gap-4 shrink-0">
+              {varieties ? (
+                <p className="flex flex-row items-baseline gap-2.5">
+                  {/* No `tabular-nums` here, unlike the catalog: that number is
+                      static, and Space Grotesk's tabular "1" sits cramped against
+                      its neighbour. Proportional figures space it properly. */}
+                  <span className="font-heading font-bold text-primary text-2xl">
+                    {varieties}
+                  </span>
+                  <span className="text-[15px] text-primary/70">
+                    {plural(lang, varieties, t.seedling.varietyCount)}
+                  </span>
+                </p>
+              ) : null}
+              <SeedlingInquireModal t={t} seedlingName={title} />
+            </div>
           </div>
         </header>
 

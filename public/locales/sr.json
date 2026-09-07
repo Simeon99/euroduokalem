@@ -72,11 +72,13 @@
       "phone": "Telefon",
       "message": "Poruka",
       "sendMessage": "Pošaljite nam poruku",
+      "requiredHint": "* Obavezno polje",
       "button": "Pošalji poruku",
       "status": {
         "sending": "Slanje...",
         "success": "Poruka je poslata!",
         "error": "Slanje neuspešno. Pokušajte ponovo kasnije.",
+        "spamRejected": "Naš mejl servis je prepoznao ovu poruku kao spam i blokirao je. Preformulišite poruku sa konkretnijim detaljima (izbegavajte kratak ili ponovljen tekst) i pokušajte ponovo, ili nas kontaktirajte direktno telefonom ili mejlom.",
         "validationEmailError": "Molimo unesite validnu email adresu.",
         "validationError": "Molimo popunite sva polja."
       },
@@ -184,6 +186,12 @@
       "few": "sorte",
       "many": "sorti",
       "other": "sorti"
+    },
+    "inquire": {
+      "button": "Pošaljite upit za ovu sadnicu",
+      "title": "Upit za {seedling}",
+      "messageTemplate": "Zanima me sadnica: {seedling}",
+      "close": "Zatvori prozor"
     }
   },
   "aboutUs": {

@@ -72,11 +72,13 @@
       "phone": "Phone",
       "message": "Message",
       "sendMessage": "Send us a message",
+      "requiredHint": "* Required field",
       "button": "Send message ",
       "status": {
         "sending": "Sending...",
         "success": "Message sent!",
         "error": "Failed to send. Try again later.",
+        "spamRejected": "Our mail provider flagged this message as spam and blocked it. Please rewrite it with more specific details (avoid short or repeated text) and try again, or reach us directly by phone or email.",
         "validationEmailError": "Please enter a valid email address.",
         "validationError": "Please fill in all fields."
       },
@@ -184,6 +186,12 @@
       "few": "varieties",
       "many": "varieties",
       "other": "varieties"
+    },
+    "inquire": {
+      "button": "Inquire about this seedling",
+      "title": "Ask about {seedling}",
+      "messageTemplate": "I'm interested in: {seedling}",
+      "close": "Close dialog"
     }
   },
   "aboutUs": {

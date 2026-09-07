@@ -46,7 +46,7 @@ const page = async ({ params }: PageProps) => {
 
     return (
         <div className=''>
-            <About t={t} />
+            <About t={t} lang={lang} />
         </div>
     )
 }

@@ -8,11 +8,8 @@ import { PiChecksBold } from 'react-icons/pi';
 import { useParams, useRouter } from 'next/navigation';
 import { Translation } from '../[lang]/dictionaries';
 import Button from './ui/Button';
-
-// The one YouTube Short that backs this section's proof video — a real
-// harvest, not stock footage, so it is hardcoded rather than sourced from
-// the JSON data files.
-const VIDEO_ID = 'i5Qz7OG3Gyo';
+import { ORCHARD_THUMBNAILS, ORCHARD_VIDEO_IDS } from '@/lib/orchardVideo';
+import type { Lang } from '@/lib/locale';
 
 /**
  * Real-orchard-result proof section for the home page.
@@ -32,6 +29,8 @@ const OrchardResults = ({ t }: { t: Translation }) => {
   const router = useRouter();
 
   const copy = t.home.orchardResults;
+  const videoId = ORCHARD_VIDEO_IDS[lang as Lang] ?? ORCHARD_VIDEO_IDS.en;
+  const thumbnail = ORCHARD_THUMBNAILS[lang as Lang] ?? ORCHARD_THUMBNAILS.en;
 
   const handleCta = () => router.push(`/${lang}/seedlings/sour-cherry`);
 
@@ -49,7 +48,7 @@ const OrchardResults = ({ t }: { t: Translation }) => {
               className="group relative w-full h-full"
             >
               <Image
-                src="/images/home/sour-cherry-orchard-thumbnail.png"
+                src={thumbnail}
                 alt={copy.thumbnailAlt}
                 fill
                 sizes="(min-width: 768px) 340px, 300px"
@@ -74,7 +73,7 @@ const OrchardResults = ({ t }: { t: Translation }) => {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.2 }}
               className="w-full h-full"
-              src={`https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&playsinline=1&rel=0`}
+              src={`https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`}
               title={copy.playAriaLabel}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen

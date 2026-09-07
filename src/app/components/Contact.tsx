@@ -22,7 +22,6 @@ const Contact = ({ t }: { t: Translation }) => {
 
     const isValid =
         formData.name.trim() !== '' &&
-        formData.phone.trim() !== '' &&
         formData.message.trim() !== '' &&
         EMAIL_REGEX.test(formData.email);
 
@@ -33,8 +32,8 @@ const Contact = ({ t }: { t: Translation }) => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        // Require every field before attempting to send.
-        if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim() || !formData.message.trim()) {
+        // Phone is optional; every other field is required before attempting to send.
+        if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
             setStatus({ type: 'error', message: t.home.contact.status.error });
             return;
         }
@@ -57,7 +56,18 @@ const Contact = ({ t }: { t: Translation }) => {
                 setStatus({ type: 'success', message: t.home.contact.status.success });
                 setFormData({ name: '', email: '', message: '', phone: '' });
             } else {
-                setStatus({ type: 'error', message: t.home.contact.status.error });
+                // The mail provider's own spam filter rejects some messages
+                // outright (short/generic text, look-alike test addresses) —
+                // that is not a transient failure, so it gets a distinct
+                // message telling the visitor what actually happened instead
+                // of the generic "try again later".
+                const data = await res.json().catch(() => null);
+                setStatus({
+                    type: 'error',
+                    message: data?.error === 'spam_rejected'
+                        ? t.home.contact.status.spamRejected
+                        : t.home.contact.status.error,
+                });
             }
         } catch (error) {
             console.error('Error sending contact form:', error);
@@ -114,12 +124,14 @@ const Contact = ({ t }: { t: Translation }) => {
                             navbar. */}
                         <div id='contact-form' className='scroll-mt-32 flex flex-col max-md:order-2 w-1/2 max-md:w-full md:pr-8'>
                             <h2 className='font-heading text-[32px] leading-none text-primary  max-lsw:text-3xl max-md:text-2xl font-bold'>{t.home.contact.sendMessage}</h2>
+                            <p className='mt-2 text-[13px] text-red-600'>{t.home.contact.requiredHint}</p>
                             <Input
                                 label={t.home.contact.name}
                                 name="name"
                                 // placeholder="Unesite ime i prezime"
                                 value={formData.name}
                                 onChange={handleChange}
+                                required
                             />
                             <Input
                                 label={t.home.contact.email}
@@ -128,6 +140,7 @@ const Contact = ({ t }: { t: Translation }) => {
                                 value={formData.email}
                                 type="email"
                                 onChange={handleChange}
+                                required
                             />
                             <div className='flex flex-row gap-4 items-end justify-center'>
                                 <CountryCodeSelector
@@ -154,6 +167,7 @@ const Contact = ({ t }: { t: Translation }) => {
                                 type="text"
                                 onChange={handleChange}
                                 isTextarea
+                                required
                             />
                             <div className='w-full pt-8'>
                                 <Button label={t.home.contact.button} onClick={handleSubmit} disabled={!isValid || status.type === 'sending'} />

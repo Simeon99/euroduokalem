@@ -1,5 +1,5 @@
 import React from 'react'
-import { Translation } from '../[lang]/dictionaries'
+import { Locale, Translation } from '../[lang]/dictionaries'
 import Image from 'next/image'
 import { TbChecks } from 'react-icons/tb'
 import { PiTreeThin } from 'react-icons/pi'
@@ -7,12 +7,15 @@ import { LuEarth } from 'react-icons/lu'
 import { GoPerson } from 'react-icons/go'
 import VerticalVideoGallery from './VerticalVideoGallery'
 import SeedlingsPath from './SeedlingsPath'
+import { ORCHARD_THUMBNAILS, ORCHARD_VIDEO_IDS } from '@/lib/orchardVideo'
 
-const About = ({ t }: { t: Translation }) => {
+const About = ({ t, lang }: { t: Translation; lang: Locale }) => {
     const videos = [
         // Same real-orchard sour cherry Short used on the home page's proof
-        // section — reusing its thumbnail here too. Shown first.
-        { id: "i5Qz7OG3Gyo", title: t.aboutUs.ytVideos[4].title, poster: '/images/home/sour-cherry-orchard-thumbnail.png' },
+        // section — reusing its thumbnail here too. Shown first. The
+        // Russian site links a separate cut (and matching poster) with a
+        // Russian voiceover and caption.
+        { id: ORCHARD_VIDEO_IDS[lang], title: t.aboutUs.ytVideos[4].title, poster: ORCHARD_THUMBNAILS[lang] },
         { id: "lyF7cPUOs9U", title: t.aboutUs.ytVideos[0].title, poster: '/images/about/thubnail1.png' },
         { id: "JBWNHtacwF8", title: t.aboutUs.ytVideos[3].title, poster: '/images/about/thubnail4.png' },
         { id: "9SCulActjY8", title: t.aboutUs.ytVideos[1].title, poster: '/images/about/thubnail3.png' },

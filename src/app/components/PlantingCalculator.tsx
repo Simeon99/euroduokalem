@@ -15,13 +15,7 @@ import {
   type FieldError,
 } from '@/lib/plantingCalculator';
 import { DEFAULT_AREA_HA } from '@/data/spacing';
-
-/** Fills `{name}` placeholders in a dictionary string. */
-function fill(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key) =>
-    key in values ? String(values[key]) : match
-  );
-}
+import { fill } from '@/lib/fill';
 
 /**
  * Trailing zeros read as false precision on a field the grower is meant to

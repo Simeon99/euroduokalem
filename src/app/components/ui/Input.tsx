@@ -58,7 +58,10 @@ const FloatingInput: React.FC<FloatingInputProps> = ({
           required={required}
         />
       )}
-      <label className={labelClasses}>{label}</label>
+      <label className={labelClasses}>
+        {label}
+        {required && <span className="text-red-600"> *</span>}
+      </label>
     </div>
   );
 };

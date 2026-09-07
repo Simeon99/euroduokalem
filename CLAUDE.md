@@ -100,9 +100,31 @@ Set in `.env.local` (and in Vercel project settings):
 | `EMAIL_PASSWORD` | `api/sendEmail` | Password for that mailbox |
 | `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | `ui/MyMap` | Google Maps embed |
 | `NEXT_PUBLIC_CLARITY_ID` | `[lang]/layout` | Microsoft Clarity analytics |
+| `SHEETS_WEBHOOK_URL` | `api/sendEmail` | Apps Script Web App URL that appends a row to the inquiries Google Sheet |
+| `SHEETS_WEBHOOK_SECRET` | `api/sendEmail` | Shared secret sent with each webhook call; must match the `SECRET` constant in the Apps Script |
 
 Google Analytics (`G-G2Y2T899PT`) and site-verification tags are hard-coded in
 [`src/app/[lang]/layout.tsx`](src/app/[lang]/layout.tsx).
+
+### Logging inquiries to Google Sheets
+
+Every successful `api/sendEmail` send (from the homepage contact form or a
+seedling's inquire modal) also appends one row — timestamp, name, email, phone,
+message — to a Google Sheet, via a Google Apps Script Web App acting as a
+webhook (`logToSheet` in [`src/pages/api/sendEmail.ts`](src/pages/api/sendEmail.ts)).
+No `googleapis` dependency or service account: the script lives inside the
+Sheet itself and is deployed as a Web App URL.
+
+If `SHEETS_WEBHOOK_URL` is unset, logging is silently skipped — the email still
+sends. A webhook failure is logged server-side and never turns a successful
+send into an error response for the visitor.
+
+To (re)deploy the Apps Script: open the Sheet → Extensions → Apps Script →
+paste the `doPost` handler that reads `secret`/`name`/`email`/`phone`/`message`
+from the JSON body, checks `secret` against the same value as
+`SHEETS_WEBHOOK_SECRET`, and calls `sheet.appendRow(...)` → Deploy → New
+deployment → **Web app** → Execute as **Me**, Who has access **Anyone** →
+copy the deployment URL into `SHEETS_WEBHOOK_URL` (locally and in Vercel).
 
 ## SEO
 
