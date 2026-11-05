@@ -20,6 +20,9 @@ const About = ({ t, lang }: { t: Translation; lang: Locale }) => {
         { id: "JBWNHtacwF8", title: t.aboutUs.ytVideos[3].title, poster: '/images/about/thubnail4.png' },
         { id: "9SCulActjY8", title: t.aboutUs.ytVideos[1].title, poster: '/images/about/thubnail3.png' },
         { id: "gQ350ueXsH0", title: t.aboutUs.ytVideos[2].title, poster: '/images/about/thubnail2.png' },
+        // No custom local poster shipped for this one — falls back to
+        // YouTube's own thumbnail (see next.config.ts remotePatterns).
+        { id: "j_n1a18I1qI", title: t.aboutUs.ytVideos[5].title },
     ]
 
     // The desktop and mobile blocks below lay the benefits out differently — a

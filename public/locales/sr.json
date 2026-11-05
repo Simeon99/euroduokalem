@@ -8,44 +8,49 @@
   "home": {
     "anniversary": "20+ godina",
     "anniversaryMess": "poverenja uzgajivača širom sveta",
-    "title": "Sadnice koje donose \nbogat rod i sigurnu \nbudućnost!",
-    "stats": {
-      "varieties": "Sorti",
-      "trees": "Isporučenih sadnica",
-      "countries": "Zemalja"
-    },
-    "contactBtn": "Kontakt",
-    "titleBtn": "Naše sadnice",
+    "treesShipped": "30+ mil. prodatih sadnica",
+    "title": "Bezvirusne sadnice voća za komercijalne zasade",
+    "heroDescription": "12 kg višnje sa jednog stabla već u četvrtoj godini. 164 sorte iz 19 voćnih vrsta, izvoz u 20+ zemalja Evrope i Azije.",
+    "priceListBtn": "Zatražite cenovnik",
+    "browseVarietiesBtn": "Pogledajte 164 sorte",
     "baner1": "Sadnice voća",
     "baner2": "Voćarstvo",
     "baner3": "Sertifikovane sadnice",
     "baner4": "Bezvirusni sadni materijal",
     "heading": "Na temelju tradicije za uspešniju budućnost",
     "desc": "Zemljoradnička zadruga “Euro duo kalem” nastala je na temeljima višedecenijske tradicije uzgoja sadnog materijala. Primarna delatnost je proizvodnja voćnih sadnica, loznih kalemova i sadnica ruža. Proizvodnju bezvirusnih sadnica, ostvarujemo pomoću povoljnih klimatskih uslova, primenom savremene tehnologije i konstantnom saradnjom sa vodećim institutima iz Srbije i drugih zemalja. Savremeni dizajn i vrhunski kvalitet naših proizvoda prepoznatljiv je i u mnogim zemljama Evrope i Azije. Pridružite nam se na našem putu ka plodnoj budućnosti.",
+    "carouselAlts": [
+      "Zreo zasad voća u rasadniku Euro Duo Kalem u Srbiji",
+      "Sertifikovana sadnica voća spremna za sadnju",
+      "Sadnice trešnje u polju rasadnika",
+      "Svež rod voća iz zasada Euro Duo Kalem",
+      "Stablo višnje puno zrelih plodova",
+      "Redovi sadnica voća u rasadniku"
+    ],
     "mostWanted": {
-      "title": "Orkrijte naše najtraženije \nsadnice voća",
+      "title": "Otkrijte naše najtraženije \nsadnice voća",
       "more": "Saznaj više",
       "prev": "Prethodna sadnica",
       "next": "Sledeća sadnica",
       "pear": {
         "title": "kruška",
-        "text": "Naše sadnice kruške donose obilan rod i prilagođene su različitim klimatskim uslovima. Sorte iz naše ponude odlikuju se odličnim balansom slatkoće i svežine, savršene za svežu potrošnju i preradu..."
+        "text": "Naše sadnice kruške donose obilan rod i prilagođene su različitim klimatskim uslovima. Sorte kao što su Viljamovka, Konferens i Abate Fetel odlikuju se odličnim balansom slatkoće i svežine, savršene za svežu potrošnju i preradu."
       },
       "apple": {
         "title": "jabuka",
-        "text": " Kvalitetne sadnice jabuke sa bogatim ukusom i dugim rokom čuvanja, idealne za sve vrste proizvodnje. Nudimo rane, srednje i kasne sorte, prilagođene različitim potrebama voćara i tržišta..."
+        "text": "Kvalitetne sadnice jabuke sa bogatim ukusom i dugim rokom čuvanja, idealne za sve vrste proizvodnje. Nudimo rane, srednje i kasne sorte — od Gale i Fudžija do Zlatnog delišesa i Greni smita — prilagođene različitim potrebama voćara i tržišta."
       },
       "plum": {
         "title": "šljiva",
-        "text": "Otporne i plodne sorte šljive, savršene za sveže konzumiranje, sušenje ili preradu. Naše sadnice garantuju visok prinos i stabilan kvalitet plodova, uz izuzetnu prilagodljivost zemljištu i klimi..."
+        "text": "Otporne i plodne sorte šljive, savršene za sveže konzumiranje, sušenje ili preradu. Naše sadnice, među kojima su Čačanska lepotica, Stenli i Prezident, garantuju visok prinos i stabilan kvalitet plodova, uz izuzetnu prilagodljivost zemljištu i klimi."
       },
       "sour-cherry": {
         "title": "višnja",
-        "text": "Višnje bogate aromom, odlične za preradu, sokove i džemove, sa stabilnim prinosima. Naše sadnice su otporne na bolesti i prilagođene različitim uslovima gajenja, pružajući sigurnu i kvalitetnu berbu..."
+        "text": "Višnje bogate aromom, odlične za preradu, sokove i džemove, sa stabilnim prinosima. Sorte kao što su Oblačinska i Montmorency otporne su na bolesti i prilagođene različitim uslovima gajenja, pružajući sigurnu i kvalitetnu berbu."
       },
       "sweet-cherry": {
         "title": "trešnja",
-        "text": "Slatke i sočne trešnje iz naših zasada, poznate po izuzetnoj krupnoći i ukusu. Birane sorte sa odličnim oprašivanjem i visokim prinosom osiguravaju dugotrajan i kvalitetan rod..."
+        "text": "Slatke i sočne trešnje iz naših zasada, poznate po izuzetnoj krupnoći i ukusu. Birane sorte kao Kordia, Regina i Bing imaju odlično oprašivanje i visok prinos, osiguravajući dugotrajan i kvalitetan rod."
       },
       "allProducts": {
         "title": "pogledajte sve naše sadnice",
@@ -54,7 +59,7 @@
     },
     "seedlingsTitle": "Zašto naše sadnice",
     "seedlings": [
-      "15+ vrsta voćnih sadnica -  Širok asortiman sadnica prilagođen različitim klimatskim uslovima i potrebama poljoprivrednika.",
+      "19 vrsta voćnih i loznih sadnica, 164+ sorte - Širok asortiman sadnica prilagođen različitim klimatskim uslovima i potrebama poljoprivrednika.",
       "Izvoz u 20+ zemalja - Naše sadnice su prepoznate na domaćem i međunarodnom tržištu, uz visok standard kvaliteta.",
       "20+ godina uspešnog rasadničarskog poslovanja - Više od dve decenije iskustva u proizvodnji visokokvalitetnih sadnica voćaka kojima uzgajivači veruju.",
       "Tradicionalna proizvodnja uz savremene metode - Spoj dugogodišnjeg iskustva i moderne tehnologije garantuje vrhunski kvalitet sadnica.",
@@ -63,8 +68,10 @@
       "Stručna podrška i savetovanje - Pružamo savete o sadnji, nezi i uzgoju kako biste postigli maksimalan prinos."
     ],
     "seedlingsBtn": "Saznaj više",
+    "seedlingPhotoAlt": "Sertifikovana sadnica voća sa zdravim korenovim sistemom",
     "message": "Ne sadite samo voće, sadite budućnost - vrhunske sadnice za voćnjake koji traju generacijama!",
-    "videoTitle": "Naše sadnice",
+    "videoTitle": "Pogledajte naše sadnice u zasadu",
+    "videoThumbnailAlt": "Sadnice voća u zasadu rasadnika Euro Duo Kalem",
     "contact": {
       "title": "Kontaktirajte nas",
       "name": "Ime i prezime",
@@ -236,6 +243,9 @@
       },
       {
         "title": "12 kg višnje sa jednog stabla u 4. godini"
+      },
+      {
+        "title": "Sadnice višnje spremne za vađenje i otpremu | Pogled iz drona"
       }
     ],
     "seedlingsPath": {

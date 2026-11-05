@@ -5,18 +5,20 @@ import 'keen-slider/keen-slider.min.css';
 import Image from 'next/image';
 import Arrow from './Arrow';
 import { useEffect, useRef, useState } from 'react';
+import { Translation } from '../../[lang]/dictionaries';
 
-const images = [
-    { src: '/images/home/carousel1.jpg', alt: 'Slide 1' },
-    { src: '/images/home/carousel2.jpg', alt: 'Slide 2' },
-    { src: '/images/home/vinograd.jpg', alt: 'Slide 2' },
-    { src: '/images/home/berba.jpg', alt: 'Slide 2' },
-    { src: '/images/home/list-vinograd.jpg', alt: 'Slide 2' },
-    { src: '/images/home/carousel8.jpg', alt: 'Slide 7' },
+const sources = [
+    '/images/home/orchade carusel.png',
+    '/images/home/Seedling carusel.png',
+    '/images/home/cherry seedlings carusel 2.png',
+    '/images/home/berba carusel.png',
+    '/images/home/sour cherry carusel.png',
+    '/images/home/Seedlings carusel 3.png',
 ];
 const SLIDE_DURATION = 4000;
 
-export default function ImageCarousel() {
+export default function ImageCarousel({ t }: { t: Translation }) {
+    const images = sources.map((src, index) => ({ src, alt: t.home.carouselAlts[index] ?? '' }));
 
     const [progressKey, setProgressKey] = useState(0);
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -27,7 +29,7 @@ export default function ImageCarousel() {
         slideChanged() {
             setProgressKey(prev => prev + 1); // restart progress bar
             startAutoplay(); // restart timer
-          },
+        },
     })
 
     const goNext = () => {
@@ -45,60 +47,64 @@ export default function ImageCarousel() {
     const startAutoplay = () => {
         // Clear existing interval
         if (intervalRef.current) {
-          clearInterval(intervalRef.current);
+            clearInterval(intervalRef.current);
         }
-    
+
         // Start new interval
         intervalRef.current = setInterval(() => {
-          instanceRef.current?.next();
-          setProgressKey(prev => prev + 1); // Reset bar
+            instanceRef.current?.next();
+            setProgressKey(prev => prev + 1); // Reset bar
         }, SLIDE_DURATION);
-      };
+    };
 
     useEffect(() => {
         if (instanceRef.current) {
             startAutoplay();
-          }
-      
-          return () => {
+        }
+
+        return () => {
             if (intervalRef.current) clearInterval(intervalRef.current);
-          };
+        };
     }, [instanceRef]);
 
 
     return (
         <>
-            <div ref={ref} className="relative keen-slider h-[200px] xsw:h-[400px]  md:h-[650px]  rounded-md shadow-md">
+            {/* Portrait 4:5, matching the source photos — not the old fixed
+                pixel heights, which forced a much wider landscape crop. */}
+            <div className="mx-auto w-full max-w-[500px]">
+                <div ref={ref} className="relative keen-slider aspect-[4/5] rounded-md shadow-md">
 
-                {images.map(({ src, alt }, index) => (
-                    <div
-                        key={index}
-                        className="keen-slider__slide relative transition-opacity duration-1000"
-                    >
-                        <Image
-                            src={src}
-                            alt={alt}
-                            fill
-                            className="object-cover"
-                            priority={index === 0}
+                    {images.map(({ src, alt }, index) => (
+                        <div
+                            key={index}
+                            className="keen-slider__slide relative transition-opacity duration-1000"
+                        >
+                            <Image
+                                src={src}
+                                alt={alt}
+                                fill
+                                className="object-cover"
+                                priority={index === 0}
+                            />
+                        </div>
+                    ))}
+                    <div className='absolute flex flex-row w-full h-full justify-between items-center px-[16px]'>
+                        <Arrow
+                            left
+                            onClick={goPrev}
+                        />
+
+                        <Arrow
+                            onClick={goNext}
                         />
                     </div>
-                ))}
-                <div className='absolute flex flex-row w-full h-full justify-between items-center px-[16px]'>
-                    <Arrow
-                        left
-                        onClick={goPrev}
-                    />
-
-                    <Arrow
-                        onClick={goNext}
-                    />
-                </div>
-                <div key={progressKey} className="absolute bottom-0 left-0 w-full h-1 bg-white/30 z-50 overflow-hidden">
-                    <div
-                        className="h-full bg-white animate-slide-progress"
-                        style={{ animationDuration: `${SLIDE_DURATION}ms` }}
-                    />
+                    <div key={progressKey} className="absolute bottom-0 left-0 w-full h-1 bg-white/30 z-50 overflow-hidden">
+                        <div
+                            className="h-full bg-white animate-slide-progress"
+                            style={{ animationDuration: `${SLIDE_DURATION}ms` }}
+                        />
+                    </div>
                 </div>
             </div>
         </>

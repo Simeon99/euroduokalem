@@ -10,7 +10,6 @@ import { formatTextWithBreaks } from './ui/SplitText';
 import Button from './ui/Button';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useLoadingBar } from 'react-top-loading-bar';
-import { CountUp } from './ui/CoundUp';
 import { useNavbar } from '../context/NavbarContext';
 
 type Props = {
@@ -29,10 +28,6 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
 
     const { start, complete } = useLoadingBar({ color: 'orange', height: 2 });
 
-    // Serbian is written in both scripts; sr-RS formats compact numbers in
-    // Cyrillic ("4 мил."). sr-Latn keeps the site's Latin script ("4 mil.").
-    const numberLocale = lang === 'sr' ? 'sr-Latn' : lang === 'ru' ? 'ru-RU' : 'en';
-
     const handleClick = () => {
         start();
         setTimeout(() => {
@@ -47,9 +42,9 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
             images && images.length > 0
                 ? images
                 : [
-                    '/images/home/landing-photo.jpg',
-                    '/images/home/vinograd-landing.jpg',
-                    '/images/home/landing-image1.jpeg',
+                    '/images/home/hero seedlongs euro duo kalem.png',
+                    '/images/home/Cherry seedlings.png',
+                    '/images/home/Seedlings hero edk.png',
                 ],
         [images]
     );
@@ -71,12 +66,6 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
             router.push(`/?scrollTo=${section}`);
         }
     };
-
-    const stats = [
-        { k: t.home?.stats?.varieties ?? 'Varieties', to: 150, suffix: '+' },
-        { k: t.home?.stats?.trees ?? 'Trees shipped', to: 4000000, suffix: '+', compact: true },
-        { k: t.home?.stats?.countries ?? 'Countries', to: 20, suffix: '+' },
-    ];
 
     return (
         <section
@@ -145,10 +134,15 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
                         <span className="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-gold text-primary">
                             <LuAward size={20} />
                         </span>
-                        <p className="text-white text-sm sm:text-base leading-snug text-right text-balance">
-                            <span className="font-bold text-gold">{formatTextWithBreaks(t.home.anniversary)}</span>{' '}
-                            {formatTextWithBreaks(t.home.anniversaryMess)}
-                        </p>
+                        <div className="flex flex-col">
+                            <p className="text-white text-sm sm:text-base leading-snug text-right text-balance">
+                                <span className="font-bold text-gold">{formatTextWithBreaks(t.home.anniversary)}</span>{' '}
+                                {formatTextWithBreaks(t.home.anniversaryMess)}
+                            </p>
+                            <p className="text-white/60 text-xs sm:text-sm leading-snug text-right text-balance">
+                                {t.home.treesShipped}
+                            </p>
+                        </div>
                     </div>
 
                     {/* The hard `\n` breaks in the dictionary were tuned to
@@ -164,42 +158,27 @@ const Landing: React.FC<Props> = ({ t, images, cycleMs = 10000 }) => {
                         {t.home.title.replace(/\s*\n\s*/g, ' ')}
                     </h1>
 
-                    {/* Stats strip.
-                        Hidden below 520px of viewport height (landscape phones,
+                    {/* Hidden below 520px of viewport height (landscape phones,
                         very short desktop windows) — at that point it is the
                         difference between a headline that fits and one that is
                         cut in half. */}
-                    <div className="grid w-full max-w-2xl grid-cols-3 gap-3 text-center [@media(max-height:520px)]:hidden">
-                        {stats.map((item) => (
-                            <div
-                                key={item.k}
-                                className="rounded-2xl border border-white/15 bg-black/25 backdrop-blur-md px-3 py-[clamp(0.6rem,1.6vh,1rem)]"
-                            >
-                                <CountUp
-                                    to={item.to}
-                                    suffix={item.suffix}
-                                    compact={item.compact}
-                                    locale={numberLocale}
-                                    className="block font-heading text-2xl sm:text-3xl font-bold text-white"
-                                    durationMs={900}
-                                />
-                                <div className="mt-1 text-xs sm:text-sm text-white/70 text-balance">{item.k}</div>
-                            </div>
-                        ))}
-                    </div>
+                    <p className="max-w-[46ch] text-right text-balance text-secondary-light/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]
+                       text-[clamp(14px,1.8vh,18px)] leading-snug [@media(max-height:520px)]:hidden">
+                        {t.home.heroDescription}
+                    </p>
 
                     <div className="flex justify-end gap-4">
                         <Button
-                            label={t.home.titleBtn}
-                            onClick={handleClick}
-                            aria-label={t.home.titleBtn}
-                        />
-                        <Button
-                            label={t.home.contactBtn ?? 'Contact'}
+                            label={t.home.priceListBtn}
                             onClick={() => {
                                 handleScroll('contact');
                             }}
-                            aria-label={t.home.contactBtn ?? 'Contact'}
+                            aria-label={t.home.priceListBtn}
+                        />
+                        <Button
+                            label={t.home.browseVarietiesBtn}
+                            onClick={handleClick}
+                            aria-label={t.home.browseVarietiesBtn}
                             variant="ghost"
                         />
                     </div>

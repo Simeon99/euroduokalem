@@ -24,7 +24,7 @@ const HomeSeedlings = ({ t }: { t: Translation }) => {
                     <div className="md:hidden relative w-full h-[500px] overflow-hidden rounded-xl shadow-lg">
                         <Image
                             src="/images/home/seedling.png"
-                            alt={t.home.seedlingsTitle}
+                            alt={t.home.seedlingPhotoAlt}
                             fill
                             className="object-cover"
                             priority
@@ -52,14 +52,14 @@ const HomeSeedlings = ({ t }: { t: Translation }) => {
                 <div className='max-md:hidden'>
                     <Image
                         className="rounded-xl shadow-lg max-lsw:hidden"
-                        alt={t.home.seedlingsTitle}
+                        alt={t.home.seedlingPhotoAlt}
                         width={416}
                         height={566}
                         src={'/images/home/seedling.png'}
                     />
                     <Image
                         className="rounded-xl shadow-lg lsw:hidden"
-                        alt={t.home.seedlingsTitle}
+                        alt={t.home.seedlingPhotoAlt}
                         width={300}
                         height={566}
                         src={'/images/home/seedling.png'}

@@ -27,7 +27,7 @@ const YouTubeVideo = ({ t }: { t: Translation }) => {
                         >
                             <Image
                                 src="/images/home/thumbnail.jpg"
-                                alt="Video thumbnail"
+                                alt={t.home.videoThumbnailAlt}
                                 fill
                                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                             />

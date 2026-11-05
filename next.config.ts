@@ -7,6 +7,17 @@ const nextConfig: NextConfig = {
   // Setting NEXT_DIST_DIR sends a build to its own folder instead — that is what
   // `npm run build:check` does. Unset (Vercel, `npm run build`) it stays `.next`.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  images: {
+    remotePatterns: [
+      // Fallback poster for YouTube video items that don't ship a custom
+      // local thumbnail (VerticalYouTube.tsx, VerticalVideoGallery.tsx).
+      {
+        protocol: "https",
+        hostname: "img.youtube.com",
+        pathname: "/vi/**",
+      },
+    ],
+  },
 };
 
 export default nextConfig;

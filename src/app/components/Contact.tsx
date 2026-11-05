@@ -123,7 +123,7 @@ const Contact = ({ t }: { t: Translation }) => {
                             and 96 - 40 would have tucked the heading under the
                             navbar. */}
                         <div id='contact-form' className='scroll-mt-32 flex flex-col max-md:order-2 w-1/2 max-md:w-full md:pr-8'>
-                            <h2 className='font-heading text-[32px] leading-none text-primary  max-lsw:text-3xl max-md:text-2xl font-bold'>{t.home.contact.sendMessage}</h2>
+                            <h3 className='font-heading text-[32px] leading-none text-primary  max-lsw:text-3xl max-md:text-2xl font-bold'>{t.home.contact.sendMessage}</h3>
                             <p className='mt-2 text-[13px] text-red-600'>{t.home.contact.requiredHint}</p>
                             <Input
                                 label={t.home.contact.name}

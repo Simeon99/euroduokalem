@@ -23,9 +23,9 @@ export default function CalculatorCta({ t, lang }: { t: Translation; lang: Lang 
                  focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
     >
       <div className="flex flex-col gap-1.5">
-        <span className="font-heading text-[22px] max-md:text-[19px] font-bold tracking-[-0.02em]">
+        <h2 className="font-heading text-[22px] max-md:text-[19px] font-bold tracking-[-0.02em]">
           {t.calculator.title}
-        </span>
+        </h2>
         <span className="max-w-[60ch] text-[15px] leading-relaxed text-secondary-light/70">
           {t.calculator.lead}
         </span>
