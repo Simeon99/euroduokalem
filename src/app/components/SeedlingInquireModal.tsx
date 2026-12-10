@@ -6,6 +6,9 @@ import { FiX } from 'react-icons/fi'
 import Input from './ui/Input'
 import Button from './ui/Button'
 import CountryCodeSelector from './ui/CountryCodeSelector'
+import InquiryQualifiers from './ui/InquiryQualifiers'
+import { OTHER_COUNTRY, isPhonePrefixOnly } from '@/lib/inquiry'
+import { useParams } from 'next/navigation'
 import { Translation } from '../[lang]/dictionaries'
 import { fill } from '@/lib/fill'
 
@@ -13,7 +16,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type StatusType = 'idle' | 'sending' | 'success' | 'error';
 
-const emptyForm = { name: '', email: '', phone: '', message: '' };
+const emptyForm = { name: '', email: '', phone: '', message: '', country: '', quantity: '' };
 
 /**
  * Trigger button + on-page modal for asking about one specific seedling,
@@ -24,10 +27,14 @@ const emptyForm = { name: '', email: '', phone: '', message: '' };
  */
 const SeedlingInquireModal = ({ t, seedlingName }: { t: Translation; seedlingName: string }) => {
   const copy = t.seedling.inquire;
+  const params = useParams();
+  const lang = params?.lang as string;
   const contactCopy = t.home.contact;
 
   const [open, setOpen] = useState(false);
   const [formData, setFormData] = useState(emptyForm);
+  // Calling-code country; follows the delivery country until a number is typed.
+  const [phoneIso, setPhoneIso] = useState('RS');
   const [status, setStatus] = useState<{ type: StatusType; message: string }>({ type: 'idle', message: '' });
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -35,6 +42,8 @@ const SeedlingInquireModal = ({ t, seedlingName }: { t: Translation; seedlingNam
   const isValid =
     formData.name.trim() !== '' &&
     formData.message.trim() !== '' &&
+    formData.country !== '' &&
+    formData.quantity !== '' &&
     EMAIL_REGEX.test(formData.email);
 
   const openModal = () => {
@@ -77,7 +86,7 @@ const SeedlingInquireModal = ({ t, seedlingName }: { t: Translation; seedlingNam
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim() || !formData.country || !formData.quantity) {
       setStatus({ type: 'error', message: contactCopy.status.error });
       return;
     }
@@ -93,7 +102,7 @@ const SeedlingInquireModal = ({ t, seedlingName }: { t: Translation; seedlingNam
       const res = await fetch('/api/sendEmail', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, lang }),
       });
 
       if (res.ok) {
@@ -177,12 +186,26 @@ const SeedlingInquireModal = ({ t, seedlingName }: { t: Translation; seedlingNam
                 <Input label={contactCopy.email} name="email" type="email" value={formData.email} onChange={handleChange} required />
                 <div className="flex flex-row gap-4 items-end justify-center">
                   <CountryCodeSelector
+                    iso={phoneIso}
+                    onIsoChange={setPhoneIso}
                     onSelect={(code) =>
                       setFormData((prev) => ({ ...prev, phone: code + ' ' }))
                     }
                   />
                   <Input label={contactCopy.phone} name="phone" type="tel" value={formData.phone} onChange={handleChange} />
                 </div>
+                <p className="mt-1.5 text-[13px] text-gray-500">{contactCopy.phoneHint}</p>
+                <InquiryQualifiers
+                  t={t}
+                  country={formData.country}
+                  quantity={formData.quantity}
+                  onChange={(field, value) => {
+                    if (field === 'country' && value !== OTHER_COUNTRY && isPhonePrefixOnly(formData.phone)) {
+                      setPhoneIso(value);
+                    }
+                    setFormData((prev) => ({ ...prev, [field]: value }));
+                  }}
+                />
                 <Input
                   label={contactCopy.message}
                   name="message"

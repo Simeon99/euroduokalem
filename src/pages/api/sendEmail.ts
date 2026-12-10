@@ -1,7 +1,21 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import nodemailer from 'nodemailer';
+import { OTHER_COUNTRY, countryName, inquiryPriority, isInquiryCountry, isPhonePrefixOnly, isQuantityKey, type QuantityKey } from '@/lib/inquiry';
+import { isValidLang } from '@/lib/locale';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Internal: these labels are for the sales team reading the email and the
+// Sheet, not for the visitor, so they are in Serbian only.
+const QUANTITY_LABEL_SR: Record<QuantityKey, string> = {
+  lt10k: 'do 10.000',
+  '10to20k': '10.000–20.000',
+  '20to50k': '20.000–50.000',
+  '50to100k': '50.000–100.000',
+  gt100k: 'više od 100.000',
+};
+
+const PRIORITY_NOTE_SR = { A: '20.000+ sadnica', B: '10.000–20.000 sadnica', C: 'manje od 10.000 sadnica' } as const;
 
 /**
  * Logs one successfully-sent inquiry to the Google Sheet, via the Apps
@@ -39,7 +53,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(405).json({ message: 'Only POST requests allowed' });
   }
 
-  const { name, email, message, phone } = req.body ?? {};
+  const { name, email, message, phone, country, quantity, lang } = req.body ?? {};
 
   // Server-side validation — never trust the client form.
   if (
@@ -53,6 +67,39 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   ) {
     return res.status(400).json({ success: false, error: 'Invalid form data' });
   }
+
+  // Country and quantity are required by both forms, but a page open from
+  // before they existed can still post without them: accept that, just
+  // without a priority. A value that IS sent must be one the form offers.
+  if ((country !== undefined && !isInquiryCountry(country)) || (quantity !== undefined && !isQuantityKey(quantity))) {
+    return res.status(400).json({ success: false, error: 'Invalid form data' });
+  }
+
+  // The form prefills a calling code ("+381 "), so a field left alone arrives
+  // as just that prefix: treat it as no phone at all.
+  const phoneNumber = isPhonePrefixOnly(phone) ? '' : phone.trim();
+
+  const countryLabel = country
+    ? country === OTHER_COUNTRY ? 'druga zemlja' : countryName(country, 'sr')
+    : null;
+  const priority = quantity ? inquiryPriority(quantity) : null;
+  const siteLang = isValidLang(lang) ? lang : null;
+
+  // e.g. "[A] Uzbekistan · 20.000–50.000" — what the team triages by, so it
+  // leads the subject line and the Sheet row.
+  const tag = priority && countryLabel
+    ? `[${priority}] ${countryLabel} · ${QUANTITY_LABEL_SR[quantity as QuantityKey]}`
+    : null;
+
+  const details = [
+    `Ime: ${name}`,
+    `Email: ${email}`,
+    `Telefon: ${phoneNumber || '(nije ostavljen)'}`,
+    ...(countryLabel ? [`Zemlja isporuke: ${countryLabel}`] : []),
+    ...(quantity ? [`Procenjena količina: ${QUANTITY_LABEL_SR[quantity as QuantityKey]}`] : []),
+    ...(priority ? [`Prioritet: ${priority} (${PRIORITY_NOTE_SR[priority]})`] : []),
+    ...(siteLang ? [`Jezik sajta: ${siteLang} (odgovoriti na tom jeziku)`] : []),
+  ].join('\n');
 
   const transporter = nodemailer.createTransport({
     host: 'mailcluster.loopia.se',
@@ -69,13 +116,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       from: process.env.EMAIL,
       to: process.env.EMAIL,
       replyTo: email,
-      subject: 'Upit sa sajta',
-      text: `Ime: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n${message}`,
+      subject: tag ? `Upit sa sajta ${tag}` : 'Upit sa sajta',
+      text: `${details}\n\n${message}`,
     });
 
     // Only reached once the email has actually sent — the "successfully
     // sent" moment the spreadsheet is meant to record.
-    await logToSheet({ name, email, phone, message });
+    // The Apps Script appends name/email/phone/message; the tag rides at the
+    // top of the message so priority shows in the Sheet with no script change.
+    await logToSheet({ name, email, phone: phoneNumber, message: tag ? `${tag}\n${message}` : message });
 
     return res.status(200).json({ success: true });
   } catch (error) {

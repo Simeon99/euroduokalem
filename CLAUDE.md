@@ -115,6 +115,14 @@ webhook (`logToSheet` in [`src/pages/api/sendEmail.ts`](src/pages/api/sendEmail.
 No `googleapis` dependency or service account: the script lives inside the
 Sheet itself and is deployed as a Web App URL.
 
+Both forms also ask for delivery country and estimated quantity (shared
+constants in [`src/lib/inquiry.ts`](src/lib/inquiry.ts)). The API turns them
+into a priority tag — A = 20,000+, B = 10,000–20,000, C = under 10,000 — that
+leads the email subject (`Upit sa sajta [A] Uzbekistan · 20.000–50.000`) and
+is prepended to the message in the Sheet row, so the Apps Script needs no
+new columns. A phone field holding only the prefilled calling code is sent
+as empty.
+
 If `SHEETS_WEBHOOK_URL` is unset, logging is silently skipped — the email still
 sends. A webhook failure is logged server-side and never turns a successful
 send into an error response for the visitor.

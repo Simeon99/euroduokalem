@@ -10,19 +10,31 @@ import { FaPhone } from 'react-icons/fa6';
 import { MdEmail } from 'react-icons/md';
 import { IoLocationSharp } from 'react-icons/io5';
 import CountryCodeSelector from './ui/CountryCodeSelector';
+import InquiryQualifiers from './ui/InquiryQualifiers';
+import { OTHER_COUNTRY, isPhonePrefixOnly } from '@/lib/inquiry';
+import { useParams } from 'next/navigation';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type StatusType = 'idle' | 'sending' | 'success' | 'error';
 
+const emptyForm = { name: '', email: '', message: '', phone: '', country: '', quantity: '' };
+
 const Contact = ({ t }: { t: Translation }) => {
 
-    const [formData, setFormData] = useState({ name: '', email: '', message: '', phone: '' });
+    const params = useParams();
+    const lang = params?.lang as string;
+
+    const [formData, setFormData] = useState(emptyForm);
+    // Calling-code country; follows the delivery country until a number is typed.
+    const [phoneIso, setPhoneIso] = useState('RS');
     const [status, setStatus] = useState<{ type: StatusType; message: string }>({ type: 'idle', message: '' });
 
     const isValid =
         formData.name.trim() !== '' &&
         formData.message.trim() !== '' &&
+        formData.country !== '' &&
+        formData.quantity !== '' &&
         EMAIL_REGEX.test(formData.email);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -33,7 +45,7 @@ const Contact = ({ t }: { t: Translation }) => {
         e.preventDefault();
 
         // Phone is optional; every other field is required before attempting to send.
-        if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+        if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim() || !formData.country || !formData.quantity) {
             setStatus({ type: 'error', message: t.home.contact.status.error });
             return;
         }
@@ -49,12 +61,12 @@ const Contact = ({ t }: { t: Translation }) => {
             const res = await fetch('/api/sendEmail', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({ ...formData, lang }),
             });
 
             if (res.ok) {
                 setStatus({ type: 'success', message: t.home.contact.status.success });
-                setFormData({ name: '', email: '', message: '', phone: '' });
+                setFormData(emptyForm);
             } else {
                 // The mail provider's own spam filter rejects some messages
                 // outright (short/generic text, look-alike test addresses) —
@@ -144,6 +156,8 @@ const Contact = ({ t }: { t: Translation }) => {
                             />
                             <div className='flex flex-row gap-4 items-end justify-center'>
                                 <CountryCodeSelector
+                                    iso={phoneIso}
+                                    onIsoChange={setPhoneIso}
                                     onSelect={(code) =>
                                         setFormData((prev) => ({
                                             ...prev,
@@ -159,6 +173,18 @@ const Contact = ({ t }: { t: Translation }) => {
                                     onChange={handleChange}
                                 />
                             </div>
+                            <p className='mt-1.5 text-[13px] text-gray-500'>{t.home.contact.phoneHint}</p>
+                            <InquiryQualifiers
+                                t={t}
+                                country={formData.country}
+                                quantity={formData.quantity}
+                                onChange={(field, value) => {
+                                    if (field === 'country' && value !== OTHER_COUNTRY && isPhonePrefixOnly(formData.phone)) {
+                                        setPhoneIso(value);
+                                    }
+                                    setFormData((prev) => ({ ...prev, [field]: value }));
+                                }}
+                            />
                             <Input
                                 label={t.home.contact.message}
                                 name="message"
@@ -225,7 +251,7 @@ const Contact = ({ t }: { t: Translation }) => {
                                         <FaPhone color='#0E3A27' className='max-md:hidden' size={28} />
                                         <FaPhone color='#0E3A27' className='md:hidden' size={24} />
                                     </div>
-                                    <a href="tel:+1234567890" className='font-heading font-bold text-primary text-[24px] max-md:text-[18px] hover:underline'>+381 63 684 953</a>
+                                    <a href="tel:+38163684953" className='font-heading font-bold text-primary text-[24px] max-md:text-[18px] hover:underline'>+381 63 684 953</a>
                                 </div>
                             </div>
                             <div className='flex flex-col gap-4'>
