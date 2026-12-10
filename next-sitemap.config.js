@@ -62,7 +62,6 @@ const localizedSlugEntries = (paths, priority) =>
     loc: `${ORIGIN}/${lng}${paths[lng]}`,
     changefreq: 'monthly',
     priority,
-    lastmod: new Date().toISOString(),
     alternateRefs: buildAlternateRefsFor(paths),
   }));
 
@@ -72,14 +71,28 @@ const localizedEntries = (path, priority) =>
     loc: `${ORIGIN}/${lng}${path}`,
     changefreq: 'weekly',
     priority,
-    lastmod: new Date().toISOString(),
     alternateRefs: buildAlternateRefs(path),
   }));
 
 const config = {
   siteUrl: ORIGIN,
   generateRobotsTxt: true,
+  robotsTxtOptions: {
+    policies: [
+      // /_next/image URLs were showing up in Google's web index as pages.
+      // Images stay indexable through the <img> tags on the pages themselves.
+      { userAgent: '*', allow: '/', disallow: ['/_next/image'] },
+    ],
+    // next-sitemap always writes a `Host:` line; Yandex dropped that directive
+    // in 2018 and Google never used it, so strip it.
+    transformRobotsTxt: async (_cfg, robotsTxt) =>
+      robotsTxt.replace(/# Host\nHost: .*\n\n?/, ''),
+  },
   sitemapSize: 5000,
+  // No lastmod: it used to be the build time on every URL, so each deploy
+  // claimed every page had just changed and search engines learn to ignore a
+  // date that is always "now". Add a real per-page date here if one exists.
+  autoLastmod: false,
   changefreq: 'weekly',
   priority: 0.7,
 
@@ -93,8 +106,7 @@ const config = {
       loc: path,
       changefreq: cfg.changefreq,
       priority: cfg.priority,
-      lastmod: new Date().toISOString(),
-      alternateRefs: buildAlternateRefs(localeless),
+        alternateRefs: buildAlternateRefs(localeless),
     };
   },
 

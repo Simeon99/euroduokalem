@@ -1,9 +1,7 @@
 # *
 User-agent: *
 Allow: /
-
-# Host
-Host: https://www.euroduokalem.com
+Disallow: /_next/image
 
 # Sitemaps
 Sitemap: https://www.euroduokalem.com/sitemap.xml

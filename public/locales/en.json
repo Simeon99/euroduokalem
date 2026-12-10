@@ -285,6 +285,7 @@
   },
   "blog": {
     "title": "Latest posts",
+    "pageTitle": "Blog: advice for commercial orchards",
     "button": "Read the article",
     "showMore": "Show More"
   },
@@ -760,7 +761,7 @@
     },
     "about": {
       "title": "About Us — Fruit Seedling Nursery in Serbia",
-      "description": "Learn more about our team, experience, and the quality seedlings we have been offering for over a decade.",
+      "description": "Learn more about our team, experience, and the quality seedlings we have been offering for over two decades.",
       "keywords": [
         "fruit seedlings",
         "fruit seedling production",

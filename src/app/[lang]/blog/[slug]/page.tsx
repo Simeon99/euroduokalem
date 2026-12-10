@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getDictionary, Locale } from '../../dictionaries';
 import { LOCALES } from '@/lib/locale';
-import { BLOG_ROUTE_PARAMS } from '@/lib/blogPosts';
+import { BLOG_ROUTE_PARAMS, getBlogPost } from '@/lib/blogPosts';
 import JsonLd from '@/app/components/JsonLd';
 import {
     SITE_URL,
@@ -127,6 +127,8 @@ const page = async ({ params }: Params) => {
     if (resolved.redirectTo) permanentRedirect(`/${lang}/blog/${resolved.redirectTo}`);
 
     const { post } = resolved;
+    const blogPost = getBlogPost(lang, post.id);
+    if (!blogPost) notFound();
 
     const jsonLd = [
         blogPostingSchema({
@@ -152,9 +154,7 @@ const page = async ({ params }: Params) => {
         <div className='flex justify-center px-4'>
             <div className='max-w-screen-sw  w-full '>
                 <JsonLd data={jsonLd} />
-                {/* BlogPost fetches by numeric id — the slug is only a routing
-                    concern, the id is still the stable lookup key. */}
-                <BlogPost blogId={post.id} t={t} />
+                <BlogPost blogPost={blogPost} t={t} />
             </div>
         </div>
     )

@@ -1,56 +1,29 @@
-'use client'
-
 import { IBlogPost } from '@/lib/blogPosts';
 import Image from 'next/image';
-import { useParams } from 'next/navigation';
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import ReactMarkdown from 'react-markdown';
 import BlogSuggested from './BlogSuggested';
 import { Translation } from '../[lang]/dictionaries';
 
-const BlogPost = ({ blogId, t }: { blogId: number, t: Translation }) => {
-
-    const params = useParams();
-    const lang = params?.lang as string;
-
-    const [blogPost, setBlogPost] = useState<IBlogPost | null>();
-
-    async function fetchBlogPost() {
-
-        try {
-            const res = await fetch(`/api/blogPost?id=${blogId}&lang=${lang}`);
-            const blogPostRes = await res.json();
-            setBlogPost(blogPostRes);
-            console.log(blogPost)
-        } catch (e) {
-            console.log("Error: ", e)
-        }
-        finally {
-
-        }
-
-
-    }
-
-    useEffect(() => {
-        fetchBlogPost();
-    }, [])
-
+// Server component: the post is read on the server and passed in, so the H1,
+// image and body text are in the HTML crawlers receive (it used to fetch
+// /api/blogPost in a useEffect, which shipped an empty <h1>).
+const BlogPost = ({ blogPost, t }: { blogPost: IBlogPost, t: Translation }) => {
 
     return (
         <div className='flex flex-col gap-16 py-36'>
             <div>
                 <h1 className='font-heading text-6xl text-primary text-center  max-lsw:text-5xl max-md:text-4xl font-bold line'>
-                    {blogPost?.title}
+                    {blogPost.title}
                 </h1>
             </div>
             <div className='flex flex-col gap-16'>
                 <div className='w-full flex flex-col items-center'>
                     <div className='w-[80%] max-md:w-full '>
-                        {blogPost?.imageUrl &&
+                        {blogPost.imageUrl &&
                             <Image
-                                src={blogPost?.imageUrl}
-                                alt={blogPost?.title + "image"}
+                                src={blogPost.imageUrl}
+                                alt={blogPost.title}
                                 width={600}
                                 height={400}
                                 className="rounded-2xl object-cover w-full h-auto"
@@ -99,7 +72,7 @@ const BlogPost = ({ blogId, t }: { blogId: number, t: Translation }) => {
                             ),
                         }}
                     >
-                        {blogPost?.markdown}
+                        {blogPost.markdown}
                     </ReactMarkdown>
                 </div>
                 {/* <p className='text-justify text-[24px] max-md:text-[20px] max-md:max-w-full'>

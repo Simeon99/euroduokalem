@@ -285,6 +285,7 @@
   },
   "blog": {
     "title": "Najnovije objave",
+    "pageTitle": "Blog: saveti za komercijalne voćnjake",
     "button": "Pročitaj artikal",
     "showMore": "Prikaži više"
   },
@@ -760,7 +761,7 @@
     },
     "about": {
       "title": "O nama — Rasadnik voćnih sadnica",
-      "description": "Saznajte više o našem timu, iskustvu i kvalitetu sadnica koje nudimo više od decenije.",
+      "description": "Saznajte više o našem timu, iskustvu i kvalitetu sadnica koje nudimo više od dve decenije.",
       "keywords": [
         "voćne sadnice",
         "proizvodnja voćnih sadnica",

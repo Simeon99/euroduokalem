@@ -15,9 +15,14 @@ export const ORG = {
   email: 'info@euroduokalem.com',
   logo: `${SITE_URL}/images/home/20y_EDK_final.png`,
   image: `${SITE_URL}/images/seo/thumbnail.jpg`,
+  // Registry data from the company (Serbian Business Registers Agency).
+  foundingDate: '2006-02-04',
+  taxID: '104270136', // PIB
+  registrationNumber: '20125900', // MB (matični broj)
   sameAs: [
     'https://www.instagram.com/euroduokalem/',
     'https://www.facebook.com/profile.php?id=61566524104473',
+    'https://www.youtube.com/@Euroduokalem',
   ],
   address: {
     streetAddress: 'Lazarevac',
@@ -87,6 +92,13 @@ export function organizationSchema(): JsonLdObject {
     image: ORG.image,
     email: ORG.email,
     telephone: ORG.telephone,
+    foundingDate: ORG.foundingDate,
+    taxID: ORG.taxID,
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'MB (Serbian company registration number)',
+      value: ORG.registrationNumber,
+    },
     sameAs: [...ORG.sameAs],
     address: {
       '@type': 'PostalAddress',
@@ -132,26 +144,32 @@ export function breadcrumbSchema(
   };
 }
 
-export function productSchema(input: {
+/**
+ * A species page as an OfferCatalog from the organization.
+ *
+ * It used to be a `Product`, but Google only accepts a Product that carries
+ * `offers`, `review` or `aggregateRating`, and this wholesale catalog has no
+ * public per-unit price and no reviews to show — so every species page was
+ * reported as an invalid Product snippet. Inventing a price or a rating to
+ * satisfy it would be a structured-data violation; an OfferCatalog says what
+ * is actually true: this company offers these seedlings, price on request.
+ */
+export function seedlingCatalogSchema(input: {
   name: string;
   description: string;
   image: string;
   url: string;
   category?: string;
 }): JsonLdObject {
-  // No `offers` on purpose: this is a B2B/wholesale catalog without public
-  // per-unit online pricing. Emitting fake offers would be a structured-data
-  // violation.
   return {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'OfferCatalog',
     name: input.name,
     description: input.description,
     image: input.image,
     url: input.url,
-    ...(input.category ? { category: input.category } : {}),
-    brand: { '@type': 'Brand', name: ORG.name },
-    manufacturer: { '@id': `${SITE_URL}/#organization` },
+    ...(input.category ? { about: input.category } : {}),
+    provider: { '@id': `${SITE_URL}/#organization` },
   };
 }
 

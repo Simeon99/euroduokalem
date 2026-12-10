@@ -59,9 +59,15 @@ const BlogPostsHeading = ({ t, initialPosts, initialHasMore }: {
                     <div className='flex  top-36 justify-center px-4  pt-36'>
                         <div className='max-w-screen-sw  w-full flex flex-row max-lsw:flex-col gap-8 justify-between'>
                             <div className='w-1/2 max-lsw:w-full  flex flex-col gap-8'>
-                                <h1 className='font-heading text-6xl text-primary  max-lsw:text-5xl max-md:text-4xl font-bold line'>
-                                    {primaryPost?.title}
+                                {/* The page's H1 is the section name; the featured
+                                    post's title used to be the H1, so the blog index
+                                    looked like a page about that one article. */}
+                                <h1 className='text-[13px] font-medium uppercase tracking-[0.14em] text-primary/60'>
+                                    {t.blog.pageTitle}
                                 </h1>
+                                <h2 className='font-heading text-6xl text-primary  max-lsw:text-5xl max-md:text-4xl font-bold line'>
+                                    {primaryPost?.title}
+                                </h2>
                                 <div>
                                     {/* A real anchor, not router.push: this is the only
                                         link to the featured post and a crawler has to

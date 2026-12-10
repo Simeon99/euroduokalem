@@ -11,7 +11,7 @@ import {
   buildAlternates,
   ogLocale,
   breadcrumbSchema,
-  productSchema,
+  seedlingCatalogSchema,
 } from '@/lib/structuredData';
 import { LOCALES, plural } from '@/lib/locale';
 import { SEEDLING_SLUGS, getSeedlingBySlug, getSuggestedFor } from '@/lib/seedlings';
@@ -133,7 +133,7 @@ export default async function FruitPage({ params }: PageProps) {
   const canonical = `${SITE_URL}/${lang}/seedlings/${seedling}`;
 
   const jsonLd = [
-    productSchema({
+    seedlingCatalogSchema({
       name: meta.title,
       description: meta.description,
       image: fruitImages[fruitName],
@@ -158,6 +158,10 @@ export default async function FruitPage({ params }: PageProps) {
   if (!fruitData && !grapevineRosesData) notFound();
 
   const title = fruitData?.title ?? grapevineRosesData?.title ?? meta.title;
+  // The H1 used to be just the fruit name ("Apple", "Яблоко"), with no
+  // commercial term in it. The localized SEO title already leads with one
+  // ("Apple seedlings", "Саженцы яблони"), so the H1 takes that head.
+  const heading = meta.title.split(' - ')[0].trim() || title;
   const varieties = getSeedlingBySlug(lang, seedling)?.varieties;
 
   // Rendered here rather than inside <Seedling>: these are the only links from
@@ -203,7 +207,7 @@ export default async function FruitPage({ params }: PageProps) {
 
         <header className="pt-7 pb-12 max-md:pb-9">
           <h1 className="font-heading font-bold text-primary text-[clamp(2.5rem,7vw,5rem)] leading-[0.95] tracking-[-0.035em] text-balance">
-            {title}
+            {heading}
           </h1>
 
           <div className="mt-7 flex flex-row max-msw:flex-col items-center max-msw:items-start justify-between gap-x-16 gap-y-6">
