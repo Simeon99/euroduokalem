@@ -856,5 +856,10 @@
     },
     "howTitle": "How the calculation works",
     "howBody": "<p>The calculator runs one formula: your plot area divided by the ground a single seedling occupies. That ground is the row spacing multiplied by the in-row spacing, so a tree planted 4 m between rows and 2 m within the row takes 8 m², and one hectare — 10,000 m² — holds 1,250 of them.</p><p><strong>The rootstock is what really moves the number.</strong> How large a tree finally grows is decided by the rootstock, not the variety. An apple on M9 stays small enough to plant at 3.5 × 0.9 m, roughly 3,000 trees per hectare. The same variety grafted onto a vigorous seedling rootstock needs 5 × 4 m and fits closer to 500. That is a sevenfold difference from a single decision, which is why the rootstock is a separate choice here rather than an average.</p><p>The variety matters less, but it does matter: a vigorous cultivar is given a little more room in the row than a compact one on the same rootstock. Soil depth, irrigation and your training system shift the figure again — which is why every field stays editable.</p>"
+  },
+  "messengers": {
+    "whatsapp": "Message us on WhatsApp",
+    "telegram": "Message us on Telegram",
+    "whatsappMessage": "Hello! I'm interested in wholesale fruit seedlings."
   }
 }

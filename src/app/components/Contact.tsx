@@ -11,7 +11,10 @@ import { MdEmail } from 'react-icons/md';
 import { IoLocationSharp } from 'react-icons/io5';
 import CountryCodeSelector from './ui/CountryCodeSelector';
 import InquiryQualifiers from './ui/InquiryQualifiers';
-import { OTHER_COUNTRY, isPhonePrefixOnly } from '@/lib/inquiry';
+import { OTHER_COUNTRY, inquiryPriority, isPhonePrefixOnly, isQuantityKey } from '@/lib/inquiry';
+import { trackContactClick, trackEvent } from '@/lib/analytics';
+import { telegramUrl, whatsappUrl } from '@/lib/contactChannels';
+import { FaWhatsapp, FaTelegramPlane } from 'react-icons/fa';
 import { useParams } from 'next/navigation';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -65,6 +68,12 @@ const Contact = ({ t }: { t: Translation }) => {
             });
 
             if (res.ok) {
+                trackEvent('generate_lead', {
+                    form: 'contact',
+                    country: formData.country,
+                    quantity: formData.quantity,
+                    priority: isQuantityKey(formData.quantity) ? inquiryPriority(formData.quantity) : undefined,
+                });
                 setStatus({ type: 'success', message: t.home.contact.status.success });
                 setFormData(emptyForm);
             } else {
@@ -251,7 +260,35 @@ const Contact = ({ t }: { t: Translation }) => {
                                         <FaPhone color='#0E3A27' className='max-md:hidden' size={28} />
                                         <FaPhone color='#0E3A27' className='md:hidden' size={24} />
                                     </div>
-                                    <a href="tel:+38163684953" className='font-heading font-bold text-primary text-[24px] max-md:text-[18px] hover:underline'>+381 63 684 953</a>
+                                    <a href="tel:+38163684953" onClick={() => trackContactClick('phone', 'contact')} className='font-heading font-bold text-primary text-[24px] max-md:text-[18px] hover:underline'>+381 63 684 953</a>
+                                </div>
+                                <div className='flex flex-row flex-wrap gap-3'>
+                                    <a
+                                        href={whatsappUrl(t.messengers.whatsappMessage)}
+                                        target='_blank'
+                                        rel='noopener noreferrer'
+                                        onClick={() => trackContactClick('whatsapp', 'contact')}
+                                        className='inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-[15px] font-semibold text-white
+                                                   transition-transform duration-200 hover:-translate-y-0.5 active:scale-95
+                                                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary/60'
+                                    >
+                                        <FaWhatsapp size={20} aria-hidden />
+                                        {t.messengers.whatsapp}
+                                    </a>
+                                    {telegramUrl() && (
+                                        <a
+                                            href={telegramUrl()!}
+                                            target='_blank'
+                                            rel='noopener noreferrer'
+                                            onClick={() => trackContactClick('telegram', 'contact')}
+                                            className='inline-flex items-center gap-2 rounded-full bg-[#229ED9] px-5 py-2.5 text-[15px] font-semibold text-white
+                                                       transition-transform duration-200 hover:-translate-y-0.5 active:scale-95
+                                                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary/60'
+                                        >
+                                            <FaTelegramPlane size={18} aria-hidden />
+                                            {t.messengers.telegram}
+                                        </a>
+                                    )}
                                 </div>
                             </div>
                             <div className='flex flex-col gap-4'>

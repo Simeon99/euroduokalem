@@ -856,5 +856,10 @@
     },
     "howTitle": "Kako se računa",
     "howBody": "<p>Kalkulator koristi jednu formulu: površinu parcele podeli prostorom koji zauzima jedna sadnica. Taj prostor je razmak između redova pomnožen razmakom u redu — sadnica posađena na 4 m između redova i 2 m u redu zauzima 8 m², pa jedan hektar, odnosno 10.000 m², prima 1.250 takvih sadnica.</p><p><strong>Podloga je ono što zaista menja broj.</strong> Koliko će stablo na kraju narasti određuje podloga, a ne sorta. Jabuka na podlozi M9 ostaje dovoljno mala da se sadi na 3,5 × 0,9 m, oko 3.000 stabala po hektaru. Ista sorta kalemljena na bujnu sejanac podlogu traži 5 × 4 m i staje ih blizu 500. To je sedmostruka razlika iz jedne jedine odluke — zato je podloga ovde poseban izbor, a ne prosek.</p><p>Sorta znači manje, ali znači: bujnijoj sorti se u redu ostavlja nešto više prostora nego zbijenoj na istoj podlozi. Dubina zemljišta, navodnjavanje i uzgojni oblik ponovo pomeraju cifru — zato svako polje ostaje izmenjivo.</p>"
+  },
+  "messengers": {
+    "whatsapp": "Pišite nam na WhatsApp",
+    "telegram": "Pišite nam na Telegram",
+    "whatsappMessage": "Zdravo! Zanimaju me voćne sadnice na veliko."
   }
 }

@@ -7,7 +7,8 @@ import Input from './ui/Input'
 import Button from './ui/Button'
 import CountryCodeSelector from './ui/CountryCodeSelector'
 import InquiryQualifiers from './ui/InquiryQualifiers'
-import { OTHER_COUNTRY, isPhonePrefixOnly } from '@/lib/inquiry'
+import { OTHER_COUNTRY, inquiryPriority, isPhonePrefixOnly, isQuantityKey } from '@/lib/inquiry'
+import { trackEvent } from '@/lib/analytics'
 import { useParams } from 'next/navigation'
 import { Translation } from '../[lang]/dictionaries'
 import { fill } from '@/lib/fill'
@@ -106,6 +107,13 @@ const SeedlingInquireModal = ({ t, seedlingName }: { t: Translation; seedlingNam
       });
 
       if (res.ok) {
+        trackEvent('generate_lead', {
+          form: 'seedling',
+          seedling: seedlingName,
+          country: formData.country,
+          quantity: formData.quantity,
+          priority: isQuantityKey(formData.quantity) ? inquiryPriority(formData.quantity) : undefined,
+        });
         setStatus({ type: 'success', message: contactCopy.status.success });
       } else {
         // See Contact.tsx: the mail provider's spam filter rejects some
