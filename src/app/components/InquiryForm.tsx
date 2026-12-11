@@ -174,13 +174,17 @@ export default function InquiryForm({ t, form, initialMessage = '', seedling, he
       });
 
       if (res.ok) {
+        const priority = isQuantityKey(quantity) ? inquiryPriority(quantity) : undefined;
         trackEvent('generate_lead', {
           form,
           ...(seedling ? { seedling } : {}),
           country,
           quantity,
-          priority: isQuantityKey(quantity) ? inquiryPriority(quantity) : undefined,
+          priority,
         });
+        // A 20,000+ inquiry also gets its own event, so Google Ads can import
+        // it as the primary conversion and bid for big buyers specifically.
+        if (priority === 'A') trackEvent('qualified_lead', { form, country, quantity });
         setSentTo({ name: name.trim().split(/\s+/)[0], email: email.trim() });
         setStatus('success');
       } else {
