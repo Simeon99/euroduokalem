@@ -165,9 +165,14 @@ once from the editor.
   countries, typically 30,000+ further away), rootstocks and delivery season
   as given by management. Do not add capacity, prices or named export
   countries without their confirmation. The home page repeats these facts
-  (`HomeWholesale`, the FAQ, which is also emitted as `FAQPage` JSON-LD, and
-  the SEO description), and `HomeWholesale` reads them from `t.wholesale`, so
-  a change to a fact belongs in all of those places.
+  (`HomeWholesale` and the FAQ, which is also emitted as `FAQPage` JSON-LD),
+  and `HomeWholesale` reads them from `t.wholesale`, so a change to a fact
+  belongs in both places.
+- The home page's `seo.home` title and description are written for search
+  intent: "fruit seedlings / wholesale / nursery / Serbia" and the species
+  and variety count. Keep rootstocks and trade jargon (e.g. "intensive
+  orchards") out of them; titles stay under ~60 characters, descriptions
+  under ~155.
 - Home hero photos are resized JPEGs in `public/images/home/hero/`: a `-wide`
   crop for landscape screens and a `-portrait` one for phones, served through
   a `<picture>` in `Landing.tsx`. Do not point the hero at the multi-MB
