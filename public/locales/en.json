@@ -6,19 +6,34 @@
     "contact": "Contact us"
   },
   "home": {
-    "anniversary": "20+ Years",
-    "anniversaryMess": "Trusted by Growers Worldwide",
-    "treesShipped": "30M+ seedlings sold",
+    "heroEyebrow": {
+      "years": "20+ years",
+      "place": "Nursery in Kruševac, Serbia"
+    },
     "title": "Virus-free fruit tree seedlings for commercial orchards",
     "heroDescription": "12 kg of sour cherries from a single tree in its 4th year. 164 varieties of 19 fruit species, exported to growers in 20+ countries across Europe and Asia.",
-    "priceListBtn": "Request a price list",
+    "priceListBtn": "Request a wholesale quote",
     "browseVarietiesBtn": "Browse 164 varieties",
-    "baner1": "Fruit tree seedlings ",
-    "baner2": "Fruit growing ",
-    "baner3": "Certified seedlings",
-    "baner4": "Virus-free planting material ",
-    "heading": "Built on tradition, for a more successful future",
-    "desc": "The agricultural cooperative “Euro duo kalem” was founded on decades-long traditions of cultivating planting material. Our primary activity is the production of fruit tree seedlings, grafted grapevines, and rose seedlings. We achieve virus-free seedling production thanks to favorable climatic conditions, the use of modern technology, and continuous cooperation with leading institutes from Serbia and abroad. The modern design and top quality of our products are recognized in many countries across Europe and Asia. Join us on our journey toward a fruitful future.",
+    "highlights": [
+      {
+        "value": "30M+",
+        "label": "seedlings sold"
+      },
+      {
+        "value": "20+",
+        "label": "export countries in Europe and Asia"
+      },
+      {
+        "value": "Virus-free",
+        "label": "certified fruit tree saplings"
+      },
+      {
+        "value": "From 5,000",
+        "label": "seedlings per order"
+      }
+    ],
+    "heading": "Growing saplings for commercial orchards since 2006",
+    "desc": "Euro Duo Kalem is a producer and exporter of virus-free fruit tree saplings based in Kruševac, Serbia. Alongside fruit trees we grow grafted grapevines and roses. Favourable growing conditions, modern technology and ongoing cooperation with leading institutes in Serbia and abroad keep our planting material healthy. Today our saplings grow in commercial orchards in more than 20 countries across Europe and Asia.",
     "carouselAlts": [
       "Mature fruit orchard at Euro Duo Kalem's nursery in Serbia",
       "Certified fruit tree seedling ready for planting",
@@ -59,17 +74,37 @@
     },
     "seedlingsTitle": "Why our seedlings",
     "seedlings": [
-      "19 species of fruit & vine seedlings, 164+ varieties - A wide assortment of seedlings adapted to various climatic conditions and the needs of farmers.",
-      "Export to 20+ countries - Our seedlings are recognized in both domestic and international markets, with a high standard of quality. ",
-      "20+ years of successful nursery operations - Over two decades of experience in producing high-quality fruit tree seedlings trusted by growers.",
-      "Traditional production with modern methods - A combination of years of experience and modern technology ensures top-quality seedlings.",
-      "Certified quality - All seedlings are produced in accordance with the highest standards, with regular health and quality checks.",
-      "Fast and secure delivery - We provide reliable delivery to ensure that the seedlings arrive in perfect condition.",
-      "Expert support and advisory services - We provide advice on planting, care, and cultivation to help you achieve maximum yield."
+      {
+        "title": "19 species, 164+ varieties",
+        "text": "A wide choice of fruit and vine seedlings, suited to different climates and growers’ needs."
+      },
+      {
+        "title": "Export to 20+ countries",
+        "text": "We supply commercial growers and importers across Europe and Asia, with full export documentation."
+      },
+      {
+        "title": "20+ years of experience",
+        "text": "Over two decades of experience in producing high-quality fruit tree seedlings trusted by growers."
+      },
+      {
+        "title": "Proven rootstocks",
+        "text": "Apple on M9 and MM106, pear on BA29, sweet cherry on Mahaleb and Gisela 6, sour cherry on its own roots or Mahaleb."
+      },
+      {
+        "title": "Certified quality",
+        "text": "Every seedling is certified for origin, plant health and varietal purity."
+      },
+      {
+        "title": "Delivered while dormant",
+        "text": "We lift and ship seedlings in autumn or spring, when they best handle transport and transplanting."
+      },
+      {
+        "title": "Advice on variety and rootstock",
+        "text": "We help you choose the varieties and rootstocks that suit your soil, climate and market."
+      }
     ],
-    "seedlingsBtn": "Learn more",
     "seedlingPhotoAlt": "Certified fruit tree seedling with a healthy root system",
-    "message": "Don’t just plant fruit, plant the future - top-quality seedlings for orchards that last for generations!",
+    "message": "Planning a new commercial orchard? Send your inquiry early, before the planting season starts.",
     "videoTitle": "See our seedlings in the field",
     "videoThumbnailAlt": "Fruit tree seedlings growing in a Euro Duo Kalem nursery field",
     "contact": {
@@ -106,8 +141,8 @@
       "callUsText": "Our team is here to provide professional advice and help you choose the ideal fruit seedlings for your business. Feel free to contact us with any questions or orders.",
       "sendEmail": "Send us an email",
       "sendEmailText": "Have questions about our fruit seedlings or want to place a bulk order? Write to us — we’ll be happy to respond and send you an offer as soon as possible.",
-      "visitUs": "Visit us",
-      "visitUsText": "Come to our location and see the quality of our fruit seedlings firsthand. We’ll gladly show you the range, offer expert advice, and arrange the best deal for your needs.",
+      "visitUs": "Visit the nursery",
+      "visitUsText": "Before you order, you are welcome to visit our nursery and see the seedlings in the field. We will show you the varieties and rootstocks and help you choose what suits your orchard.",
       "location": "Village Lazarevac, Kruševac, Serbia",
       "stepOrder": "What you need",
       "stepContact": "How to reach you",
@@ -132,10 +167,6 @@
     },
     "blog": {
       "title": "Our blog"
-    },
-    "whyUs": {
-      "title": "Why choose us",
-      "subtitle": "Two decades of experience behind every seedling we grow."
     },
     "orchardResults": {
       "eyebrow": "PROVEN IN THE ORCHARD",
@@ -162,26 +193,47 @@
       "cta": "Still have a question? Contact us",
       "items": [
         {
+          "q": "What is the minimum order?",
+          "a": "For Serbia's neighbouring countries the minimum order is 5,000 seedlings. For more distant markets a typical order is 30,000 seedlings or more, since freight rarely pays off for smaller quantities."
+        },
+        {
           "q": "Which fruit species do you offer?",
           "a": "Our nursery grows certified seedlings of apples, pears, plums, sweet and sour cherries, apricots, peaches, nectarines, quinces, hazelnuts, walnuts, grapevines and more — from early to late-ripening varieties on carefully selected rootstocks."
+        },
+        {
+          "q": "Which rootstocks are your seedlings on?",
+          "a": "Most of our apples are on M9, with a smaller share on MM106. Pears are on BA29, sweet cherries on Mahaleb (Prunus mahaleb) and Gisela 6, and sour cherries on their own roots or on Mahaleb. For other species, the rootstock is stated in our quote."
+        },
+        {
+          "q": "When do you deliver?",
+          "a": "We lift and ship seedlings while they are dormant: in autumn, after leaf fall, and in spring, before bud break. That is when a seedling best handles transport and transplanting."
+        },
+        {
+          "q": "Do you export, and which documents do I get?",
+          "a": "Yes, we export to more than 20 countries across Europe and Asia. Every export shipment comes with the full documentation the importing country requires, including a phytosanitary certificate."
         },
         {
           "q": "Are your seedlings certified?",
           "a": "Yes. Every seedling comes with a certificate of origin, phytosanitary approval and guaranteed varietal purity, so you receive healthy, true-to-type planting material with stable yields."
         },
         {
-          "q": "Do you deliver, and where?",
-          "a": "We organize safe transport of seedlings worldwide, following optimal storage and shipping conditions so the plants arrive fresh and ready for planting."
-        },
-        {
           "q": "How do I place an order?",
-          "a": "Get in touch through the contact form below, by phone or by email. Tell us which species, varieties and quantities you need and we will prepare an offer and delivery details for you."
+          "a": "Send an inquiry through the form below, by phone, WhatsApp or email. Tell us the delivery country, species, varieties and approximate quantity, and we will prepare a quote and delivery details."
         },
         {
           "q": "Can you help me choose the right variety?",
           "a": "Absolutely. Our team advises on the varieties and rootstocks best suited to your soil, climate, market and production goals — from the first planting all the way to harvest."
         }
       ]
+    },
+    "wholesale": {
+      "title": "Wholesale at a glance",
+      "lead": "The essentials for planning your orchard and your order. Terms for your country come with our quote.",
+      "moqNeighbors": "Serbia's neighbouring countries",
+      "moqDistant": "typical for more distant markets",
+      "more": "Everything about wholesale & export",
+      "photoAlt": "A trailer loaded with bare-root fruit seedlings in the nursery warehouse",
+      "photoCaption": "Seedlings ready for dispatch"
     }
   },
   "seedlings": {
@@ -334,24 +386,21 @@
   },
   "seo": {
     "home": {
-      "title": "Wholesale Fruit Seedlings Serbia - Best Quality | Euro Duo Kalem",
-      "description": "Certified, high-quality fruit seedlings and fruit trees from Serbia: fruit seedlings, fruit trees, rose seedlings & grapevine cuttings. Virus-free, premium quality. Export worldwide",
+      "title": "Wholesale Fruit Tree Saplings for Orchards | Euro Duo Kalem",
+      "description": "Serbian grower of virus-free fruit tree saplings for orchards: apple on M9, pear on BA29, cherry on Gisela 6. Orders from 5,000 trees; export to 20+ countries.",
       "keywords": [
-        "fruit seedlings",
-        "wholesale fruit seedlings",
-        "fruit trees",
+        "wholesale fruit tree saplings",
         "wholesale fruit trees",
-        "apple seedlings",
-        "pear seedlings",
-        "plum seedlings",
-        "sour cherry seedlings",
-        "sweet cherry seedlings",
-        "seedling export",
-        "seedlings from Serbia",
-        "seedlings for Russia",
-        "seedlings for the EU",
-        "certified seedlings",
-        "virus-free fruit seedlings"
+        "fruit tree nursery Serbia",
+        "virus-free fruit trees",
+        "certified fruit tree saplings",
+        "fruit trees for commercial orchards",
+        "apple trees on M9",
+        "pear trees on BA29",
+        "sweet cherry trees on Gisela 6",
+        "sour cherry trees",
+        "plum trees",
+        "fruit tree export"
       ]
     },
     "seedlings": {
@@ -892,7 +941,6 @@
     "eyebrow": "Fruit tree nursery · Kruševac, Serbia",
     "title": "Wholesale fruit tree seedlings for export",
     "lead": "Certified virus-free seedlings for commercial orchards, straight from our nursery in Serbia. We export to 20+ countries across Europe and Asia, with full export documentation on every shipment.",
-    "ctaTeaser": "Minimum order from 5,000 seedlings, rootstocks, delivery season and export documentation for commercial growers and importers.",
     "ctaQuote": "Request a quote",
     "ctaWhatsapp": "Message us on WhatsApp",
     "whatsappMessage": "Hello, I am interested in buying seedlings wholesale.",

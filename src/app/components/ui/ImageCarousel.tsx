@@ -84,8 +84,8 @@ export default function ImageCarousel({ t }: { t: Translation }) {
                                 src={src}
                                 alt={alt}
                                 fill
+                                sizes="(max-width: 1024px) 100vw, 460px"
                                 className="object-cover"
-                                priority={index === 0}
                             />
                         </div>
                     ))}

@@ -6,19 +6,34 @@
     "contact": "Kontaktirajte nas"
   },
   "home": {
-    "anniversary": "20+ godina",
-    "anniversaryMess": "poverenja uzgajivača širom sveta",
-    "treesShipped": "30+ mil. prodatih sadnica",
+    "heroEyebrow": {
+      "years": "20+ godina",
+      "place": "Rasadnik u Kruševcu, Srbija"
+    },
     "title": "Bezvirusne sadnice voća za komercijalne zasade",
     "heroDescription": "12 kg višnje sa jednog stabla već u četvrtoj godini. 164 sorte iz 19 voćnih vrsta, izvoz u 20+ zemalja Evrope i Azije.",
-    "priceListBtn": "Zatražite cenovnik",
+    "priceListBtn": "Zatražite veleprodajnu ponudu",
     "browseVarietiesBtn": "Pogledajte 164 sorte",
-    "baner1": "Sadnice voća",
-    "baner2": "Voćarstvo",
-    "baner3": "Sertifikovane sadnice",
-    "baner4": "Bezvirusni sadni materijal",
-    "heading": "Na temelju tradicije za uspešniju budućnost",
-    "desc": "Zemljoradnička zadruga “Euro duo kalem” nastala je na temeljima višedecenijske tradicije uzgoja sadnog materijala. Primarna delatnost je proizvodnja voćnih sadnica, loznih kalemova i sadnica ruža. Proizvodnju bezvirusnih sadnica, ostvarujemo pomoću povoljnih klimatskih uslova, primenom savremene tehnologije i konstantnom saradnjom sa vodećim institutima iz Srbije i drugih zemalja. Savremeni dizajn i vrhunski kvalitet naših proizvoda prepoznatljiv je i u mnogim zemljama Evrope i Azije. Pridružite nam se na našem putu ka plodnoj budućnosti.",
+    "highlights": [
+      {
+        "value": "30+ mil.",
+        "label": "prodatih sadnica"
+      },
+      {
+        "value": "20+",
+        "label": "zemalja izvoza u Evropi i Aziji"
+      },
+      {
+        "value": "Bezvirusne",
+        "label": "sertifikovane sadnice voća"
+      },
+      {
+        "value": "Od 5.000",
+        "label": "sadnica po porudžbini"
+      }
+    ],
+    "heading": "Proizvodimo sadnice za komercijalne zasade od 2006. godine",
+    "desc": "Euro Duo Kalem je proizvođač i izvoznik bezvirusnih sadnica voća iz Kruševca, u Srbiji. Pored voćnih sadnica proizvodimo i lozne kalemove i sadnice ruža. Zdrav sadni materijal postižemo zahvaljujući povoljnim klimatskim uslovima, savremenoj tehnologiji i stalnoj saradnji sa vodećim institutima iz Srbije i inostranstva. Naše sadnice danas rastu u komercijalnim zasadima u više od 20 zemalja Evrope i Azije.",
     "carouselAlts": [
       "Zreo zasad voća u rasadniku Euro Duo Kalem u Srbiji",
       "Sertifikovana sadnica voća spremna za sadnju",
@@ -59,17 +74,37 @@
     },
     "seedlingsTitle": "Zašto naše sadnice",
     "seedlings": [
-      "19 vrsta voćnih i loznih sadnica, 164+ sorte - Širok asortiman sadnica prilagođen različitim klimatskim uslovima i potrebama poljoprivrednika.",
-      "Izvoz u 20+ zemalja - Naše sadnice su prepoznate na domaćem i međunarodnom tržištu, uz visok standard kvaliteta.",
-      "20+ godina uspešnog rasadničarskog poslovanja - Više od dve decenije iskustva u proizvodnji visokokvalitetnih sadnica voćaka kojima uzgajivači veruju.",
-      "Tradicionalna proizvodnja uz savremene metode - Spoj dugogodišnjeg iskustva i moderne tehnologije garantuje vrhunski kvalitet sadnica.",
-      "Sertifikovan kvalitet -  Sve sadnice su proizvedene u skladu sa najvišim standardima, uz redovne kontrole zdravlja i kvaliteta.",
-      "Brza i sigurna isporuka - Obavljamo pouzdanu dostavu kako bismo osigurali da sadnice stignu u savršenom stanju. ",
-      "Stručna podrška i savetovanje - Pružamo savete o sadnji, nezi i uzgoju kako biste postigli maksimalan prinos."
+      {
+        "title": "19 vrsta, 164+ sorte",
+        "text": "Širok izbor voćnih i loznih sadnica, prilagođen različitim klimatskim uslovima i potrebama proizvođača."
+      },
+      {
+        "title": "Izvoz u 20+ zemalja",
+        "text": "Isporučujemo komercijalnim voćarima i uvoznicima širom Evrope i Azije, uz kompletnu izvoznu dokumentaciju."
+      },
+      {
+        "title": "20+ godina iskustva",
+        "text": "Više od dve decenije iskustva u proizvodnji visokokvalitetnih sadnica voćaka kojima uzgajivači veruju."
+      },
+      {
+        "title": "Proverene podloge",
+        "text": "Jabuka na M9 i MM106, kruška na BA29, trešnja na magrivi i Gisela 6, višnja na sopstvenom korenu ili magrivi."
+      },
+      {
+        "title": "Sertifikovan kvalitet",
+        "text": "Svaka sadnica ima sertifikat o poreklu, zdravstvenoj ispravnosti i sortnoj čistoći."
+      },
+      {
+        "title": "Isporuka u fazi mirovanja",
+        "text": "Sadnice vadimo i šaljemo u jesen ili u proleće, kada najbolje podnose transport i presađivanje."
+      },
+      {
+        "title": "Savet pri izboru sorte i podloge",
+        "text": "Pomažemo da izaberete sorte i podloge koje odgovaraju vašem zemljištu, klimi i tržištu."
+      }
     ],
-    "seedlingsBtn": "Saznaj više",
     "seedlingPhotoAlt": "Sertifikovana sadnica voća sa zdravim korenovim sistemom",
-    "message": "Ne sadite samo voće, sadite budućnost - vrhunske sadnice za voćnjake koji traju generacijama!",
+    "message": "Planirate novi komercijalni zasad? Pošaljite upit na vreme, pre početka sezone sadnje.",
     "videoTitle": "Pogledajte naše sadnice u zasadu",
     "videoThumbnailAlt": "Sadnice voća u zasadu rasadnika Euro Duo Kalem",
     "contact": {
@@ -106,8 +141,8 @@
       "callUsText": "Naš tim je tu da vam pruži profesionalne savete i pomogne u odabiru idealnih voćnih sadnica za vaš posao. Slobodno nas kontaktirajte za bilo kakva pitanja ili porudžbine.",
       "sendEmail": "Pošaljite nam email",
       "sendEmailText": "Imate pitanja o našim voćnim sadnicama ili želite naručiti veće količine? Pišite nam, rado ćemo vam odgovoriti i poslati ponudu u najkraćem roku.",
-      "visitUs": "Posetite nas",
-      "visitUsText": "Dođite na našu lokaciju i uverite se u kvalitet voćnih sadnica iz prve ruke. Rado ćemo vam pokazati asortiman, pružiti stručne savete i dogovoriti najpovoljniju ponudu za vaše potrebe.",
+      "visitUs": "Posetite rasadnik",
+      "visitUsText": "Pre porudžbine možete doći u naš rasadnik i videti sadnice u polju. Pokazaćemo vam sorte i podloge i pomoći da izaberete ono što odgovara vašem zasadu.",
       "location": "Selo Lazarevac, Kruševac, Srbija",
       "stepOrder": "Šta vam treba",
       "stepContact": "Kako da vas kontaktiramo",
@@ -132,10 +167,6 @@
     },
     "blog": {
       "title": "Naš blog"
-    },
-    "whyUs": {
-      "title": "Zašto izabrati nas",
-      "subtitle": "Dve decenije iskustva iza svake sadnice koju uzgajamo."
     },
     "orchardResults": {
       "eyebrow": "DOKAZANO U VOĆNJAKU",
@@ -162,26 +193,47 @@
       "cta": "Imaš još pitanja? Kontaktiraj nas",
       "items": [
         {
+          "q": "Koja je minimalna porudžbina?",
+          "a": "Za susedne zemlje Srbije minimalna porudžbina je 5.000 sadnica. Za udaljenija tržišta uobičajena porudžbina je 30.000 sadnica ili više, jer se pri manjoj količini prevoz retko isplati."
+        },
+        {
           "q": "Koje vrste voća nudite?",
           "a": "U našem rasadniku uzgajamo sertifikovane sadnice jabuke, kruške, šljive, trešnje i višnje, kajsije, breskve, nektarine, dunje, leske, oraha, vinove loze i drugih vrsta — od ranih do poznih sorti na pažljivo odabranim podlogama."
+        },
+        {
+          "q": "Na kojim podlogama su vaše sadnice?",
+          "a": "Jabuku proizvodimo najviše na podlozi M9, a manji deo na MM106. Krušku proizvodimo na BA29, trešnju na magrivi (Prunus mahaleb) i Gisela 6, a višnju na sopstvenom korenu ili na magrivi. Za ostale vrste podlogu navodimo u ponudi."
+        },
+        {
+          "q": "Kada isporučujete sadnice?",
+          "a": "Sadnice vadimo i isporučujemo u fazi mirovanja: u jesen, posle opadanja lišća, i u proleće, pre kretanja vegetacije. Tada sadnica najbolje podnosi transport i presađivanje."
+        },
+        {
+          "q": "Da li izvozite i koja dokumenta dobijam?",
+          "a": "Da, izvozimo u više od 20 zemalja Evrope i Azije. Uz svaku izvoznu isporuku dobijate kompletnu dokumentaciju koju zahteva zemlja uvoza, uključujući fitosanitarni sertifikat."
         },
         {
           "q": "Da li su vaše sadnice sertifikovane?",
           "a": "Da. Svaka sadnica dolazi sa sertifikatom o poreklu, fitosanitarnom dozvolom i garantovanom sortnom čistoćom, tako da dobijate zdrav i sortno ispravan sadni materijal sa stabilnim prinosom."
         },
         {
-          "q": "Da li vršite isporuku i gde?",
-          "a": "Organizujemo bezbedan transport sadnica širom sveta, uz optimalne uslove čuvanja i otpreme, tako da biljke stižu sveže i spremne za sadnju."
-        },
-        {
           "q": "Kako da poručim sadnice?",
-          "a": "Javite nam se putem kontakt forme ispod, telefonom ili mejlom. Recite nam koje vrste, sorte i količine vam trebaju i pripremićemo ponudu i detalje isporuke."
+          "a": "Pošaljite upit preko forme ispod, telefonom, WhatsApp-om ili mejlom. Navedite zemlju isporuke, vrste, sorte i okvirnu količinu, a mi ćemo pripremiti ponudu i detalje isporuke."
         },
         {
           "q": "Da li mi možete pomoći pri izboru sorte?",
           "a": "Naravno. Naš tim savetuje o sortama i podlogama koje najbolje odgovaraju vašem zemljištu, klimi, tržištu i ciljevima proizvodnje — od prve sadnje pa sve do berbe."
         }
       ]
+    },
+    "wholesale": {
+      "title": "Veleprodaja ukratko",
+      "lead": "Najvažnije informacije za planiranje zasada i porudžbine. Uslove za vašu zemlju šaljemo u ponudi.",
+      "moqNeighbors": "susedne zemlje Srbije",
+      "moqDistant": "uobičajeno za udaljenija tržišta",
+      "more": "Sve o veleprodaji i izvozu",
+      "photoAlt": "Prikolica puna sadnica voća golog korena u magacinu rasadnika",
+      "photoCaption": "Sadnice spremne za isporuku"
     }
   },
   "seedlings": {
@@ -334,24 +386,22 @@
   },
   "seo": {
     "home": {
-      "title": "Sadnice voća na veliko Srbija - Najbolji kvalitet | Euro Duo Kalem",
-      "description": "Sertifikovane, visokokvalitetne sadnice voća i voćnog drveća iz Srbije: sadnice voća, voćke, sadnice ruža i kalemljene lozne sadnice. Bez virusa, premium kvalitet. Izvoz širom sveta",
+      "title": "Sadnice voća na veliko za intenzivne zasade | Euro Duo Kalem",
+      "description": "Proizvođač bezvirusnih sadnica voća iz Srbije za komercijalne zasade: jabuka na M9, kruška na BA29, trešnja na Gisela 6. Od 5.000 sadnica, izvoz u 20+ zemalja.",
       "keywords": [
-        "sadnice voća",
         "sadnice voća na veliko",
-        "drveće voća",
-        "drveće voća na veliko",
-        "sadnice jabuke",
-        "sadnice kruške",
-        "sadnice šljive",
-        "sadnice višnje",
-        "sadnice trešnje",
-        "izvoz sadnica",
-        "sadnice iz Srbije",
-        "sadnice za Rusiju",
-        "sadnice za EU",
+        "sadnice voća",
+        "proizvođač sadnica voća",
+        "bezvirusne sadnice voća",
         "sertifikovane sadnice",
-        "bezvirusne sadnice voća"
+        "sadnice za intenzivne zasade",
+        "sadnice jabuke M9",
+        "sadnice kruške",
+        "sadnice trešnje",
+        "sadnice višnje",
+        "sadnice šljive",
+        "izvoz sadnica",
+        "sadnice iz Srbije"
       ]
     },
     "seedlings": {
@@ -892,7 +942,6 @@
     "eyebrow": "Rasadnik voćnih sadnica · Kruševac, Srbija",
     "title": "Veleprodaja i izvoz voćnih sadnica",
     "lead": "Sertifikovane bezvirusne sadnice za komercijalne zasade, direktno iz našeg rasadnika u Srbiji. Izvozimo u 20+ zemalja Evrope i Azije, sa kompletnom izvoznom dokumentacijom uz svaku isporuku.",
-    "ctaTeaser": "Minimalna porudžbina od 5.000 sadnica, podloge, sezona isporuke i izvozna dokumentacija za komercijalne voćare i uvoznike.",
     "ctaQuote": "Zatražite ponudu",
     "ctaWhatsapp": "Pišite nam na WhatsApp",
     "whatsappMessage": "Zdravo, zanima me veleprodaja sadnica.",

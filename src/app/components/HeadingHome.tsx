@@ -20,7 +20,6 @@ const HeadingHome = ({ t }: { t: Translation }) => {
                                 width={150}
                                 height={150}
                                 className="object-contain  top-9 right-9 max-msw:hidden"
-                                priority
                             />
                             <Image
                                 src="/images/home/20y_EDK_final.png" // put image in /public
@@ -28,7 +27,6 @@ const HeadingHome = ({ t }: { t: Translation }) => {
                                 width={120}
                                 height={120}
                                 className="object-contain  top-9 right-9 msw:hidden"
-                                priority
                             />
                             <h2 className='section-heading py-8 text-left max-w-[700px]'>{t.home.heading}</h2>
 

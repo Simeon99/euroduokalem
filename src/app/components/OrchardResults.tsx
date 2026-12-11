@@ -14,9 +14,9 @@ import type { Lang } from '@/lib/locale';
 /**
  * Real-orchard-result proof section for the home page.
  *
- * Sits between WhyChooseUs (trust) and HomeSeedlings (catalog): the visitor
- * has just been told the nursery is trustworthy, so this is where we back
- * that up with real footage before asking them to browse the catalog.
+ * Sits right after the nursery's introduction and before HomeWholesale: the
+ * visitor has just read who we are, so this is where we back that up with
+ * real footage before giving them the wholesale facts.
  *
  * The video uses the same thumbnail-first facade as YouTubeVideo.tsx — no
  * iframe is requested until the visitor presses play — just in a vertical

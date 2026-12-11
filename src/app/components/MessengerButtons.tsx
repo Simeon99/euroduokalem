@@ -13,7 +13,8 @@ import { trackContactClick } from '@/lib/analytics'
  *
  * They step aside while the contact section is on screen: it has its own
  * WhatsApp/Telegram buttons, and on a phone the floating pair sat on top of
- * the form's fields and its submit button.
+ * the form's fields and its submit button. Same for the home hero, where
+ * they covered the second CTA.
  */
 const MessengerButtons = ({ t }: { t: Translation }) => {
   const copy = t.messengers
@@ -22,15 +23,28 @@ const MessengerButtons = ({ t }: { t: Translation }) => {
   const [hidden, setHidden] = useState(false)
 
   useEffect(() => {
-    const section = document.getElementById('contact')
-    if (!section) {
+    // The contact section, plus anything marked `data-hides-messengers` (the
+    // home hero, whose own CTAs sit exactly where the floating pair is).
+    const targets = [
+      document.getElementById('contact'),
+      ...document.querySelectorAll('[data-hides-messengers]'),
+    ].filter((el): el is Element => el !== null)
+    if (targets.length === 0) {
       setHidden(false)
       return
     }
-    const observer = new IntersectionObserver(([entry]) => setHidden(entry.isIntersecting), {
-      rootMargin: '0px 0px -15% 0px',
-    })
-    observer.observe(section)
+    const visible = new Set<Element>()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target)
+          else visible.delete(entry.target)
+        }
+        setHidden(visible.size > 0)
+      },
+      { rootMargin: '0px 0px -15% 0px' }
+    )
+    targets.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [pathname])
 

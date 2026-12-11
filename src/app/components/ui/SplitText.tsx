@@ -8,14 +8,3 @@ export function formatTextWithBreaks(text: string): React.ReactNode[] {
     </React.Fragment>
   ));
 }
-
-export function splitBold(text: string): React.ReactNode{
-
-  const [beforeDash, afterDash] = text.split('-', 2);
-
-  return (
-    <>
-      <strong className="text-primary">{beforeDash}</strong>{afterDash ? ` - ${afterDash}` : ''}
-    </>
-  );
-}

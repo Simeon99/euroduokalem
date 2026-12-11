@@ -76,7 +76,7 @@ const Contact = ({ t }: { t: Translation }) => {
                             />
                         </div>
                         <div className='h-[500px] w-[1px] bg-gray-300 max-md:hidden'></div>
-                        <div className='flex-1 md:pl-8 max-md:order-1 flex flex-col max-md:gap-16 gap-8'>
+                        <div className='flex-1 min-w-0 md:pl-8 max-md:order-1 flex flex-col max-md:gap-16 gap-8'>
                             <div className='flex flex-col gap-4'>
                                 <h3 className='font-heading   text-[32px] leading-none text-primary  max-lsw:text-3xl max-md:text-2xl font-bold'>{t.home.contact.callUs}</h3>
                                 <p className='text-gray-500'>{t.home.contact.callUsText}</p>
@@ -124,9 +124,9 @@ const Contact = ({ t }: { t: Translation }) => {
                                         <MdEmail color='#0E3A27' className='max-md:hidden' size={28} />
                                         <MdEmail color='#0E3A27' className='md:hidden' size={24} />
                                     </div>
-                                    <div className='flex flex-col'>
-                                        <span className='font-heading font-bold text-primary text-[24px] max-md:text-[18px] '>euroduokalem@yahoo.com</span>
-                                        <span className='font-heading font-bold text-primary text-[24px] max-md:text-[18px] '>info@euroduokalem.com</span>
+                                    <div className='flex min-w-0 flex-col [overflow-wrap:anywhere]'>
+                                        <span className='font-heading font-bold text-primary text-[24px] max-lsw:text-[20px] max-md:text-[18px]'>euroduokalem@yahoo.com</span>
+                                        <span className='font-heading font-bold text-primary text-[24px] max-lsw:text-[20px] max-md:text-[18px]'>info@euroduokalem.com</span>
 
                                     </div>
                                 </div>

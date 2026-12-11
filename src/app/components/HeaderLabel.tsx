@@ -1,44 +1,42 @@
-'use client'
-
 import React from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
-import { PiTree } from "react-icons/pi";
-import { CiApple } from "react-icons/ci";
-import { AiOutlineSafetyCertificate } from "react-icons/ai";
-import { MdOutlineHealthAndSafety } from "react-icons/md";
-import { Translation } from '../[lang]/dictionaries';
+import { Translation } from '../[lang]/dictionaries'
 
+/**
+ * The highlights card under the home hero: four facts a wholesale buyer
+ * scans for, in the same white "stats" card the wholesale page uses, lifted
+ * over the bottom edge of the hero so the photo and the page read as one.
+ *
+ * Ordered proof first: 30M+ seedlings sold (the strongest trust figure,
+ * small print in the hero badge, given full weight here), export reach,
+ * virus-free stock, then the minimum order. All four are confirmed facts
+ * already used on the wholesale page — no new claims here.
+ *
+ * The hero (`Landing.tsx`) reserves the overlap in its bottom padding; change
+ * the two together.
+ *
+ * A server component: static text, nothing to hydrate.
+ */
 const HeaderLabel = ({ t }: { t: Translation }) => {
-    const prefersReducedMotion = useReducedMotion();
-
-    const items = [
-        { icon: <PiTree size={24} />, label: t.home.baner1 },
-        { icon: <CiApple size={26} />, label: t.home.baner2 },
-        { icon: <AiOutlineSafetyCertificate size={24} />, label: t.home.baner3 },
-        { icon: <MdOutlineHealthAndSafety size={25} />, label: t.home.baner4 },
-    ];
-
     return (
-        <div className='bg-secondary flex justify-center shadow-xl'>
-            <div className='max-w-screen-sw w-full px-4 py-6'>
-                <div className='grid grid-cols-4 max-md:grid-cols-2 gap-4'>
-                    {items.map(({ icon, label }, index) => (
-                        <motion.div
-                            key={index}
-                            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                            transition={{ duration: 0.4, delay: index * 0.08 }}
-                            className='flex flex-row items-center gap-3 rounded-xl bg-[var(--color-secondary-transparent)] px-4 py-3'
-                        >
-                            <div className='flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-primary text-secondary-light'>
-                                {icon}
-                            </div>
-                            <span className='text-primary text-base max-md:text-sm font-medium leading-tight'>{label}</span>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
+        <div className='bg-secondary-light px-4'>
+            <dl
+                className='relative z-10 mx-auto -mt-16 max-md:-mt-10 grid w-full max-w-screen-sw grid-cols-4 gap-x-8 gap-y-6
+                           rounded-2xl bg-white px-10 py-8 ring-1 ring-primary/8
+                           shadow-[0_2px_4px_rgba(14,58,39,0.05),0_30px_60px_-30px_rgba(14,58,39,0.45)]
+                           max-lsw:grid-cols-2 max-md:gap-x-5 max-md:px-6 max-md:py-6'
+            >
+                {t.home.highlights.map((item) => (
+                    <div key={item.label} className='flex min-w-0 flex-col gap-1.5'>
+                        <dt className='order-2 text-[15px] max-md:text-[14px] leading-snug text-primary/65 text-pretty'>
+                            {item.label}
+                        </dt>
+                        <dd className='order-1 font-heading font-bold leading-[1.05] tracking-[-0.03em] text-primary
+                                       text-[clamp(1.5rem,3.2vw,2.5rem)] text-balance'>
+                            {item.value}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
         </div>
     )
 }
