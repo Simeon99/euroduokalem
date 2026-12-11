@@ -3,7 +3,10 @@
     "fruiteSeedlings": "Fruit seedlings",
     "aboutUs": "About us",
     "blog": "Blog",
-    "contact": "Contact us"
+    "contact": "Contact us",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "language": "Language"
   },
   "home": {
     "heroEyebrow": {

@@ -27,7 +27,7 @@ const Footer = ({ t }: { t: Translation }) => {
     if (pathname === `/${lang}`) {
       scrollTo(section);
     } else {
-      router.push(`/?scrollTo=${section}`);
+      router.push(`/${isValidLang(lang) ? lang : DEFAULT_LANG}?scrollTo=${section}`);
     }
   };
 

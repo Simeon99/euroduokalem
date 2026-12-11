@@ -111,7 +111,7 @@ const Landing: React.FC<Props> = ({ t, slides = DEFAULT_SLIDES, cycleMs = 10000 
         if (pathname === `/${lang}`) {
             scrollTo(section);
         } else {
-            router.push(`/?scrollTo=${section}`);
+            router.push(`/${lang}?scrollTo=${section}`);
         }
     };
 

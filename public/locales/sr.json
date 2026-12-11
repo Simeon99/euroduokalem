@@ -3,7 +3,10 @@
     "fruiteSeedlings": "Sadnice voća",
     "aboutUs": "O nama",
     "blog": "Blog",
-    "contact": "Kontaktirajte nas"
+    "contact": "Kontaktirajte nas",
+    "menuOpen": "Otvori meni",
+    "menuClose": "Zatvori meni",
+    "language": "Jezik"
   },
   "home": {
     "heroEyebrow": {

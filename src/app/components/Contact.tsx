@@ -8,6 +8,7 @@ import { FaPhone } from 'react-icons/fa6';
 import { MdEmail } from 'react-icons/md';
 import { IoLocationSharp } from 'react-icons/io5';
 import { trackContactClick } from '@/lib/analytics';
+import { scrollToSection } from '@/lib/scrollToSection';
 import { telegramUrl, whatsappUrl } from '@/lib/contactChannels';
 import { FaWhatsapp, FaTelegramPlane } from 'react-icons/fa';
 
@@ -47,7 +48,7 @@ const Contact = ({ t }: { t: Translation }) => {
                 ? 'contact'
                 : scrollTo;
 
-        document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
+        scrollToSection(target);
     }, []);
 
     return (
@@ -56,14 +57,9 @@ const Contact = ({ t }: { t: Translation }) => {
                 <div className='max-w-screen-sw  w-full  mx-auto'>
                     <h2 className='section-heading pb-8'>{t.home.contact.title}</h2>
                     <div className='flex flex-row  max-md:flex-col max-md:gap-16' >
-                        {/* scroll-mt keeps the form heading clear of the fixed
-                            navbar (69px) when the calculator scrolls straight
-                            here. 32 rather than 24 because the page settles
-                            about 40px past the smooth-scroll target — the same
-                            overshoot the plain #contact anchor has always had —
-                            and 96 - 40 would have tucked the heading under the
-                            navbar. */}
-                        <div id='contact-form' className='scroll-mt-32 flex flex-col max-md:order-2 w-1/2 max-md:w-full md:pr-8'>
+                        {/* The calculator scrolls straight here; scrollToSection
+                            keeps the form heading clear of the sticky navbar. */}
+                        <div id='contact-form' className='flex flex-col max-md:order-2 w-1/2 max-md:w-full md:pr-8'>
                             <InquiryForm
                                 t={t}
                                 form='contact'

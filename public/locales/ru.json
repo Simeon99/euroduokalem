@@ -3,7 +3,10 @@
     "fruiteSeedlings": "Саженцы фруктов",
     "aboutUs": "О нас",
     "blog": "Блог",
-    "contact": "Свяжитесь с нами"
+    "contact": "Свяжитесь с нами",
+    "menuOpen": "Открыть меню",
+    "menuClose": "Закрыть меню",
+    "language": "Язык"
   },
   "home": {
     "heroEyebrow": {
