@@ -7,6 +7,7 @@ import { useParams, usePathname, useRouter } from 'next/navigation'
 import { useNavbar } from '../context/NavbarContext'
 import { DEFAULT_LANG, isValidLang } from '@/lib/locale'
 import { CALCULATOR_PATHS } from '@/lib/plantingCalculator'
+import { WHOLESALE_PATHS } from '@/lib/wholesale'
 
 const Footer = ({ t }: { t: Translation }) => {
 
@@ -16,6 +17,7 @@ const Footer = ({ t }: { t: Translation }) => {
   // The calculator's slug differs per language, so the link needs a validated
   // locale rather than whatever is in the URL segment.
   const calculatorPath = CALCULATOR_PATHS[isValidLang(lang) ? lang : DEFAULT_LANG];
+  const wholesalePath = WHOLESALE_PATHS[isValidLang(lang) ? lang : DEFAULT_LANG];
 
   const { scrollTo } = useNavbar();
   const router = useRouter();
@@ -51,6 +53,9 @@ const Footer = ({ t }: { t: Translation }) => {
                 <span className='font-heading font-bold  text-[24px] max-md:text-[18px] '>
                   {t.footer.seedlings}
                 </span>
+              </Link>
+              <Link href={`/${lang}${wholesalePath}`} className='text-secondary-light hover:opacity-60'>
+                <span className='font-heading font-bold text-secondary-light text-[24px] max-md:text-[18px] '>{t.wholesale.nav}</span>
               </Link>
               <Link href={`/${lang}/about-us`} className='text-secondary-light hover:opacity-60'>
                 <span className='font-heading font-bold text-secondary-light text-[24px] max-md:text-[18px] '>{t.footer.aboutUs}</span>

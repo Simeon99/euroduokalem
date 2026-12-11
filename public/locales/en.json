@@ -81,19 +81,19 @@
       "country": "Delivery country",
       "countryPlaceholder": "Select a country",
       "countryOther": "Other country",
-      "quantity": "Estimated quantity",
+      "quantity": "How many seedlings do you need?",
       "quantityPlaceholder": "Select quantity",
       "quantityOptions": {
-        "lt10k": "Up to 10,000 seedlings",
+        "lt10k": "Up to 10,000",
         "10to20k": "10,000–20,000",
         "20to50k": "20,000–50,000",
         "50to100k": "50,000–100,000",
-        "gt100k": "More than 100,000"
+        "gt100k": "100,000+"
       },
       "message": "Message",
       "sendMessage": "Send us a message",
       "requiredHint": "* Required field",
-      "button": "Send message ",
+      "button": "Send inquiry",
       "status": {
         "sending": "Sending...",
         "success": "Message sent!",
@@ -108,7 +108,27 @@
       "sendEmailText": "Have questions about our fruit seedlings or want to place a bulk order? Write to us — we’ll be happy to respond and send you an offer as soon as possible.",
       "visitUs": "Visit us",
       "visitUsText": "Come to our location and see the quality of our fruit seedlings firsthand. We’ll gladly show you the range, offer expert advice, and arrange the best deal for your needs.",
-      "location": "Village Lazarevac, Kruševac, Serbia"
+      "location": "Village Lazarevac, Kruševac, Serbia",
+      "stepOrder": "What you need",
+      "stepContact": "How to reach you",
+      "optional": "optional",
+      "callingCode": "Country calling code",
+      "messagePlaceholder": "E.g. species and varieties, rootstocks, preferred delivery date…",
+      "errors": {
+        "country": "Select the delivery country.",
+        "quantity": "Select an approximate quantity.",
+        "name": "Enter your full name.",
+        "email": "Enter your email address.",
+        "emailInvalid": "Check the email address, e.g. name@company.com.",
+        "summary": "Please check the highlighted fields."
+      },
+      "privacy": "We use your details only to reply to your inquiry.",
+      "successTitle": "Thank you, {name}!",
+      "successText": "Your inquiry has been sent. We will reply to {email}.",
+      "successFaster": "Need a faster answer?",
+      "sendAnother": "Send another inquiry",
+      "errorAlternative": "If the problem persists, message us directly on WhatsApp.",
+      "distantSmallNote": "For more distant markets, orders are usually 30,000 seedlings or more, since freight rarely pays off for smaller quantities. Send your inquiry anyway and we will tell you what is possible."
     },
     "blog": {
       "title": "Our blog"
@@ -818,6 +838,11 @@
       "title": "Planting Density Calculator | Trees per Hectare",
       "description": "Work out how many fruit seedlings you need. Pick a species, rootstock and variety for a recommended spacing, adjust it to your plot, and get trees per hectare instantly.",
       "keywords": "planting density calculator, trees per hectare, orchard spacing, planting distance, rootstock spacing, fruit tree spacing, apple M9 spacing"
+    },
+    "wholesale": {
+      "title": "Wholesale Fruit Tree Seedlings – Export from Serbia",
+      "description": "Certified virus-free fruit tree seedlings for commercial orchards. Minimum order 5,000 seedlings; M9, MM106, BA29 and Gisela 6 rootstocks; autumn–spring delivery; export to 20+ countries.",
+      "keywords": "wholesale fruit tree seedlings, fruit tree nursery Serbia, export fruit seedlings, M9 apple trees wholesale, BA29 pear trees, Gisela 6 cherry trees, bulk fruit trees"
     }
   },
   "calculator": {
@@ -861,5 +886,130 @@
     "whatsapp": "Message us on WhatsApp",
     "telegram": "Message us on Telegram",
     "whatsappMessage": "Hello! I'm interested in wholesale fruit seedlings."
+  },
+  "wholesale": {
+    "nav": "Wholesale & export",
+    "eyebrow": "Fruit tree nursery · Kruševac, Serbia",
+    "title": "Wholesale fruit tree seedlings for export",
+    "lead": "Certified virus-free seedlings for commercial orchards, straight from our nursery in Serbia. We export to 20+ countries across Europe and Asia, with full export documentation on every shipment.",
+    "ctaTeaser": "Minimum order from 5,000 seedlings, rootstocks, delivery season and export documentation for commercial growers and importers.",
+    "ctaQuote": "Request a quote",
+    "ctaWhatsapp": "Message us on WhatsApp",
+    "whatsappMessage": "Hello, I am interested in buying seedlings wholesale.",
+    "stats": [
+      {
+        "value": "20+",
+        "label": "years growing seedlings"
+      },
+      {
+        "value": "30M+",
+        "label": "seedlings sold"
+      },
+      {
+        "value": "164",
+        "label": "varieties of 19 fruit species"
+      },
+      {
+        "value": "20+",
+        "label": "export countries"
+      }
+    ],
+    "moq": {
+      "title": "Minimum order",
+      "intro": "In export, freight is a large part of the cost, so the minimum quantity depends on how far away your market is.",
+      "neighbors": {
+        "value": "5,000",
+        "unit": "seedlings",
+        "text": "Minimum order for Serbia's neighbouring countries."
+      },
+      "distant": {
+        "value": "30,000+",
+        "unit": "seedlings",
+        "text": "Typical order for more distant markets, since freight rarely pays off for smaller quantities."
+      },
+      "calculatorNote": "Not sure how many seedlings your land needs?",
+      "calculatorLink": "Work it out in the planting calculator",
+      "neighborsBox": {
+        "which": "Which countries?",
+        "title": "Serbia's neighbouring countries",
+        "note": "For these countries the minimum order is 5,000 seedlings.",
+        "close": "Close"
+      }
+    },
+    "rootstocks": {
+      "title": "Rootstocks",
+      "intro": "The rootstock sets the tree’s vigour, planting density and how early it bears fruit. We grow our main species on these rootstocks:",
+      "fruitHeader": "Species",
+      "stockHeader": "Rootstocks",
+      "rows": {
+        "apple": {
+          "fruit": "Apple",
+          "stocks": "M9 (most of our production), MM106"
+        },
+        "pear": {
+          "fruit": "Pear",
+          "stocks": "BA29"
+        },
+        "sweet-cherry": {
+          "fruit": "Sweet cherry",
+          "stocks": "Mahaleb (Prunus mahaleb), Gisela 6"
+        },
+        "sour-cherry": {
+          "fruit": "Sour cherry",
+          "stocks": "Own-rooted, Mahaleb (Prunus mahaleb)"
+        }
+      },
+      "note": "For other species, the rootstock is stated in our quote."
+    },
+    "season": {
+      "title": "Delivery season",
+      "lead": "We lift and ship seedlings while they are dormant.",
+      "autumn": {
+        "title": "Autumn",
+        "text": "after leaf fall"
+      },
+      "spring": {
+        "title": "Spring",
+        "text": "before bud break"
+      },
+      "note": "That is when a seedling best handles transport and transplanting."
+    },
+    "documents": {
+      "title": "Export documentation",
+      "body": "Every export shipment comes with the full documentation the importing country requires, including a phytosanitary certificate. Each seedling is certified for origin, plant health and varietal purity."
+    },
+    "process": {
+      "title": "How ordering works",
+      "steps": [
+        {
+          "title": "Send an inquiry",
+          "text": "Tell us the species and varieties, rootstocks, approximate quantity and delivery country."
+        },
+        {
+          "title": "Get a quote",
+          "text": "We send a quote with prices, available varieties and the delivery window."
+        },
+        {
+          "title": "Confirm the order",
+          "text": "We agree on final quantities, the delivery date and transport."
+        },
+        {
+          "title": "Delivery",
+          "text": "We lift the seedlings while dormant, pack them for transport and ship them with export documentation."
+        }
+      ]
+    },
+    "images": {
+      "hero": "Aerial view of the Euro Duo Kalem nursery fields",
+      "rows": "Rows of fruit tree seedlings at the Euro Duo Kalem nursery, drone view",
+      "season": "Lifted dormant seedlings in front of the nursery warehouse in autumn",
+      "band": "Aerial view of the Euro Duo Kalem warehouse and seedlings"
+    },
+    "proof": {
+      "eyebrow": "From our nursery",
+      "title": "See how we prepare seedlings for export",
+      "text": "Footage from the nursery: grafting, lifting and packing seedlings before shipment."
+    },
+    "processCta": "Tell us what you need and we will send you a quote."
   }
 }

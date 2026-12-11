@@ -49,6 +49,12 @@ This project deliberately mixes the two Next.js routers:
   the `Translation` type (`type Translation = typeof en`), so **any key you use in a
   component must exist in `public/locales/en.json`** or it won't type-check. Add new
   keys to all three locale files.
+- Two pages have a different slug per language: the planting calculator
+  (`src/data/calculatorSlugs.json`) and the wholesale & export page
+  (`src/data/wholesaleSlugs.json`, e.g. `/sr/veleprodaja-i-izvoz`). Each has one
+  route folder per locale, pinned with `generateStaticParams` +
+  `dynamicParams = false`; the middleware and `switchLocalePath` translate the
+  slug. A new page like this needs its slugs added in both of those places.
 - `t` (the dictionary) is threaded down through props. Client components that are
   rendered deep in the tree read the current locale from `useParams().lang`.
 
@@ -115,8 +121,13 @@ webhook (`logToSheet` in [`src/pages/api/sendEmail.ts`](src/pages/api/sendEmail.
 No `googleapis` dependency or service account: the script lives inside the
 Sheet itself and is deployed as a Web App URL.
 
-Both forms also ask for delivery country and estimated quantity (shared
-constants in [`src/lib/inquiry.ts`](src/lib/inquiry.ts)). The API turns them
+Both forms are one component,
+[`InquiryForm`](src/app/components/InquiryForm.tsx) (labels above fields,
+inline errors on submit, never a disabled submit button, a honeypot field
+named `website` that the API answers with a silent 200). It asks for
+delivery country and estimated quantity first (shared constants in
+[`src/lib/inquiry.ts`](src/lib/inquiry.ts)); the message is optional, and the
+phone number is typed without its calling code, which the form adds. The API turns them
 into a priority tag — A = 20,000+, B = 10,000–20,000, C = under 10,000 — that
 leads the email subject (`Upit sa sajta [A] Uzbekistan · 20.000–50.000`) and
 is prepended to the message in the Sheet row, so the Apps Script needs no
@@ -127,14 +138,30 @@ If `SHEETS_WEBHOOK_URL` is unset, logging is silently skipped — the email stil
 sends. A webhook failure is logged server-side and never turns a successful
 send into an error response for the visitor.
 
-To (re)deploy the Apps Script: open the Sheet → Extensions → Apps Script →
-paste the `doPost` handler that reads `secret`/`name`/`email`/`phone`/`message`
-from the JSON body, checks `secret` against the same value as
-`SHEETS_WEBHOOK_SECRET`, and calls `sheet.appendRow(...)` → Deploy → New
-deployment → **Web app** → Execute as **Me**, Who has access **Anyone** →
-copy the deployment URL into `SHEETS_WEBHOOK_URL` (locally and in Vercel).
+The Apps Script's source is [`scripts/sheets-webhook.gs`](scripts/sheets-webhook.gs)
+(the Sheet is "EDK-upiti" on Google Drive). It writes one row per inquiry,
+newest on top, into the "Upiti" tab — Datum, Prioritet, Zemlja, Količina,
+Ime, Email, Telefon, Poruka, Izvor, Jezik, Status (dropdown for the team),
+Beleška — as rich-text literals, so a phone like "+7 912…" or a value starting
+with "=" is never parsed as a formula. The API still sends `message` with the
+priority tag on line 1, so an older deployed script keeps working.
+
+To deploy a change: open the Sheet → Extensions → Apps Script → paste the
+file, keeping the existing `SECRET` value (it must equal
+`SHEETS_WEBHOOK_SECRET`) → Deploy → **Manage deployments** → edit (pencil) →
+Version: **New version** → Deploy. That keeps the same URL; a "New
+deployment" would get a new one, which then has to go into
+`SHEETS_WEBHOOK_URL` locally and in Vercel. First-time layout: run `setup`
+once from the editor.
 
 ## SEO
 
 - Per-page metadata comes from `generateMetadata` using the dictionary's `seo.*` keys.
-- `next-sitemap` runs on `postbuild`; config in `next-sitemap.config.js`.
+- `next-sitemap` runs on `postbuild`; config in `next-sitemap.config.js`. The
+  sitemap is built ONLY from `additionalPaths` (its `transform` drops every
+  auto-discovered route, which used to list each page twice), so a new page
+  must be added there to appear in the sitemap.
+- The wholesale page states the minimum order (5,000 for neighbouring
+  countries, typically 30,000+ further away), rootstocks and delivery season
+  as given by management. Do not add capacity, prices or named export
+  countries without their confirmation.

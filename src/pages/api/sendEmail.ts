@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import nodemailer from 'nodemailer';
-import { OTHER_COUNTRY, countryName, inquiryPriority, isInquiryCountry, isPhonePrefixOnly, isQuantityKey, type QuantityKey } from '@/lib/inquiry';
+import { OTHER_COUNTRY, countryName, inquiryPriority, isBelowUsualForDistance, isInquiryCountry, isPhonePrefixOnly, isQuantityKey, type QuantityKey } from '@/lib/inquiry';
 import { isValidLang } from '@/lib/locale';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -29,7 +29,22 @@ const PRIORITY_NOTE_SR = { A: '20.000+ sadnica', B: '10.000–20.000 sadnica', C
  * no-ops if the webhook isn't configured, so this is safe to deploy before
  * the Sheet exists.
  */
-async function logToSheet(data: { name: string; email: string; phone: string; message: string }) {
+interface SheetRow {
+  name: string;
+  email: string;
+  phone: string;
+  /** Message with the priority tag on line 1, for the original Apps Script. */
+  message: string;
+  /** The current script (scripts/sheets-webhook.gs) has a column for each of these. */
+  messageText: string;
+  priority: string;
+  country: string;
+  quantity: string;
+  source: string;
+  lang: string;
+}
+
+async function logToSheet(data: SheetRow) {
   const webhookUrl = process.env.SHEETS_WEBHOOK_URL;
   const secret = process.env.SHEETS_WEBHOOK_SECRET;
   if (!webhookUrl || !secret) return;
@@ -53,17 +68,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(405).json({ message: 'Only POST requests allowed' });
   }
 
-  const { name, email, message, phone, country, quantity, lang } = req.body ?? {};
+  const { name, email, message, phone, country, quantity, lang, website, form, seedling } = req.body ?? {};
 
-  // Server-side validation — never trust the client form.
+  // Honeypot: a field people never see. Anything in it came from a bot, so
+  // answer as if it worked and send nothing — a bot that sees an error retries.
+  if (typeof website === 'string' && website.trim()) {
+    return res.status(200).json({ success: true });
+  }
+
+  // Server-side validation — never trust the client form. The message is
+  // optional: country and quantity already say what the inquiry is about.
   if (
     typeof name !== 'string' ||
     typeof email !== 'string' ||
     typeof message !== 'string' ||
     typeof phone !== 'string' ||
     !name.trim() ||
-    !message.trim() ||
-    !EMAIL_REGEX.test(email)
+    !EMAIL_REGEX.test(email.trim())
   ) {
     return res.status(400).json({ success: false, error: 'Invalid form data' });
   }
@@ -75,8 +96,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(400).json({ success: false, error: 'Invalid form data' });
   }
 
-  // The form prefills a calling code ("+381 "), so a field left alone arrives
-  // as just that prefix: treat it as no phone at all.
+  // The form sends the calling code only with a number, but an older open
+  // page prefilled it ("+381 "), so a bare prefix still means no phone.
   const phoneNumber = isPhonePrefixOnly(phone) ? '' : phone.trim();
 
   const countryLabel = country
@@ -84,6 +105,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     : null;
   const priority = quantity ? inquiryPriority(quantity) : null;
   const siteLang = isValidLang(lang) ? lang : null;
+
+  // Where the inquiry came from, for the Sheet: the contact section or a
+  // seedling's page. The seedling name is the visitor's page title, capped.
+  const source =
+    form === 'seedling' && typeof seedling === 'string' && seedling.trim()
+      ? `Sadnica: ${seedling.trim().slice(0, 80)}`
+      : form === 'contact'
+        ? 'Kontakt forma'
+        : '';
 
   // e.g. "[A] Uzbekistan · 20.000–50.000" — what the team triages by, so it
   // leads the subject line and the Sheet row.
@@ -98,6 +128,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     ...(countryLabel ? [`Zemlja isporuke: ${countryLabel}`] : []),
     ...(quantity ? [`Procenjena količina: ${QUANTITY_LABEL_SR[quantity as QuantityKey]}`] : []),
     ...(priority ? [`Prioritet: ${priority} (${PRIORITY_NOTE_SR[priority]})`] : []),
+    ...(country && quantity && isBelowUsualForDistance(country, quantity)
+      ? ['Napomena: manje od uobičajenih 30.000 za udaljeno tržište']
+      : []),
     ...(siteLang ? [`Jezik sajta: ${siteLang} (odgovoriti na tom jeziku)`] : []),
   ].join('\n');
 
@@ -115,16 +148,27 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     await transporter.sendMail({
       from: process.env.EMAIL,
       to: process.env.EMAIL,
-      replyTo: email,
+      replyTo: email.trim(),
       subject: tag ? `Upit sa sajta ${tag}` : 'Upit sa sajta',
-      text: `${details}\n\n${message}`,
+      text: `${details}\n\n${message.trim() || '(bez poruke)'}`,
     });
 
     // Only reached once the email has actually sent — the "successfully
     // sent" moment the spreadsheet is meant to record.
     // The Apps Script appends name/email/phone/message; the tag rides at the
     // top of the message so priority shows in the Sheet with no script change.
-    await logToSheet({ name, email, phone: phoneNumber, message: tag ? `${tag}\n${message}` : message });
+    await logToSheet({
+      name: name.trim(),
+      email: email.trim(),
+      phone: phoneNumber,
+      message: [tag, message.trim()].filter(Boolean).join('\n'),
+      messageText: message.trim(),
+      priority: priority ?? '',
+      country: countryLabel ?? '',
+      quantity: quantity ? QUANTITY_LABEL_SR[quantity as QuantityKey] : '',
+      source,
+      lang: siteLang ?? '',
+    });
 
     return res.status(200).json({ success: true });
   } catch (error) {

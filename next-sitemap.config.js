@@ -13,6 +13,8 @@ const blogPostsData = require('./src/data/blogPosts.json');
 // `src/lib/plantingCalculator.ts` reads, so the sitemap can never advertise a
 // slug the app does not serve.
 const calculatorSlugs = require('./src/data/calculatorSlugs.json');
+// Same for the wholesale & export page (src/lib/wholesale.ts).
+const wholesaleSlugs = require('./src/data/wholesaleSlugs.json');
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 /** @type {import('next-sitemap').IConfig} */
@@ -96,19 +98,14 @@ const config = {
   changefreq: 'weekly',
   priority: 0.7,
 
-  transform: async (cfg, path) => {
-    // Strip the leading locale so alternates resolve to the localized twin.
-    const localeless = path.replace(
-      new RegExp(`^/(${LOCALES.join('|')})(?=/|$)`),
-      ''
-    );
-    return {
-      loc: path,
-      changefreq: cfg.changefreq,
-      priority: cfg.priority,
-        alternateRefs: buildAlternateRefs(localeless),
-    };
-  },
+  // Every URL comes from `additionalPaths` below, which knows the per-locale
+  // slugs and gives each page its full hreflang set. The routes next-sitemap
+  // discovers in the build are dropped here: it de-duplicates by `loc`, but it
+  // discovers them as relative paths (`/en/about-us`) while additionalPaths
+  // uses absolute URLs, so they never matched and every page was listed twice.
+  // Discovery also picked up icon.png and apple-icon.png. A new page must be
+  // added to additionalPaths to appear in the sitemap.
+  transform: async () => null,
 
   additionalPaths: async () => {
     const extra = [];
@@ -130,6 +127,18 @@ const config = {
           ru: `/${calculatorSlugs.ru}`,
         },
         0.7
+      )
+    );
+
+    // Wholesale & export — the B2B landing page, per-locale slugs.
+    extra.push(
+      ...localizedSlugEntries(
+        {
+          en: `/${wholesaleSlugs.en}`,
+          sr: `/${wholesaleSlugs.sr}`,
+          ru: `/${wholesaleSlugs.ru}`,
+        },
+        0.9
       )
     );
 

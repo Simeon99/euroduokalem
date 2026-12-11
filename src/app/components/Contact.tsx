@@ -1,100 +1,20 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import Input from './ui/Input'
-import Button from './ui/Button';
 import MyMap from './ui/MyMap';
+import InquiryForm from './InquiryForm';
 import { Translation } from '../[lang]/dictionaries';
 import { FaPhone } from 'react-icons/fa6';
 import { MdEmail } from 'react-icons/md';
 import { IoLocationSharp } from 'react-icons/io5';
-import CountryCodeSelector from './ui/CountryCodeSelector';
-import InquiryQualifiers from './ui/InquiryQualifiers';
-import { OTHER_COUNTRY, inquiryPriority, isPhonePrefixOnly, isQuantityKey } from '@/lib/inquiry';
-import { trackContactClick, trackEvent } from '@/lib/analytics';
+import { trackContactClick } from '@/lib/analytics';
 import { telegramUrl, whatsappUrl } from '@/lib/contactChannels';
 import { FaWhatsapp, FaTelegramPlane } from 'react-icons/fa';
-import { useParams } from 'next/navigation';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-type StatusType = 'idle' | 'sending' | 'success' | 'error';
-
-const emptyForm = { name: '', email: '', message: '', phone: '', country: '', quantity: '' };
 
 const Contact = ({ t }: { t: Translation }) => {
 
-    const params = useParams();
-    const lang = params?.lang as string;
-
-    const [formData, setFormData] = useState(emptyForm);
-    // Calling-code country; follows the delivery country until a number is typed.
-    const [phoneIso, setPhoneIso] = useState('RS');
-    const [status, setStatus] = useState<{ type: StatusType; message: string }>({ type: 'idle', message: '' });
-
-    const isValid =
-        formData.name.trim() !== '' &&
-        formData.message.trim() !== '' &&
-        formData.country !== '' &&
-        formData.quantity !== '' &&
-        EMAIL_REGEX.test(formData.email);
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-
-        // Phone is optional; every other field is required before attempting to send.
-        if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim() || !formData.country || !formData.quantity) {
-            setStatus({ type: 'error', message: t.home.contact.status.error });
-            return;
-        }
-
-        if (!EMAIL_REGEX.test(formData.email)) {
-            setStatus({ type: 'error', message: t.home.contact.status.validationEmailError });
-            return;
-        }
-
-        setStatus({ type: 'sending', message: t.home.contact.status.sending });
-
-        try {
-            const res = await fetch('/api/sendEmail', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ...formData, lang }),
-            });
-
-            if (res.ok) {
-                trackEvent('generate_lead', {
-                    form: 'contact',
-                    country: formData.country,
-                    quantity: formData.quantity,
-                    priority: isQuantityKey(formData.quantity) ? inquiryPriority(formData.quantity) : undefined,
-                });
-                setStatus({ type: 'success', message: t.home.contact.status.success });
-                setFormData(emptyForm);
-            } else {
-                // The mail provider's own spam filter rejects some messages
-                // outright (short/generic text, look-alike test addresses) —
-                // that is not a transient failure, so it gets a distinct
-                // message telling the visitor what actually happened instead
-                // of the generic "try again later".
-                const data = await res.json().catch(() => null);
-                setStatus({
-                    type: 'error',
-                    message: data?.error === 'spam_rejected'
-                        ? t.home.contact.status.spamRejected
-                        : t.home.contact.status.error,
-                });
-            }
-        } catch (error) {
-            console.error('Error sending contact form:', error);
-            setStatus({ type: 'error', message: t.home.contact.status.error });
-        }
-    };
+    // The planting calculator links here with the orchard already described.
+    const [prefill, setPrefill] = useState('');
 
     // Read from `window` rather than `useSearchParams()`: that hook opts the
     // whole subtree out of static prerendering, which would have kept the
@@ -109,7 +29,7 @@ const Contact = ({ t }: { t: Translation }) => {
         // it ends up in an email.
         const message = params.get('message');
         if (message) {
-            setFormData((prev) => ({ ...prev, message: message.slice(0, 2000) }));
+            setPrefill(message.slice(0, 2000));
         }
 
         const scrollTo = params.get('scrollTo');
@@ -144,111 +64,16 @@ const Contact = ({ t }: { t: Translation }) => {
                             and 96 - 40 would have tucked the heading under the
                             navbar. */}
                         <div id='contact-form' className='scroll-mt-32 flex flex-col max-md:order-2 w-1/2 max-md:w-full md:pr-8'>
-                            <h3 className='font-heading text-[32px] leading-none text-primary  max-lsw:text-3xl max-md:text-2xl font-bold'>{t.home.contact.sendMessage}</h3>
-                            <p className='mt-2 text-[13px] text-red-600'>{t.home.contact.requiredHint}</p>
-                            <Input
-                                label={t.home.contact.name}
-                                name="name"
-                                // placeholder="Unesite ime i prezime"
-                                value={formData.name}
-                                onChange={handleChange}
-                                required
-                            />
-                            <Input
-                                label={t.home.contact.email}
-                                name="email"
-                                // placeholder="Unesite email adresu"
-                                value={formData.email}
-                                type="email"
-                                onChange={handleChange}
-                                required
-                            />
-                            <div className='flex flex-row gap-4 items-end justify-center'>
-                                <CountryCodeSelector
-                                    iso={phoneIso}
-                                    onIsoChange={setPhoneIso}
-                                    onSelect={(code) =>
-                                        setFormData((prev) => ({
-                                            ...prev,
-                                            phone: code + ' ' // adds country code prefix
-                                        }))
-                                    }
-                                />
-                                <Input
-                                    label={t.home.contact.phone}
-                                    name="phone"
-                                    value={formData.phone}
-                                    type="tel"
-                                    onChange={handleChange}
-                                />
-                            </div>
-                            <p className='mt-1.5 text-[13px] text-gray-500'>{t.home.contact.phoneHint}</p>
-                            <InquiryQualifiers
+                            <InquiryForm
                                 t={t}
-                                country={formData.country}
-                                quantity={formData.quantity}
-                                onChange={(field, value) => {
-                                    if (field === 'country' && value !== OTHER_COUNTRY && isPhonePrefixOnly(formData.phone)) {
-                                        setPhoneIso(value);
-                                    }
-                                    setFormData((prev) => ({ ...prev, [field]: value }));
-                                }}
+                                form='contact'
+                                initialMessage={prefill}
+                                heading={
+                                    <h3 className='font-heading text-[32px] leading-none text-primary max-lsw:text-3xl max-md:text-2xl font-bold'>
+                                        {t.home.contact.sendMessage}
+                                    </h3>
+                                }
                             />
-                            <Input
-                                label={t.home.contact.message}
-                                name="message"
-                                // placeholder="Unesite email adresu"
-                                value={formData.message}
-                                type="text"
-                                onChange={handleChange}
-                                isTextarea
-                                required
-                            />
-                            <div className='w-full pt-8'>
-                                <Button label={t.home.contact.button} onClick={handleSubmit} disabled={!isValid || status.type === 'sending'} />
-                            </div>
-                            <AnimatePresence mode="wait">
-                            {status.type !== 'idle' && (
-                                <motion.div
-                                    key={status.type}
-                                    role="status"
-                                    aria-live="polite"
-                                    initial={{ opacity: 0, y: -8 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -8 }}
-                                    transition={{ duration: 0.2 }}
-                                    className={`mt-4 flex items-center gap-2 rounded-lg border px-4 py-3 text-sm font-medium
-                                            ${status.type === 'sending'
-                                            ? 'border-blue-200 bg-blue-50 text-blue-800'
-                                            : status.type === 'success'
-                                                ? 'border-green-200 bg-green-50 text-green-800'
-                                                : 'border-red-200 bg-red-50 text-red-800'
-                                        }`}
-                                >
-                                    {status.type === 'sending' ? (
-                                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-b-transparent" />
-                                    ) : status.type === 'success' ? (
-                                        <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                                            <path
-                                                fillRule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-7.071 7.071a1 1 0 01-1.414 0L3.293 9.85a1 1 0 111.414-1.414l3.1 3.1 6.364-6.364a1 1 0 011.536.121z"
-                                                clipRule="evenodd"
-                                            />
-                                        </svg>
-                                    ) : (
-                                        <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                                            <path
-                                                fillRule="evenodd"
-                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm-1-5a1 1 0 112 0 1 1 0 01-2 0zm1-8a1 1 0 00-1 1v5a1 1 0 002 0V6a1 1 0 00-1-1z"
-                                                clipRule="evenodd"
-                                            />
-                                        </svg>
-                                    )}
-
-                                    <span>{status.message}</span>
-                                </motion.div>
-                            )}
-                            </AnimatePresence>
                         </div>
                         <div className='h-[500px] w-[1px] bg-gray-300 max-md:hidden'></div>
                         <div className='flex-1 md:pl-8 max-md:order-1 flex flex-col max-md:gap-16 gap-8'>

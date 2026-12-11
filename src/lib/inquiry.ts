@@ -45,6 +45,27 @@ export function inquiryPriority(q: QuantityKey): 'A' | 'B' | 'C' {
   return 'A';
 }
 
+/**
+ * Countries that border Serbia: the minimum order there is 5,000 seedlings.
+ * Further away, orders are typically 30,000+ because freight rarely pays off
+ * below that (management, December 2026). Also listed on the wholesale page.
+ */
+export const NEIGHBOR_COUNTRIES = ['HU', 'RO', 'BG', 'MK', 'ME', 'BA', 'HR'] as const;
+
+/** Where small orders are normal: Serbia itself and its neighbours. */
+const SMALL_ORDER_COUNTRIES: readonly string[] = ['RS', ...NEIGHBOR_COUNTRIES];
+
+/**
+ * True for a small order (under 20,000) to a country further away than
+ * Serbia's neighbours, where orders are usually 30,000+. Not a block: the form
+ * shows a note and the team's email flags it. "Other country" is unknown, so
+ * it is never flagged.
+ */
+export function isBelowUsualForDistance(country: string, quantity: string): boolean {
+  if (!country || country === OTHER_COUNTRY || SMALL_ORDER_COUNTRIES.includes(country)) return false;
+  return quantity === 'lt10k' || quantity === '10to20k';
+}
+
 /** Intl locale for country names: the site's Serbian is Latin script. */
 export const intlLocale = (lang: string) => (lang === 'sr' ? 'sr-Latn' : lang);
 

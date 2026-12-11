@@ -33,6 +33,7 @@ import {
 } from '@/lib/seedlingDetail';
 import { getSeedlingBySlug } from '@/lib/seedlings';
 import { translateBlogRouteSlug } from '@/lib/blogPosts';
+import { WHOLESALE_SLUGS } from '@/lib/wholesale';
 
 /* ─── Routing ──────────────────────────────────────────────────────────── */
 
@@ -61,8 +62,11 @@ export const CALCULATOR_PATHS: Record<Lang, string> = LOCALES.reduce(
   {} as Record<Lang, string>
 );
 
-/** Every calculator slug, in any language. */
-const CALCULATOR_SLUG_SET = new Set<string>(Object.values(CALCULATOR_SLUGS));
+/**
+ * Every page whose slug differs per language, as one slug map per page: the
+ * calculator and the wholesale & export page.
+ */
+const LOCALIZED_PAGE_SLUGS: Record<Lang, string>[] = [CALCULATOR_SLUGS, WHOLESALE_SLUGS];
 
 /**
  * Rewrites a path into another language.
@@ -87,7 +91,10 @@ export function switchLocalePath(pathname: string, to: Lang): string {
   if (isValidLang(parts[1])) parts[1] = to;
   else parts.splice(1, 0, to);
 
-  if (parts[2] && CALCULATOR_SLUG_SET.has(parts[2])) parts[2] = CALCULATOR_SLUGS[to];
+  const page = parts[2]
+    ? LOCALIZED_PAGE_SLUGS.find((slugs) => Object.values(slugs).includes(parts[2]))
+    : undefined;
+  if (page) parts[2] = page[to];
 
   if (parts[2] === 'blog' && parts[3]) {
     const translated = translateBlogRouteSlug(parts[3], to);

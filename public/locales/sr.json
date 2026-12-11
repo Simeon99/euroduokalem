@@ -81,19 +81,19 @@
       "country": "Zemlja isporuke",
       "countryPlaceholder": "Izaberite zemlju",
       "countryOther": "Druga zemlja",
-      "quantity": "Procenjena količina",
+      "quantity": "Koliko sadnica vam treba?",
       "quantityPlaceholder": "Izaberite količinu",
       "quantityOptions": {
-        "lt10k": "Do 10.000 sadnica",
+        "lt10k": "Do 10.000",
         "10to20k": "10.000–20.000",
         "20to50k": "20.000–50.000",
         "50to100k": "50.000–100.000",
-        "gt100k": "Više od 100.000"
+        "gt100k": "100.000+"
       },
       "message": "Poruka",
       "sendMessage": "Pošaljite nam poruku",
       "requiredHint": "* Obavezno polje",
-      "button": "Pošalji poruku",
+      "button": "Pošaljite upit",
       "status": {
         "sending": "Slanje...",
         "success": "Poruka je poslata!",
@@ -108,7 +108,27 @@
       "sendEmailText": "Imate pitanja o našim voćnim sadnicama ili želite naručiti veće količine? Pišite nam, rado ćemo vam odgovoriti i poslati ponudu u najkraćem roku.",
       "visitUs": "Posetite nas",
       "visitUsText": "Dođite na našu lokaciju i uverite se u kvalitet voćnih sadnica iz prve ruke. Rado ćemo vam pokazati asortiman, pružiti stručne savete i dogovoriti najpovoljniju ponudu za vaše potrebe.",
-      "location": "Selo Lazarevac, Kruševac, Srbija"
+      "location": "Selo Lazarevac, Kruševac, Srbija",
+      "stepOrder": "Šta vam treba",
+      "stepContact": "Kako da vas kontaktiramo",
+      "optional": "neobavezno",
+      "callingCode": "Pozivni broj",
+      "messagePlaceholder": "Npr. vrste i sorte, podloge, željeni termin isporuke…",
+      "errors": {
+        "country": "Izaberite zemlju isporuke.",
+        "quantity": "Izaberite okvirnu količinu.",
+        "name": "Unesite ime i prezime.",
+        "email": "Unesite email adresu.",
+        "emailInvalid": "Proverite email adresu, npr. ime@firma.com.",
+        "summary": "Proverite označena polja."
+      },
+      "privacy": "Vaše podatke koristimo samo da bismo odgovorili na upit.",
+      "successTitle": "Hvala, {name}!",
+      "successText": "Vaš upit je poslat. Odgovorićemo vam na {email}.",
+      "successFaster": "Treba vam brži odgovor?",
+      "sendAnother": "Pošaljite novi upit",
+      "errorAlternative": "Ako se problem ponovi, pišite nam direktno na WhatsApp.",
+      "distantSmallNote": "Za udaljenija tržišta porudžbine su obično od 30.000 sadnica naviše, jer se prevoz manjih količina retko isplati. Svejedno pošaljite upit, javićemo vam šta je moguće."
     },
     "blog": {
       "title": "Naš blog"
@@ -818,6 +838,11 @@
       "title": "Kalkulator gustine sadnje | Broj sadnica po hektaru",
       "description": "Izračunajte koliko vam sadnica treba. Izaberite voćnu vrstu, podlogu i sortu za preporučeni razmak, prilagodite ga svojoj parceli i odmah vidite broj sadnica po hektaru.",
       "keywords": "kalkulator gustine sadnje, broj sadnica po hektaru, razmak sadnje, rastojanje između redova, podloga M9, sadnja voćnjaka, gustina zasada"
+    },
+    "wholesale": {
+      "title": "Veleprodaja i izvoz voćnih sadnica iz Srbije",
+      "description": "Sertifikovane bezvirusne voćne sadnice za komercijalne zasade. Minimalna porudžbina 5.000 sadnica, podloge M9, MM106, BA29, Gisela 6, isporuka jesen–proleće, izvoz u 20+ zemalja.",
+      "keywords": "veleprodaja voćnih sadnica, izvoz sadnica, sadnice na veliko, sadnice jabuke M9, sadnice kruške BA29, sadnice trešnje Gisela 6, rasadnik Srbija"
     }
   },
   "calculator": {
@@ -861,5 +886,130 @@
     "whatsapp": "Pišite nam na WhatsApp",
     "telegram": "Pišite nam na Telegram",
     "whatsappMessage": "Zdravo! Zanimaju me voćne sadnice na veliko."
+  },
+  "wholesale": {
+    "nav": "Veleprodaja i izvoz",
+    "eyebrow": "Rasadnik voćnih sadnica · Kruševac, Srbija",
+    "title": "Veleprodaja i izvoz voćnih sadnica",
+    "lead": "Sertifikovane bezvirusne sadnice za komercijalne zasade, direktno iz našeg rasadnika u Srbiji. Izvozimo u 20+ zemalja Evrope i Azije, sa kompletnom izvoznom dokumentacijom uz svaku isporuku.",
+    "ctaTeaser": "Minimalna porudžbina od 5.000 sadnica, podloge, sezona isporuke i izvozna dokumentacija za komercijalne voćare i uvoznike.",
+    "ctaQuote": "Zatražite ponudu",
+    "ctaWhatsapp": "Pišite nam na WhatsApp",
+    "whatsappMessage": "Zdravo, zanima me veleprodaja sadnica.",
+    "stats": [
+      {
+        "value": "20+",
+        "label": "godina proizvodnje sadnica"
+      },
+      {
+        "value": "30+ mil.",
+        "label": "prodatih sadnica"
+      },
+      {
+        "value": "164",
+        "label": "sorte iz 19 voćnih vrsta"
+      },
+      {
+        "value": "20+",
+        "label": "zemalja izvoza"
+      }
+    ],
+    "moq": {
+      "title": "Minimalna porudžbina",
+      "intro": "Kod izvoza veliki deo troška čini prevoz, pa minimalna količina zavisi od toga koliko je tržište udaljeno.",
+      "neighbors": {
+        "value": "5.000",
+        "unit": "sadnica",
+        "text": "Minimalna porudžbina za susedne zemlje."
+      },
+      "distant": {
+        "value": "30.000+",
+        "unit": "sadnica",
+        "text": "Uobičajena porudžbina za udaljenija tržišta, jer se pri manjoj količini prevoz retko isplati."
+      },
+      "calculatorNote": "Niste sigurni koliko vam sadnica treba za vašu površinu?",
+      "calculatorLink": "Izračunajte u kalkulatoru sadnica",
+      "neighborsBox": {
+        "which": "Koje su to zemlje?",
+        "title": "Susedne zemlje Srbije",
+        "note": "Za ove zemlje minimalna porudžbina je 5.000 sadnica.",
+        "close": "Zatvori"
+      }
+    },
+    "rootstocks": {
+      "title": "Podloge",
+      "intro": "Podloga određuje bujnost stabla, gustinu sadnje i ulazak u rod. Glavne vrste proizvodimo na ovim podlogama:",
+      "fruitHeader": "Vrsta",
+      "stockHeader": "Podloge",
+      "rows": {
+        "apple": {
+          "fruit": "Jabuka",
+          "stocks": "M9 (najveći deo proizvodnje), MM106"
+        },
+        "pear": {
+          "fruit": "Kruška",
+          "stocks": "BA29"
+        },
+        "sweet-cherry": {
+          "fruit": "Trešnja",
+          "stocks": "magriva (Prunus mahaleb), Gisela 6"
+        },
+        "sour-cherry": {
+          "fruit": "Višnja",
+          "stocks": "sopstveni koren, magriva (Prunus mahaleb)"
+        }
+      },
+      "note": "Za ostale vrste podlogu navodimo u ponudi."
+    },
+    "season": {
+      "title": "Sezona isporuke",
+      "lead": "Sadnice vadimo i isporučujemo u fazi mirovanja.",
+      "autumn": {
+        "title": "Jesen",
+        "text": "posle opadanja lišća"
+      },
+      "spring": {
+        "title": "Proleće",
+        "text": "pre kretanja vegetacije"
+      },
+      "note": "Tada sadnica najbolje podnosi transport i presađivanje."
+    },
+    "documents": {
+      "title": "Izvozna dokumentacija",
+      "body": "Uz svaku izvoznu isporuku dobijate kompletnu dokumentaciju koju zahteva zemlja uvoza, uključujući fitosanitarni sertifikat. Svaka sadnica ima sertifikat o poreklu, zdravstvenoj ispravnosti i sortnoj čistoći."
+    },
+    "process": {
+      "title": "Kako izgleda saradnja",
+      "steps": [
+        {
+          "title": "Pošaljite upit",
+          "text": "Navedite vrste i sorte, podloge, okvirnu količinu i zemlju isporuke."
+        },
+        {
+          "title": "Dobijate ponudu",
+          "text": "Šaljemo ponudu sa cenama, dostupnim sortama i terminom isporuke."
+        },
+        {
+          "title": "Potvrđujemo porudžbinu",
+          "text": "Dogovaramo konačne količine, termin isporuke i prevoz."
+        },
+        {
+          "title": "Isporuka",
+          "text": "Sadnice vadimo u mirovanju, pakujemo za transport i šaljemo sa izvoznom dokumentacijom."
+        }
+      ]
+    },
+    "images": {
+      "hero": "Polja rasadnika Euro Duo Kalem iz vazduha",
+      "rows": "Redovi voćnih sadnica u rasadniku Euro Duo Kalem, pogled iz drona",
+      "season": "Izvađene sadnice u mirovanju ispred magacina rasadnika, jesen",
+      "band": "Magacin i sadnice rasadnika Euro Duo Kalem iz vazduha"
+    },
+    "proof": {
+      "eyebrow": "Iz našeg rasadnika",
+      "title": "Pogledajte kako pripremamo sadnice za izvoz",
+      "text": "Snimci iz rasadnika: kalemljenje, vađenje i pakovanje sadnica pre otpreme."
+    },
+    "processCta": "Recite nam šta vam treba, a mi vam šaljemo ponudu."
   }
 }

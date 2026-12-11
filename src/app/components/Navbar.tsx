@@ -9,6 +9,7 @@ import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useNavbar } from '../context/NavbarContext';
 import { DEFAULT_LANG, isValidLang } from '@/lib/locale';
 import { CALCULATOR_PATHS } from '@/lib/plantingCalculator';
+import { WHOLESALE_PATHS } from '@/lib/wholesale';
 
 
 
@@ -20,6 +21,7 @@ export default function Navbar({ t }: { t: Translation }) {
     // The calculator's slug differs per language, so the link needs a
     // validated locale rather than whatever is in the URL segment.
     const calculatorPath = CALCULATOR_PATHS[isValidLang(lang) ? lang : DEFAULT_LANG];
+    const wholesalePath = WHOLESALE_PATHS[isValidLang(lang) ? lang : DEFAULT_LANG];
     const { scrollTo } = useNavbar();
     const router = useRouter();
     const pathname = usePathname();
@@ -76,6 +78,15 @@ export default function Navbar({ t }: { t: Translation }) {
 
                     {/* Desktop Menu */}
                     <ul className="hidden lsw:flex gap-8 items-center font-body text-primary ">
+                        <li className="relative group">
+                            <Link
+                                href={`/${lang}${wholesalePath}`}
+                                className="text-primary font-body transition-colors duration-300 whitespace-nowrap"
+                            >
+                                {t.wholesale.nav}
+                                <span className="absolute left-0 -bottom-1 h-[2px] w-full origin-center scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
+                            </Link>
+                        </li>
                         <li className="relative group">
                             <Link
                                 href={`/${lang}/seedlings`}
@@ -141,6 +152,7 @@ export default function Navbar({ t }: { t: Translation }) {
                 <div id="mobile-menu" className={`z-50 p-4  bg-[var(--color-secondary-transparent)] backdrop-blur-md  rounded-b-md   transition-all duration-300 ease-in-out overflow-hidden  lsw:hidden ${isOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
                     }`}>
                     <ul className="flex flex-col  gap-4 font-body text-xl font-bold text-primary ">
+                        <li><Link href={`/${lang}${wholesalePath}`} className='block active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]' onClick={() => setIsOpen(false)}>{t.wholesale.nav}</Link></li>
                         <li><Link href={`/${lang}/seedlings`} className='block active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]' onClick={() => setIsOpen(false)}>{t.header.fruiteSeedlings}</Link></li>
                         <li><Link href={`/${lang}/about-us`} className='block active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]' onClick={() => setIsOpen(false)}>{t.header.aboutUs}</Link></li>
                         <li><Link href={`/${lang}/blog`} className='block active:bg-[var(--color-primary)] active:text-[var(--color-secondary)]' onClick={() => setIsOpen(false)}>{t.header.blog}</Link></li>
